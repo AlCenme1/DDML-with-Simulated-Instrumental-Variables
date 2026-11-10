@@ -1,0 +1,68 @@
+# Validating genome-scale metabolic models against growth data: DDML-SIV and *Salinibacter ruber*
+
+Code, data, model and manuscript sources for the paper (target: *Mathematical Biosciences*).
+
+**Idea.** Comparing the growth a genome-scale metabolic model (GSMM) predicts with observed growth is a
+causal-inference problem: the predicted rate is a generated regressor and a drifting assay confounder makes
+OLS / within-culture regressions biased. The paper derives a two-block instrument design from complementary
+slackness, proposes DDML-SIV (orthogonal PLIV score, culture-level cross-fitting) with Anderson–Rubin sets, and
+uses a microplate calibration of *S. ruber* to size the experiment (~60 cultures). It reports **no empirical θ
+estimate**; it designs the experiment.
+
+## Layout
+```
+code/            estimators and simulations
+  Major_v2.py              Monte Carlo (Tables 4-8)
+  ddml_siv_simulation.py   earlier version of the simulator (kept for provenance)
+  plasmode_ddml_siv.py     calibrated (plasmode) evaluation: `calibrate` and `run`
+  run_montecarlo.sh        full Monte Carlo grid + penalty study
+  run_plasmode.sh          calibrated grid (empirical drift vs AR(1))
+  scripts/                 tables, figures, dFBA, model curation
+data/
+  plate/                   calibration plate (YE 2 and 7 g/L + blanks, 16-23 Oct) and the older 8-14 Oct plate,
+                           drift_empirical_plate_16-23oct.csv (used for Table 8 / plasmode)
+  raw/                     carbon-source pilot and raw reader exports
+  Supplementary_Table_S2_phenotypes.csv
+model/Sruber_CarveMe_SMIM_curated_v2.xml   curated GSMM (2,461 reactions, 1,622 metabolites, 780 genes)
+results/
+  monte_carlo/             simulation CSVs (linear/nonlinear x strong/weak x N=20/40/80 x rho=0/0.9) + penalty study
+  plasmode/                calibrated-evaluation CSVs and logs
+  dfba/                    dFBA calibration, phenotypes, shadow prices, validation
+  memote/                  MEMOTE reports
+figures/                   all figures (PDF/PNG)
+manuscript/                .tex sources, bib files, highlights
+supplement/                supplementary tables
+```
+
+## Reproduce
+Python 3.6.8 was used on the cluster (numpy 1.19.5, scipy 1.5.4, pandas 1.1.5); `pip install -r requirements.txt`.
+Run everything from the repository root.
+
+1. **Monte Carlo** (Tables 4-8): `REPS=500 JOBS=8 bash code/run_montecarlo.sh` (resumes from checkpoints).
+   The tables/figures: `python code/scripts/summarize_all.py results/monte_carlo`, then
+   `make_main_tables.py`, `make_weak_inference_table.py`, `make_figures.py`, `make_oup_tables.py`.
+2. **Calibration plate → drift**:
+   `python code/plasmode_ddml_siv.py calibrate --plate data/plate/placa_YE_16-23oct_formato_largo.csv --out data/plate/drift_empirical_plate_16-23oct.csv`
+   (blanks excluded; deviations from the condition median at each time, minus the well mean, 9-h moving average).
+   Figure: `python code/scripts/make_plate_calibration_fig_v2.py`.
+3. **Calibrated evaluation (Table 8)**: `JOBS=8 REPS=500 bash code/run_plasmode.sh`; table: `python code/scripts/make_plasmode_table.py`.
+   Committed results in `results/plasmode/` use 100-200 replications (local run).
+4. **Model curation and checks**: `python code/scripts/curate_isru_v2.py IN.xml OUT.xml` (reverse-only reactions
+   rewritten forward; 3 proton-imbalanced siderophore-Fe reactions balanced); MEMOTE:
+   `memote report snapshot model/Sruber_CarveMe_SMIM_curated_v2.xml` (GLPK may hang on the stoichiometric-consistency
+   MILP; skip `test_find_unconserved_metabolites` / `test_find_inconsistent_min_stoichiometry` if needed).
+5. **dFBA and Fig. 1**: `python code/scripts/dfba_isru.py model/Sruber_CarveMe_SMIM_curated_v2.xml results/dfba`,
+   then `python code/scripts/make_model_figures.py results/dfba data/raw/salinibacter_fuentes_carbono_ordenado.csv data/plate/placa_YE_16-23oct_formato_largo.csv`.
+
+6. **Variante sobreidentificada (DDML-F)**: `bash code/run_extra.sh` agrega, con `--extra`, los estimadores
+   DDML-F5 (5 instrumentos construidos + Fuller(1)) y DDML-F+ (mas las perturbaciones crudas). Resultados del piloto
+   (N=40, 100 replicas) en `results/extra_estimators/`. Es una evaluacion preliminar, no la grilla completa.
+
+## Notes
+- Scripts were written with relative paths from the original working folder; if a script cannot find an input,
+  pass the path explicitly (all take CLI arguments).
+- `data/plate/drift_empirical_plate.csv` comes from the older 8-14 Oct plate and is kept for provenance only.
+- Assumptions in the dFBA: Michaelis-Menten uptake (Km 0.1 mM), yeast extract as equimolar amino acids (5 mmol/g),
+  OD600 → dry weight 0.4 g/L per unit.
+- Manuscript: `manuscript/DDML_SIV_MBS_v4.tex` + `discussion_conclusion_v5.tex` are earlier drafts;
+  `manuscript_v6_blue.tex` is the latest (changes of the last rounds in blue); `manuscript_consistent.tex` precedes it; `manuscript_reviewed.tex` has Tables `weak` and 8 regenerated from `results/monte_carlo`.

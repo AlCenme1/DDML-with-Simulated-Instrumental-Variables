@@ -1,0 +1,9 @@
+# Versiones con las que se corrieron las simulaciones (cluster, Python 3.6.8)
+numpy==1.19.5
+scipy==1.5.4
+pandas==1.1.5
+matplotlib
+# Modelo metabolico / dFBA / MEMOTE (Python >= 3.8)
+cobra>=0.26
+memote
+openpyxl

@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the associated manuscript."
+title: "Validating genome-scale metabolic models against growth data is a causal-inference problem (DDML-SIV)"
+authors:
+  - family-names: Centeno-Mejía
+    given-names: Alex A.
+license: MIT
