@@ -1,0 +1,29 @@
+source,aerobic,growth
+Arginine,True,0.0
+Arginine,False,0.0
+Asparagine,True,0.0
+Asparagine,False,0.0
+Lysine,True,0.0
+Lysine,False,0.0
+Glutamate,True,0.0
+Glutamate,False,0.0
+Aspartate,True,0.0
+Aspartate,False,0.0
+Alanine,True,0.0
+Alanine,False,0.0
+Serine,True,0.0
+Serine,False,0.0
+Proline,True,0.0
+Proline,False,0.0
+Glycerol,True,0.0
+Glycerol,False,0.0
+Pyruvate,True,0.0
+Pyruvate,False,0.0
+Acetate,True,0.0
+Acetate,False,0.0
+Glucose,True,0.0
+Glucose,False,0.0
+L-Lactate,True,0.0
+L-Lactate,False,0.0
+Amino acids (YE),True,9.6613330054142
+Amino acids (YE),False,0.0

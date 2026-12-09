@@ -1,0 +1,3067 @@
+fuente,pozo,rol,tiempo_h,OD_bruto,pozo_blanco,OD_blanco,OD_neto
+YE,A1,control: medio base sin inocular,0,0.523,,,
+YE,A1,control: medio base sin inocular,1,0.629,,,
+YE,A1,control: medio base sin inocular,2,0.689,,,
+YE,A1,control: medio base sin inocular,3,0.679,,,
+YE,A1,control: medio base sin inocular,4,0.699,,,
+YE,A1,control: medio base sin inocular,5,0.71,,,
+YE,A1,control: medio base sin inocular,6,0.688,,,
+YE,A1,control: medio base sin inocular,7,0.675,,,
+YE,A1,control: medio base sin inocular,8,0.671,,,
+YE,A1,control: medio base sin inocular,9,0.676,,,
+YE,A1,control: medio base sin inocular,10,0.689,,,
+YE,A1,control: medio base sin inocular,11,0.698,,,
+YE,A1,control: medio base sin inocular,12,0.671,,,
+YE,A1,control: medio base sin inocular,13,0.674,,,
+YE,A1,control: medio base sin inocular,14,0.677,,,
+YE,A1,control: medio base sin inocular,15,0.673,,,
+YE,A1,control: medio base sin inocular,16,0.679,,,
+YE,A1,control: medio base sin inocular,17,0.677,,,
+YE,A1,control: medio base sin inocular,18,0.687,,,
+YE,A1,control: medio base sin inocular,19,0.672,,,
+YE,A1,control: medio base sin inocular,20,0.676,,,
+YE,A1,control: medio base sin inocular,21,0.674,,,
+YE,A1,control: medio base sin inocular,22,0.696,,,
+YE,A1,control: medio base sin inocular,23,0.685,,,
+YE,A1,control: medio base sin inocular,24,0.685,,,
+YE,A1,control: medio base sin inocular,25,0.685,,,
+YE,A1,control: medio base sin inocular,26,0.67,,,
+YE,A1,control: medio base sin inocular,27,0.694,,,
+YE,A1,control: medio base sin inocular,28,0.685,,,
+YE,A1,control: medio base sin inocular,29,0.674,,,
+YE,A1,control: medio base sin inocular,30,0.689,,,
+YE,A1,control: medio base sin inocular,31,0.676,,,
+YE,A1,control: medio base sin inocular,32,0.682,,,
+YE,A1,control: medio base sin inocular,33,0.689,,,
+YE,A1,control: medio base sin inocular,34,0.683,,,
+YE,A1,control: medio base sin inocular,35,0.709,,,
+YE,A1,control: medio base sin inocular,36,0.686,,,
+YE,A1,control: medio base sin inocular,37,0.684,,,
+YE,A1,control: medio base sin inocular,38,0.685,,,
+YE,A1,control: medio base sin inocular,39,0.701,,,
+YE,A1,control: medio base sin inocular,40,0.695,,,
+YE,A1,control: medio base sin inocular,41,0.686,,,
+YE,A1,control: medio base sin inocular,42,0.694,,,
+YE,A1,control: medio base sin inocular,43,0.692,,,
+YE,A1,control: medio base sin inocular,44,0.713,,,
+YE,A1,control: medio base sin inocular,45,0.698,,,
+YE,A1,control: medio base sin inocular,46,0.699,,,
+YE,A1,control: medio base sin inocular,47,0.696,,,
+YE,A1,control: medio base sin inocular,48,0.729,,,
+YE,A1,control: medio base sin inocular,49,0.693,,,
+YE,A1,control: medio base sin inocular,50,0.723,,,
+YE,A1,control: medio base sin inocular,51,0.697,,,
+YE,A1,control: medio base sin inocular,52,0.699,,,
+YE,A1,control: medio base sin inocular,53,0.704,,,
+YE,A1,control: medio base sin inocular,54,0.706,,,
+YE,A1,control: medio base sin inocular,55,0.714,,,
+YE,A1,control: medio base sin inocular,56,0.698,,,
+YE,A1,control: medio base sin inocular,57,0.701,,,
+YE,A1,control: medio base sin inocular,58,0.702,,,
+YE,A1,control: medio base sin inocular,59,0.703,,,
+YE,A1,control: medio base sin inocular,60,0.707,,,
+YE,A1,control: medio base sin inocular,61,0.737,,,
+YE,A1,control: medio base sin inocular,62,0.724,,,
+YE,A1,control: medio base sin inocular,63,0.702,,,
+YE,A1,control: medio base sin inocular,64,0.702,,,
+YE,A1,control: medio base sin inocular,65,0.715,,,
+YE,A1,control: medio base sin inocular,66,0.707,,,
+YE,A1,control: medio base sin inocular,67,0.699,,,
+YE,A1,control: medio base sin inocular,68,0.701,,,
+YE,A1,control: medio base sin inocular,69,0.713,,,
+YE,A1,control: medio base sin inocular,70,0.701,,,
+YE,A1,control: medio base sin inocular,71,0.73,,,
+YE,A1,control: medio base sin inocular,72,0.714,,,
+YE,A2,control: medio base inoculado sin fuente de C,0,0.354,A1,0.523,-0.16900000000000004
+YE,A2,control: medio base inoculado sin fuente de C,1,0.414,A1,0.629,-0.21500000000000002
+YE,A2,control: medio base inoculado sin fuente de C,2,0.373,A1,0.689,-0.31599999999999995
+YE,A2,control: medio base inoculado sin fuente de C,3,0.379,A1,0.679,-0.30000000000000004
+YE,A2,control: medio base inoculado sin fuente de C,4,0.415,A1,0.699,-0.284
+YE,A2,control: medio base inoculado sin fuente de C,5,0.42,A1,0.71,-0.29
+YE,A2,control: medio base inoculado sin fuente de C,6,0.426,A1,0.688,-0.26199999999999996
+YE,A2,control: medio base inoculado sin fuente de C,7,0.425,A1,0.675,-0.25000000000000006
+YE,A2,control: medio base inoculado sin fuente de C,8,0.431,A1,0.671,-0.24000000000000005
+YE,A2,control: medio base inoculado sin fuente de C,9,0.428,A1,0.676,-0.24800000000000005
+YE,A2,control: medio base inoculado sin fuente de C,10,0.413,A1,0.689,-0.27599999999999997
+YE,A2,control: medio base inoculado sin fuente de C,11,0.427,A1,0.698,-0.27099999999999996
+YE,A2,control: medio base inoculado sin fuente de C,12,0.422,A1,0.671,-0.24900000000000005
+YE,A2,control: medio base inoculado sin fuente de C,13,0.423,A1,0.674,-0.25100000000000006
+YE,A2,control: medio base inoculado sin fuente de C,14,0.417,A1,0.677,-0.26000000000000006
+YE,A2,control: medio base inoculado sin fuente de C,15,0.426,A1,0.673,-0.24700000000000005
+YE,A2,control: medio base inoculado sin fuente de C,16,0.433,A1,0.679,-0.24600000000000005
+YE,A2,control: medio base inoculado sin fuente de C,17,0.428,A1,0.677,-0.24900000000000005
+YE,A2,control: medio base inoculado sin fuente de C,18,0.432,A1,0.687,-0.25500000000000006
+YE,A2,control: medio base inoculado sin fuente de C,19,0.426,A1,0.672,-0.24600000000000005
+YE,A2,control: medio base inoculado sin fuente de C,20,0.436,A1,0.676,-0.24000000000000005
+YE,A2,control: medio base inoculado sin fuente de C,21,0.432,A1,0.674,-0.24200000000000005
+YE,A2,control: medio base inoculado sin fuente de C,22,0.437,A1,0.696,-0.25899999999999995
+YE,A2,control: medio base inoculado sin fuente de C,23,0.408,A1,0.685,-0.2770000000000001
+YE,A2,control: medio base inoculado sin fuente de C,24,0.428,A1,0.685,-0.25700000000000006
+YE,A2,control: medio base inoculado sin fuente de C,25,0.435,A1,0.685,-0.25000000000000006
+YE,A2,control: medio base inoculado sin fuente de C,26,0.432,A1,0.67,-0.23800000000000004
+YE,A2,control: medio base inoculado sin fuente de C,27,0.43,A1,0.694,-0.26399999999999996
+YE,A2,control: medio base inoculado sin fuente de C,28,0.436,A1,0.685,-0.24900000000000005
+YE,A2,control: medio base inoculado sin fuente de C,29,0.43,A1,0.674,-0.24400000000000005
+YE,A2,control: medio base inoculado sin fuente de C,30,0.434,A1,0.689,-0.25499999999999995
+YE,A2,control: medio base inoculado sin fuente de C,31,0.427,A1,0.676,-0.24900000000000005
+YE,A2,control: medio base inoculado sin fuente de C,32,0.439,A1,0.682,-0.24300000000000005
+YE,A2,control: medio base inoculado sin fuente de C,33,0.433,A1,0.689,-0.25599999999999995
+YE,A2,control: medio base inoculado sin fuente de C,34,0.421,A1,0.683,-0.26200000000000007
+YE,A2,control: medio base inoculado sin fuente de C,35,0.43,A1,0.709,-0.27899999999999997
+YE,A2,control: medio base inoculado sin fuente de C,36,0.431,A1,0.686,-0.25500000000000006
+YE,A2,control: medio base inoculado sin fuente de C,37,0.432,A1,0.684,-0.25200000000000006
+YE,A2,control: medio base inoculado sin fuente de C,38,0.435,A1,0.685,-0.25000000000000006
+YE,A2,control: medio base inoculado sin fuente de C,39,0.416,A1,0.701,-0.285
+YE,A2,control: medio base inoculado sin fuente de C,40,0.42,A1,0.695,-0.27499999999999997
+YE,A2,control: medio base inoculado sin fuente de C,41,0.418,A1,0.686,-0.26800000000000007
+YE,A2,control: medio base inoculado sin fuente de C,42,0.42,A1,0.694,-0.27399999999999997
+YE,A2,control: medio base inoculado sin fuente de C,43,0.417,A1,0.692,-0.27499999999999997
+YE,A2,control: medio base inoculado sin fuente de C,44,0.415,A1,0.713,-0.298
+YE,A2,control: medio base inoculado sin fuente de C,45,0.419,A1,0.698,-0.27899999999999997
+YE,A2,control: medio base inoculado sin fuente de C,46,0.415,A1,0.699,-0.284
+YE,A2,control: medio base inoculado sin fuente de C,47,0.41,A1,0.696,-0.286
+YE,A2,control: medio base inoculado sin fuente de C,48,0.414,A1,0.729,-0.315
+YE,A2,control: medio base inoculado sin fuente de C,49,0.414,A1,0.693,-0.27899999999999997
+YE,A2,control: medio base inoculado sin fuente de C,50,0.417,A1,0.723,-0.306
+YE,A2,control: medio base inoculado sin fuente de C,51,0.421,A1,0.697,-0.27599999999999997
+YE,A2,control: medio base inoculado sin fuente de C,52,0.42,A1,0.699,-0.27899999999999997
+YE,A2,control: medio base inoculado sin fuente de C,53,0.412,A1,0.704,-0.292
+YE,A2,control: medio base inoculado sin fuente de C,54,0.417,A1,0.706,-0.289
+YE,A2,control: medio base inoculado sin fuente de C,55,0.418,A1,0.714,-0.296
+YE,A2,control: medio base inoculado sin fuente de C,56,0.416,A1,0.698,-0.282
+YE,A2,control: medio base inoculado sin fuente de C,57,0.414,A1,0.701,-0.287
+YE,A2,control: medio base inoculado sin fuente de C,58,0.414,A1,0.702,-0.288
+YE,A2,control: medio base inoculado sin fuente de C,59,0.42,A1,0.703,-0.283
+YE,A2,control: medio base inoculado sin fuente de C,60,0.426,A1,0.707,-0.28099999999999997
+YE,A2,control: medio base inoculado sin fuente de C,61,0.424,A1,0.737,-0.313
+YE,A2,control: medio base inoculado sin fuente de C,62,0.426,A1,0.724,-0.298
+YE,A2,control: medio base inoculado sin fuente de C,63,0.431,A1,0.702,-0.27099999999999996
+YE,A2,control: medio base inoculado sin fuente de C,64,0.419,A1,0.702,-0.283
+YE,A2,control: medio base inoculado sin fuente de C,65,0.406,A1,0.715,-0.30899999999999994
+YE,A2,control: medio base inoculado sin fuente de C,66,0.41,A1,0.707,-0.297
+YE,A2,control: medio base inoculado sin fuente de C,67,0.413,A1,0.699,-0.286
+YE,A2,control: medio base inoculado sin fuente de C,68,0.415,A1,0.701,-0.286
+YE,A2,control: medio base inoculado sin fuente de C,69,0.408,A1,0.713,-0.305
+YE,A2,control: medio base inoculado sin fuente de C,70,0.406,A1,0.701,-0.29499999999999993
+YE,A2,control: medio base inoculado sin fuente de C,71,0.41,A1,0.73,-0.32
+YE,A2,control: medio base inoculado sin fuente de C,72,0.403,A1,0.714,-0.31099999999999994
+YE,B4,blanco: YE 2% sin inocular,0,0.272,,,
+YE,B4,blanco: YE 2% sin inocular,1,0.22,,,
+YE,B4,blanco: YE 2% sin inocular,2,0.196,,,
+YE,B4,blanco: YE 2% sin inocular,3,0.183,,,
+YE,B4,blanco: YE 2% sin inocular,4,0.187,,,
+YE,B4,blanco: YE 2% sin inocular,5,0.178,,,
+YE,B4,blanco: YE 2% sin inocular,6,0.172,,,
+YE,B4,blanco: YE 2% sin inocular,7,0.181,,,
+YE,B4,blanco: YE 2% sin inocular,8,0.157,,,
+YE,B4,blanco: YE 2% sin inocular,9,0.174,,,
+YE,B4,blanco: YE 2% sin inocular,10,0.148,,,
+YE,B4,blanco: YE 2% sin inocular,11,0.154,,,
+YE,B4,blanco: YE 2% sin inocular,12,0.173,,,
+YE,B4,blanco: YE 2% sin inocular,13,0.169,,,
+YE,B4,blanco: YE 2% sin inocular,14,0.171,,,
+YE,B4,blanco: YE 2% sin inocular,15,0.175,,,
+YE,B4,blanco: YE 2% sin inocular,16,0.174,,,
+YE,B4,blanco: YE 2% sin inocular,17,0.173,,,
+YE,B4,blanco: YE 2% sin inocular,18,0.176,,,
+YE,B4,blanco: YE 2% sin inocular,19,0.161,,,
+YE,B4,blanco: YE 2% sin inocular,20,0.17,,,
+YE,B4,blanco: YE 2% sin inocular,21,0.167,,,
+YE,B4,blanco: YE 2% sin inocular,22,0.175,,,
+YE,B4,blanco: YE 2% sin inocular,23,0.186,,,
+YE,B4,blanco: YE 2% sin inocular,24,0.184,,,
+YE,B4,blanco: YE 2% sin inocular,25,0.177,,,
+YE,B4,blanco: YE 2% sin inocular,26,0.161,,,
+YE,B4,blanco: YE 2% sin inocular,27,0.167,,,
+YE,B4,blanco: YE 2% sin inocular,28,0.176,,,
+YE,B4,blanco: YE 2% sin inocular,29,0.182,,,
+YE,B4,blanco: YE 2% sin inocular,30,0.178,,,
+YE,B4,blanco: YE 2% sin inocular,31,0.19,,,
+YE,B4,blanco: YE 2% sin inocular,32,0.182,,,
+YE,B4,blanco: YE 2% sin inocular,33,0.168,,,
+YE,B4,blanco: YE 2% sin inocular,34,0.181,,,
+YE,B4,blanco: YE 2% sin inocular,35,0.182,,,
+YE,B4,blanco: YE 2% sin inocular,36,0.162,,,
+YE,B4,blanco: YE 2% sin inocular,37,0.185,,,
+YE,B4,blanco: YE 2% sin inocular,38,0.175,,,
+YE,B4,blanco: YE 2% sin inocular,39,0.189,,,
+YE,B4,blanco: YE 2% sin inocular,40,0.166,,,
+YE,B4,blanco: YE 2% sin inocular,41,0.166,,,
+YE,B4,blanco: YE 2% sin inocular,42,0.181,,,
+YE,B4,blanco: YE 2% sin inocular,43,0.184,,,
+YE,B4,blanco: YE 2% sin inocular,44,0.18,,,
+YE,B4,blanco: YE 2% sin inocular,45,0.186,,,
+YE,B4,blanco: YE 2% sin inocular,46,0.184,,,
+YE,B4,blanco: YE 2% sin inocular,47,0.187,,,
+YE,B4,blanco: YE 2% sin inocular,48,0.2,,,
+YE,B4,blanco: YE 2% sin inocular,49,0.185,,,
+YE,B4,blanco: YE 2% sin inocular,50,0.188,,,
+YE,B4,blanco: YE 2% sin inocular,51,0.178,,,
+YE,B4,blanco: YE 2% sin inocular,52,0.169,,,
+YE,B4,blanco: YE 2% sin inocular,53,0.195,,,
+YE,B4,blanco: YE 2% sin inocular,54,0.196,,,
+YE,B4,blanco: YE 2% sin inocular,55,0.186,,,
+YE,B4,blanco: YE 2% sin inocular,56,0.172,,,
+YE,B4,blanco: YE 2% sin inocular,57,0.189,,,
+YE,B4,blanco: YE 2% sin inocular,58,0.189,,,
+YE,B4,blanco: YE 2% sin inocular,59,0.188,,,
+YE,B4,blanco: YE 2% sin inocular,60,0.187,,,
+YE,B4,blanco: YE 2% sin inocular,61,0.197,,,
+YE,B4,blanco: YE 2% sin inocular,62,0.173,,,
+YE,B4,blanco: YE 2% sin inocular,63,0.174,,,
+YE,B4,blanco: YE 2% sin inocular,64,0.2,,,
+YE,B4,blanco: YE 2% sin inocular,65,0.194,,,
+YE,B4,blanco: YE 2% sin inocular,66,0.188,,,
+YE,B4,blanco: YE 2% sin inocular,67,0.197,,,
+YE,B4,blanco: YE 2% sin inocular,68,0.203,,,
+YE,B4,blanco: YE 2% sin inocular,69,0.177,,,
+YE,B4,blanco: YE 2% sin inocular,70,0.179,,,
+YE,B4,blanco: YE 2% sin inocular,71,0.191,,,
+YE,B4,blanco: YE 2% sin inocular,72,0.171,,,
+YE,A3,YE 2% rep 1,0,0.419,B4,0.272,0.14699999999999996
+YE,A3,YE 2% rep 1,1,0.387,B4,0.22,0.167
+YE,A3,YE 2% rep 1,2,0.362,B4,0.196,0.16599999999999998
+YE,A3,YE 2% rep 1,3,0.355,B4,0.183,0.172
+YE,A3,YE 2% rep 1,4,0.406,B4,0.187,0.21900000000000003
+YE,A3,YE 2% rep 1,5,0.376,B4,0.178,0.198
+YE,A3,YE 2% rep 1,6,0.369,B4,0.172,0.197
+YE,A3,YE 2% rep 1,7,0.381,B4,0.181,0.2
+YE,A3,YE 2% rep 1,8,0.379,B4,0.157,0.222
+YE,A3,YE 2% rep 1,9,0.404,B4,0.174,0.23000000000000004
+YE,A3,YE 2% rep 1,10,0.381,B4,0.148,0.233
+YE,A3,YE 2% rep 1,11,0.379,B4,0.154,0.225
+YE,A3,YE 2% rep 1,12,0.424,B4,0.173,0.251
+YE,A3,YE 2% rep 1,13,0.397,B4,0.169,0.228
+YE,A3,YE 2% rep 1,14,0.39,B4,0.171,0.219
+YE,A3,YE 2% rep 1,15,0.392,B4,0.175,0.21700000000000003
+YE,A3,YE 2% rep 1,16,0.382,B4,0.174,0.20800000000000002
+YE,A3,YE 2% rep 1,17,0.368,B4,0.173,0.195
+YE,A3,YE 2% rep 1,18,0.37,B4,0.176,0.194
+YE,A3,YE 2% rep 1,19,0.401,B4,0.161,0.24000000000000002
+YE,A3,YE 2% rep 1,20,0.405,B4,0.17,0.23500000000000001
+YE,A3,YE 2% rep 1,21,0.398,B4,0.167,0.231
+YE,A3,YE 2% rep 1,22,0.405,B4,0.175,0.23000000000000004
+YE,A3,YE 2% rep 1,23,0.384,B4,0.186,0.198
+YE,A3,YE 2% rep 1,24,0.389,B4,0.184,0.20500000000000002
+YE,A3,YE 2% rep 1,25,0.401,B4,0.177,0.22400000000000003
+YE,A3,YE 2% rep 1,26,0.411,B4,0.161,0.24999999999999997
+YE,A3,YE 2% rep 1,27,0.406,B4,0.167,0.23900000000000002
+YE,A3,YE 2% rep 1,28,0.405,B4,0.176,0.22900000000000004
+YE,A3,YE 2% rep 1,29,0.402,B4,0.182,0.22000000000000003
+YE,A3,YE 2% rep 1,30,0.397,B4,0.178,0.21900000000000003
+YE,A3,YE 2% rep 1,31,0.402,B4,0.19,0.21200000000000002
+YE,A3,YE 2% rep 1,32,0.399,B4,0.182,0.21700000000000003
+YE,A3,YE 2% rep 1,33,0.408,B4,0.168,0.23999999999999996
+YE,A3,YE 2% rep 1,34,0.41,B4,0.181,0.22899999999999998
+YE,A3,YE 2% rep 1,35,0.407,B4,0.182,0.22499999999999998
+YE,A3,YE 2% rep 1,36,0.415,B4,0.162,0.253
+YE,A3,YE 2% rep 1,37,0.406,B4,0.185,0.22100000000000003
+YE,A3,YE 2% rep 1,38,0.416,B4,0.175,0.241
+YE,A3,YE 2% rep 1,39,0.402,B4,0.189,0.21300000000000002
+YE,A3,YE 2% rep 1,40,0.412,B4,0.166,0.24599999999999997
+YE,A3,YE 2% rep 1,41,0.397,B4,0.166,0.231
+YE,A3,YE 2% rep 1,42,0.413,B4,0.181,0.23199999999999998
+YE,A3,YE 2% rep 1,43,0.402,B4,0.184,0.21800000000000003
+YE,A3,YE 2% rep 1,44,0.403,B4,0.18,0.22300000000000003
+YE,A3,YE 2% rep 1,45,0.415,B4,0.186,0.22899999999999998
+YE,A3,YE 2% rep 1,46,0.402,B4,0.184,0.21800000000000003
+YE,A3,YE 2% rep 1,47,0.408,B4,0.187,0.22099999999999997
+YE,A3,YE 2% rep 1,48,0.398,B4,0.2,0.198
+YE,A3,YE 2% rep 1,49,0.404,B4,0.185,0.21900000000000003
+YE,A3,YE 2% rep 1,50,0.409,B4,0.188,0.22099999999999997
+YE,A3,YE 2% rep 1,51,0.416,B4,0.178,0.238
+YE,A3,YE 2% rep 1,52,0.403,B4,0.169,0.234
+YE,A3,YE 2% rep 1,53,0.403,B4,0.195,0.20800000000000002
+YE,A3,YE 2% rep 1,54,0.398,B4,0.196,0.202
+YE,A3,YE 2% rep 1,55,0.405,B4,0.186,0.21900000000000003
+YE,A3,YE 2% rep 1,56,0.399,B4,0.172,0.22700000000000004
+YE,A3,YE 2% rep 1,57,0.392,B4,0.189,0.203
+YE,A3,YE 2% rep 1,58,0.39,B4,0.189,0.201
+YE,A3,YE 2% rep 1,59,0.407,B4,0.188,0.21899999999999997
+YE,A3,YE 2% rep 1,60,0.402,B4,0.187,0.21500000000000002
+YE,A3,YE 2% rep 1,61,0.392,B4,0.197,0.195
+YE,A3,YE 2% rep 1,62,0.39,B4,0.173,0.21700000000000003
+YE,A3,YE 2% rep 1,63,0.388,B4,0.174,0.21400000000000002
+YE,A3,YE 2% rep 1,64,0.382,B4,0.2,0.182
+YE,A3,YE 2% rep 1,65,0.382,B4,0.194,0.188
+YE,A3,YE 2% rep 1,66,0.394,B4,0.188,0.20600000000000002
+YE,A3,YE 2% rep 1,67,0.394,B4,0.197,0.197
+YE,A3,YE 2% rep 1,68,0.393,B4,0.203,0.19
+YE,A3,YE 2% rep 1,69,0.393,B4,0.177,0.21600000000000003
+YE,A3,YE 2% rep 1,70,0.38,B4,0.179,0.201
+YE,A3,YE 2% rep 1,71,0.401,B4,0.191,0.21000000000000002
+YE,A3,YE 2% rep 1,72,0.397,B4,0.171,0.226
+YE,A4,YE 2% rep 2,0,0.387,B4,0.272,0.11499999999999999
+YE,A4,YE 2% rep 2,1,0.381,B4,0.22,0.161
+YE,A4,YE 2% rep 2,2,0.359,B4,0.196,0.16299999999999998
+YE,A4,YE 2% rep 2,3,0.328,B4,0.183,0.14500000000000002
+YE,A4,YE 2% rep 2,4,0.344,B4,0.187,0.15699999999999997
+YE,A4,YE 2% rep 2,5,0.341,B4,0.178,0.16300000000000003
+YE,A4,YE 2% rep 2,6,0.322,B4,0.172,0.15000000000000002
+YE,A4,YE 2% rep 2,7,0.349,B4,0.181,0.16799999999999998
+YE,A4,YE 2% rep 2,8,0.308,B4,0.157,0.151
+YE,A4,YE 2% rep 2,9,0.348,B4,0.174,0.174
+YE,A4,YE 2% rep 2,10,0.337,B4,0.148,0.18900000000000003
+YE,A4,YE 2% rep 2,11,0.339,B4,0.154,0.18500000000000003
+YE,A4,YE 2% rep 2,12,0.334,B4,0.173,0.16100000000000003
+YE,A4,YE 2% rep 2,13,0.317,B4,0.169,0.148
+YE,A4,YE 2% rep 2,14,0.377,B4,0.171,0.206
+YE,A4,YE 2% rep 2,15,0.383,B4,0.175,0.20800000000000002
+YE,A4,YE 2% rep 2,16,0.36,B4,0.174,0.186
+YE,A4,YE 2% rep 2,17,0.355,B4,0.173,0.182
+YE,A4,YE 2% rep 2,18,0.342,B4,0.176,0.16600000000000004
+YE,A4,YE 2% rep 2,19,0.331,B4,0.161,0.17
+YE,A4,YE 2% rep 2,20,0.361,B4,0.17,0.19099999999999998
+YE,A4,YE 2% rep 2,21,0.365,B4,0.167,0.19799999999999998
+YE,A4,YE 2% rep 2,22,0.359,B4,0.175,0.184
+YE,A4,YE 2% rep 2,23,0.352,B4,0.186,0.16599999999999998
+YE,A4,YE 2% rep 2,24,0.373,B4,0.184,0.189
+YE,A4,YE 2% rep 2,25,0.353,B4,0.177,0.176
+YE,A4,YE 2% rep 2,26,0.368,B4,0.161,0.207
+YE,A4,YE 2% rep 2,27,0.38,B4,0.167,0.213
+YE,A4,YE 2% rep 2,28,0.355,B4,0.176,0.179
+YE,A4,YE 2% rep 2,29,0.373,B4,0.182,0.191
+YE,A4,YE 2% rep 2,30,0.356,B4,0.178,0.178
+YE,A4,YE 2% rep 2,31,0.358,B4,0.19,0.16799999999999998
+YE,A4,YE 2% rep 2,32,0.354,B4,0.182,0.172
+YE,A4,YE 2% rep 2,33,0.35,B4,0.168,0.18199999999999997
+YE,A4,YE 2% rep 2,34,0.352,B4,0.181,0.17099999999999999
+YE,A4,YE 2% rep 2,35,0.351,B4,0.182,0.16899999999999998
+YE,A4,YE 2% rep 2,36,0.358,B4,0.162,0.19599999999999998
+YE,A4,YE 2% rep 2,37,0.36,B4,0.185,0.175
+YE,A4,YE 2% rep 2,38,0.364,B4,0.175,0.189
+YE,A4,YE 2% rep 2,39,0.341,B4,0.189,0.15200000000000002
+YE,A4,YE 2% rep 2,40,0.355,B4,0.166,0.18899999999999997
+YE,A4,YE 2% rep 2,41,0.354,B4,0.166,0.18799999999999997
+YE,A4,YE 2% rep 2,42,0.367,B4,0.181,0.186
+YE,A4,YE 2% rep 2,43,0.374,B4,0.184,0.19
+YE,A4,YE 2% rep 2,44,0.384,B4,0.18,0.20400000000000001
+YE,A4,YE 2% rep 2,45,0.356,B4,0.186,0.16999999999999998
+YE,A4,YE 2% rep 2,46,0.379,B4,0.184,0.195
+YE,A4,YE 2% rep 2,47,0.392,B4,0.187,0.20500000000000002
+YE,A4,YE 2% rep 2,48,0.367,B4,0.2,0.16699999999999998
+YE,A4,YE 2% rep 2,49,0.36,B4,0.185,0.175
+YE,A4,YE 2% rep 2,50,0.347,B4,0.188,0.15899999999999997
+YE,A4,YE 2% rep 2,51,0.339,B4,0.178,0.16100000000000003
+YE,A4,YE 2% rep 2,52,0.342,B4,0.169,0.17300000000000001
+YE,A4,YE 2% rep 2,53,0.359,B4,0.195,0.16399999999999998
+YE,A4,YE 2% rep 2,54,0.35,B4,0.196,0.15399999999999997
+YE,A4,YE 2% rep 2,55,0.34,B4,0.186,0.15400000000000003
+YE,A4,YE 2% rep 2,56,0.339,B4,0.172,0.16700000000000004
+YE,A4,YE 2% rep 2,57,0.336,B4,0.189,0.14700000000000002
+YE,A4,YE 2% rep 2,58,0.333,B4,0.189,0.14400000000000002
+YE,A4,YE 2% rep 2,59,0.34,B4,0.188,0.15200000000000002
+YE,A4,YE 2% rep 2,60,0.338,B4,0.187,0.15100000000000002
+YE,A4,YE 2% rep 2,61,0.341,B4,0.197,0.14400000000000002
+YE,A4,YE 2% rep 2,62,0.327,B4,0.173,0.15400000000000003
+YE,A4,YE 2% rep 2,63,0.345,B4,0.174,0.17099999999999999
+YE,A4,YE 2% rep 2,64,0.339,B4,0.2,0.139
+YE,A4,YE 2% rep 2,65,0.34,B4,0.194,0.14600000000000002
+YE,A4,YE 2% rep 2,66,0.346,B4,0.188,0.15799999999999997
+YE,A4,YE 2% rep 2,67,0.343,B4,0.197,0.14600000000000002
+YE,A4,YE 2% rep 2,68,0.331,B4,0.203,0.128
+YE,A4,YE 2% rep 2,69,0.328,B4,0.177,0.15100000000000002
+YE,A4,YE 2% rep 2,70,0.335,B4,0.179,0.15600000000000003
+YE,A4,YE 2% rep 2,71,0.345,B4,0.191,0.15399999999999997
+YE,A4,YE 2% rep 2,72,0.336,B4,0.171,0.165
+YE,A5,YE 2% rep 3,0,0.42,B4,0.272,0.14799999999999996
+YE,A5,YE 2% rep 3,1,0.425,B4,0.22,0.205
+YE,A5,YE 2% rep 3,2,0.395,B4,0.196,0.199
+YE,A5,YE 2% rep 3,3,0.39,B4,0.183,0.20700000000000002
+YE,A5,YE 2% rep 3,4,0.386,B4,0.187,0.199
+YE,A5,YE 2% rep 3,5,0.383,B4,0.178,0.20500000000000002
+YE,A5,YE 2% rep 3,6,0.382,B4,0.172,0.21000000000000002
+YE,A5,YE 2% rep 3,7,0.382,B4,0.181,0.201
+YE,A5,YE 2% rep 3,8,0.38,B4,0.157,0.223
+YE,A5,YE 2% rep 3,9,0.387,B4,0.174,0.21300000000000002
+YE,A5,YE 2% rep 3,10,0.383,B4,0.148,0.23500000000000001
+YE,A5,YE 2% rep 3,11,0.386,B4,0.154,0.232
+YE,A5,YE 2% rep 3,12,0.391,B4,0.173,0.21800000000000003
+YE,A5,YE 2% rep 3,13,0.385,B4,0.169,0.216
+YE,A5,YE 2% rep 3,14,0.4,B4,0.171,0.229
+YE,A5,YE 2% rep 3,15,0.408,B4,0.175,0.23299999999999998
+YE,A5,YE 2% rep 3,16,0.406,B4,0.174,0.23200000000000004
+YE,A5,YE 2% rep 3,17,0.411,B4,0.173,0.238
+YE,A5,YE 2% rep 3,18,0.409,B4,0.176,0.23299999999999998
+YE,A5,YE 2% rep 3,19,0.409,B4,0.161,0.24799999999999997
+YE,A5,YE 2% rep 3,20,0.417,B4,0.17,0.24699999999999997
+YE,A5,YE 2% rep 3,21,0.423,B4,0.167,0.256
+YE,A5,YE 2% rep 3,22,0.432,B4,0.175,0.257
+YE,A5,YE 2% rep 3,23,0.434,B4,0.186,0.248
+YE,A5,YE 2% rep 3,24,0.43,B4,0.184,0.246
+YE,A5,YE 2% rep 3,25,0.433,B4,0.177,0.256
+YE,A5,YE 2% rep 3,26,0.436,B4,0.161,0.275
+YE,A5,YE 2% rep 3,27,0.457,B4,0.167,0.29000000000000004
+YE,A5,YE 2% rep 3,28,0.455,B4,0.176,0.279
+YE,A5,YE 2% rep 3,29,0.465,B4,0.182,0.28300000000000003
+YE,A5,YE 2% rep 3,30,0.452,B4,0.178,0.274
+YE,A5,YE 2% rep 3,31,0.46,B4,0.19,0.27
+YE,A5,YE 2% rep 3,32,0.451,B4,0.182,0.269
+YE,A5,YE 2% rep 3,33,0.466,B4,0.168,0.29800000000000004
+YE,A5,YE 2% rep 3,34,0.465,B4,0.181,0.28400000000000003
+YE,A5,YE 2% rep 3,35,0.461,B4,0.182,0.279
+YE,A5,YE 2% rep 3,36,0.473,B4,0.162,0.31099999999999994
+YE,A5,YE 2% rep 3,37,0.466,B4,0.185,0.281
+YE,A5,YE 2% rep 3,38,0.457,B4,0.175,0.28200000000000003
+YE,A5,YE 2% rep 3,39,0.472,B4,0.189,0.283
+YE,A5,YE 2% rep 3,40,0.471,B4,0.166,0.30499999999999994
+YE,A5,YE 2% rep 3,41,0.484,B4,0.166,0.31799999999999995
+YE,A5,YE 2% rep 3,42,0.478,B4,0.181,0.297
+YE,A5,YE 2% rep 3,43,0.475,B4,0.184,0.291
+YE,A5,YE 2% rep 3,44,0.47,B4,0.18,0.29
+YE,A5,YE 2% rep 3,45,0.462,B4,0.186,0.276
+YE,A5,YE 2% rep 3,46,0.466,B4,0.184,0.28200000000000003
+YE,A5,YE 2% rep 3,47,0.482,B4,0.187,0.295
+YE,A5,YE 2% rep 3,48,0.475,B4,0.2,0.27499999999999997
+YE,A5,YE 2% rep 3,49,0.488,B4,0.185,0.303
+YE,A5,YE 2% rep 3,50,0.475,B4,0.188,0.287
+YE,A5,YE 2% rep 3,51,0.466,B4,0.178,0.28800000000000003
+YE,A5,YE 2% rep 3,52,0.479,B4,0.169,0.30999999999999994
+YE,A5,YE 2% rep 3,53,0.474,B4,0.195,0.27899999999999997
+YE,A5,YE 2% rep 3,54,0.476,B4,0.196,0.27999999999999997
+YE,A5,YE 2% rep 3,55,0.47,B4,0.186,0.284
+YE,A5,YE 2% rep 3,56,0.478,B4,0.172,0.306
+YE,A5,YE 2% rep 3,57,0.477,B4,0.189,0.288
+YE,A5,YE 2% rep 3,58,0.474,B4,0.189,0.285
+YE,A5,YE 2% rep 3,59,0.475,B4,0.188,0.287
+YE,A5,YE 2% rep 3,60,0.479,B4,0.187,0.292
+YE,A5,YE 2% rep 3,61,0.484,B4,0.197,0.287
+YE,A5,YE 2% rep 3,62,0.482,B4,0.173,0.309
+YE,A5,YE 2% rep 3,63,0.484,B4,0.174,0.31
+YE,A5,YE 2% rep 3,64,0.485,B4,0.2,0.285
+YE,A5,YE 2% rep 3,65,0.482,B4,0.194,0.288
+YE,A5,YE 2% rep 3,66,0.481,B4,0.188,0.293
+YE,A5,YE 2% rep 3,67,0.48,B4,0.197,0.283
+YE,A5,YE 2% rep 3,68,0.48,B4,0.203,0.27699999999999997
+YE,A5,YE 2% rep 3,69,0.483,B4,0.177,0.306
+YE,A5,YE 2% rep 3,70,0.492,B4,0.179,0.313
+YE,A5,YE 2% rep 3,71,0.485,B4,0.191,0.294
+YE,A5,YE 2% rep 3,72,0.485,B4,0.171,0.31399999999999995
+YE,B5,blanco: YE 5% sin inocular,0,0.348,,,
+YE,B5,blanco: YE 5% sin inocular,1,0.293,,,
+YE,B5,blanco: YE 5% sin inocular,2,0.282,,,
+YE,B5,blanco: YE 5% sin inocular,3,0.255,,,
+YE,B5,blanco: YE 5% sin inocular,4,0.271,,,
+YE,B5,blanco: YE 5% sin inocular,5,0.26,,,
+YE,B5,blanco: YE 5% sin inocular,6,0.264,,,
+YE,B5,blanco: YE 5% sin inocular,7,0.263,,,
+YE,B5,blanco: YE 5% sin inocular,8,0.247,,,
+YE,B5,blanco: YE 5% sin inocular,9,0.264,,,
+YE,B5,blanco: YE 5% sin inocular,10,0.247,,,
+YE,B5,blanco: YE 5% sin inocular,11,0.252,,,
+YE,B5,blanco: YE 5% sin inocular,12,0.275,,,
+YE,B5,blanco: YE 5% sin inocular,13,0.269,,,
+YE,B5,blanco: YE 5% sin inocular,14,0.266,,,
+YE,B5,blanco: YE 5% sin inocular,15,0.27,,,
+YE,B5,blanco: YE 5% sin inocular,16,0.272,,,
+YE,B5,blanco: YE 5% sin inocular,17,0.267,,,
+YE,B5,blanco: YE 5% sin inocular,18,0.273,,,
+YE,B5,blanco: YE 5% sin inocular,19,0.26,,,
+YE,B5,blanco: YE 5% sin inocular,20,0.267,,,
+YE,B5,blanco: YE 5% sin inocular,21,0.263,,,
+YE,B5,blanco: YE 5% sin inocular,22,0.272,,,
+YE,B5,blanco: YE 5% sin inocular,23,0.28,,,
+YE,B5,blanco: YE 5% sin inocular,24,0.265,,,
+YE,B5,blanco: YE 5% sin inocular,25,0.271,,,
+YE,B5,blanco: YE 5% sin inocular,26,0.257,,,
+YE,B5,blanco: YE 5% sin inocular,27,0.262,,,
+YE,B5,blanco: YE 5% sin inocular,28,0.272,,,
+YE,B5,blanco: YE 5% sin inocular,29,0.275,,,
+YE,B5,blanco: YE 5% sin inocular,30,0.271,,,
+YE,B5,blanco: YE 5% sin inocular,31,0.283,,,
+YE,B5,blanco: YE 5% sin inocular,32,0.278,,,
+YE,B5,blanco: YE 5% sin inocular,33,0.263,,,
+YE,B5,blanco: YE 5% sin inocular,34,0.268,,,
+YE,B5,blanco: YE 5% sin inocular,35,0.278,,,
+YE,B5,blanco: YE 5% sin inocular,36,0.26,,,
+YE,B5,blanco: YE 5% sin inocular,37,0.276,,,
+YE,B5,blanco: YE 5% sin inocular,38,0.268,,,
+YE,B5,blanco: YE 5% sin inocular,39,0.276,,,
+YE,B5,blanco: YE 5% sin inocular,40,0.262,,,
+YE,B5,blanco: YE 5% sin inocular,41,0.265,,,
+YE,B5,blanco: YE 5% sin inocular,42,0.277,,,
+YE,B5,blanco: YE 5% sin inocular,43,0.276,,,
+YE,B5,blanco: YE 5% sin inocular,44,0.272,,,
+YE,B5,blanco: YE 5% sin inocular,45,0.273,,,
+YE,B5,blanco: YE 5% sin inocular,46,0.273,,,
+YE,B5,blanco: YE 5% sin inocular,47,0.276,,,
+YE,B5,blanco: YE 5% sin inocular,48,0.284,,,
+YE,B5,blanco: YE 5% sin inocular,49,0.277,,,
+YE,B5,blanco: YE 5% sin inocular,50,0.28,,,
+YE,B5,blanco: YE 5% sin inocular,51,0.272,,,
+YE,B5,blanco: YE 5% sin inocular,52,0.263,,,
+YE,B5,blanco: YE 5% sin inocular,53,0.284,,,
+YE,B5,blanco: YE 5% sin inocular,54,0.281,,,
+YE,B5,blanco: YE 5% sin inocular,55,0.276,,,
+YE,B5,blanco: YE 5% sin inocular,56,0.262,,,
+YE,B5,blanco: YE 5% sin inocular,57,0.281,,,
+YE,B5,blanco: YE 5% sin inocular,58,0.28,,,
+YE,B5,blanco: YE 5% sin inocular,59,0.28,,,
+YE,B5,blanco: YE 5% sin inocular,60,0.278,,,
+YE,B5,blanco: YE 5% sin inocular,61,0.285,,,
+YE,B5,blanco: YE 5% sin inocular,62,0.273,,,
+YE,B5,blanco: YE 5% sin inocular,63,0.269,,,
+YE,B5,blanco: YE 5% sin inocular,64,0.29,,,
+YE,B5,blanco: YE 5% sin inocular,65,0.28,,,
+YE,B5,blanco: YE 5% sin inocular,66,0.276,,,
+YE,B5,blanco: YE 5% sin inocular,67,0.279,,,
+YE,B5,blanco: YE 5% sin inocular,68,0.285,,,
+YE,B5,blanco: YE 5% sin inocular,69,0.271,,,
+YE,B5,blanco: YE 5% sin inocular,70,0.274,,,
+YE,B5,blanco: YE 5% sin inocular,71,0.282,,,
+YE,B5,blanco: YE 5% sin inocular,72,0.261,,,
+YE,A6,YE 5% rep 1,0,0.434,B5,0.348,0.08600000000000002
+YE,A6,YE 5% rep 1,1,0.429,B5,0.293,0.136
+YE,A6,YE 5% rep 1,2,0.399,B5,0.282,0.11700000000000005
+YE,A6,YE 5% rep 1,3,0.403,B5,0.255,0.14800000000000002
+YE,A6,YE 5% rep 1,4,0.41,B5,0.271,0.13899999999999996
+YE,A6,YE 5% rep 1,5,0.417,B5,0.26,0.15699999999999997
+YE,A6,YE 5% rep 1,6,0.421,B5,0.264,0.15699999999999997
+YE,A6,YE 5% rep 1,7,0.428,B5,0.263,0.16499999999999998
+YE,A6,YE 5% rep 1,8,0.43,B5,0.247,0.183
+YE,A6,YE 5% rep 1,9,0.453,B5,0.264,0.189
+YE,A6,YE 5% rep 1,10,0.46,B5,0.247,0.21300000000000002
+YE,A6,YE 5% rep 1,11,0.464,B5,0.252,0.21200000000000002
+YE,A6,YE 5% rep 1,12,0.48,B5,0.275,0.20499999999999996
+YE,A6,YE 5% rep 1,13,0.48,B5,0.269,0.21099999999999997
+YE,A6,YE 5% rep 1,14,0.485,B5,0.266,0.21899999999999997
+YE,A6,YE 5% rep 1,15,0.486,B5,0.27,0.21599999999999997
+YE,A6,YE 5% rep 1,16,0.488,B5,0.272,0.21599999999999997
+YE,A6,YE 5% rep 1,17,0.483,B5,0.267,0.21599999999999997
+YE,A6,YE 5% rep 1,18,0.488,B5,0.273,0.21499999999999997
+YE,A6,YE 5% rep 1,19,0.486,B5,0.26,0.22599999999999998
+YE,A6,YE 5% rep 1,20,0.496,B5,0.267,0.22899999999999998
+YE,A6,YE 5% rep 1,21,0.492,B5,0.263,0.22899999999999998
+YE,A6,YE 5% rep 1,22,0.504,B5,0.272,0.23199999999999998
+YE,A6,YE 5% rep 1,23,0.505,B5,0.28,0.22499999999999998
+YE,A6,YE 5% rep 1,24,0.503,B5,0.265,0.238
+YE,A6,YE 5% rep 1,25,0.504,B5,0.271,0.23299999999999998
+YE,A6,YE 5% rep 1,26,0.501,B5,0.257,0.244
+YE,A6,YE 5% rep 1,27,0.498,B5,0.262,0.236
+YE,A6,YE 5% rep 1,28,0.511,B5,0.272,0.239
+YE,A6,YE 5% rep 1,29,0.511,B5,0.275,0.236
+YE,A6,YE 5% rep 1,30,0.514,B5,0.271,0.243
+YE,A6,YE 5% rep 1,31,0.508,B5,0.283,0.22500000000000003
+YE,A6,YE 5% rep 1,32,0.512,B5,0.278,0.23399999999999999
+YE,A6,YE 5% rep 1,33,0.502,B5,0.263,0.239
+YE,A6,YE 5% rep 1,34,0.512,B5,0.268,0.244
+YE,A6,YE 5% rep 1,35,0.517,B5,0.278,0.239
+YE,A6,YE 5% rep 1,36,0.509,B5,0.26,0.249
+YE,A6,YE 5% rep 1,37,0.524,B5,0.276,0.248
+YE,A6,YE 5% rep 1,38,0.522,B5,0.268,0.254
+YE,A6,YE 5% rep 1,39,0.52,B5,0.276,0.244
+YE,A6,YE 5% rep 1,40,0.515,B5,0.262,0.253
+YE,A6,YE 5% rep 1,41,0.514,B5,0.265,0.249
+YE,A6,YE 5% rep 1,42,0.526,B5,0.277,0.249
+YE,A6,YE 5% rep 1,43,0.525,B5,0.276,0.249
+YE,A6,YE 5% rep 1,44,0.525,B5,0.272,0.253
+YE,A6,YE 5% rep 1,45,0.524,B5,0.273,0.251
+YE,A6,YE 5% rep 1,46,0.525,B5,0.273,0.252
+YE,A6,YE 5% rep 1,47,0.527,B5,0.276,0.251
+YE,A6,YE 5% rep 1,48,0.531,B5,0.284,0.24700000000000005
+YE,A6,YE 5% rep 1,49,0.529,B5,0.277,0.252
+YE,A6,YE 5% rep 1,50,0.529,B5,0.28,0.249
+YE,A6,YE 5% rep 1,51,0.529,B5,0.272,0.257
+YE,A6,YE 5% rep 1,52,0.517,B5,0.263,0.254
+YE,A6,YE 5% rep 1,53,0.531,B5,0.284,0.24700000000000005
+YE,A6,YE 5% rep 1,54,0.528,B5,0.281,0.247
+YE,A6,YE 5% rep 1,55,0.531,B5,0.276,0.255
+YE,A6,YE 5% rep 1,56,0.52,B5,0.262,0.258
+YE,A6,YE 5% rep 1,57,0.534,B5,0.281,0.253
+YE,A6,YE 5% rep 1,58,0.536,B5,0.28,0.256
+YE,A6,YE 5% rep 1,59,0.537,B5,0.28,0.257
+YE,A6,YE 5% rep 1,60,0.539,B5,0.278,0.261
+YE,A6,YE 5% rep 1,61,0.539,B5,0.285,0.25400000000000006
+YE,A6,YE 5% rep 1,62,0.531,B5,0.273,0.258
+YE,A6,YE 5% rep 1,63,0.531,B5,0.269,0.262
+YE,A6,YE 5% rep 1,64,0.543,B5,0.29,0.25300000000000006
+YE,A6,YE 5% rep 1,65,0.545,B5,0.28,0.265
+YE,A6,YE 5% rep 1,66,0.549,B5,0.276,0.273
+YE,A6,YE 5% rep 1,67,0.551,B5,0.279,0.272
+YE,A6,YE 5% rep 1,68,0.556,B5,0.285,0.2710000000000001
+YE,A6,YE 5% rep 1,69,0.545,B5,0.271,0.274
+YE,A6,YE 5% rep 1,70,0.548,B5,0.274,0.274
+YE,A6,YE 5% rep 1,71,0.56,B5,0.282,0.2780000000000001
+YE,A6,YE 5% rep 1,72,0.551,B5,0.261,0.29000000000000004
+YE,A7,YE 5% rep 2,0,0.445,B5,0.348,0.09700000000000003
+YE,A7,YE 5% rep 2,1,0.416,B5,0.293,0.123
+YE,A7,YE 5% rep 2,2,0.406,B5,0.282,0.12400000000000005
+YE,A7,YE 5% rep 2,3,0.412,B5,0.255,0.15699999999999997
+YE,A7,YE 5% rep 2,4,0.417,B5,0.271,0.14599999999999996
+YE,A7,YE 5% rep 2,5,0.421,B5,0.26,0.16099999999999998
+YE,A7,YE 5% rep 2,6,0.431,B5,0.264,0.16699999999999998
+YE,A7,YE 5% rep 2,7,0.433,B5,0.263,0.16999999999999998
+YE,A7,YE 5% rep 2,8,0.436,B5,0.247,0.189
+YE,A7,YE 5% rep 2,9,0.441,B5,0.264,0.177
+YE,A7,YE 5% rep 2,10,0.445,B5,0.247,0.198
+YE,A7,YE 5% rep 2,11,0.446,B5,0.252,0.194
+YE,A7,YE 5% rep 2,12,0.452,B5,0.275,0.177
+YE,A7,YE 5% rep 2,13,0.454,B5,0.269,0.185
+YE,A7,YE 5% rep 2,14,0.456,B5,0.266,0.19
+YE,A7,YE 5% rep 2,15,0.456,B5,0.27,0.186
+YE,A7,YE 5% rep 2,16,0.458,B5,0.272,0.186
+YE,A7,YE 5% rep 2,17,0.46,B5,0.267,0.193
+YE,A7,YE 5% rep 2,18,0.463,B5,0.273,0.19
+YE,A7,YE 5% rep 2,19,0.462,B5,0.26,0.202
+YE,A7,YE 5% rep 2,20,0.467,B5,0.267,0.2
+YE,A7,YE 5% rep 2,21,0.463,B5,0.263,0.2
+YE,A7,YE 5% rep 2,22,0.467,B5,0.272,0.195
+YE,A7,YE 5% rep 2,23,0.465,B5,0.28,0.185
+YE,A7,YE 5% rep 2,24,0.467,B5,0.265,0.202
+YE,A7,YE 5% rep 2,25,0.468,B5,0.271,0.197
+YE,A7,YE 5% rep 2,26,0.468,B5,0.257,0.21100000000000002
+YE,A7,YE 5% rep 2,27,0.47,B5,0.262,0.20799999999999996
+YE,A7,YE 5% rep 2,28,0.47,B5,0.272,0.19799999999999995
+YE,A7,YE 5% rep 2,29,0.473,B5,0.275,0.19799999999999995
+YE,A7,YE 5% rep 2,30,0.471,B5,0.271,0.19999999999999996
+YE,A7,YE 5% rep 2,31,0.47,B5,0.283,0.187
+YE,A7,YE 5% rep 2,32,0.472,B5,0.278,0.19399999999999995
+YE,A7,YE 5% rep 2,33,0.476,B5,0.263,0.21299999999999997
+YE,A7,YE 5% rep 2,34,0.474,B5,0.268,0.20599999999999996
+YE,A7,YE 5% rep 2,35,0.474,B5,0.278,0.19599999999999995
+YE,A7,YE 5% rep 2,36,0.474,B5,0.26,0.21399999999999997
+YE,A7,YE 5% rep 2,37,0.477,B5,0.276,0.20099999999999996
+YE,A7,YE 5% rep 2,38,0.476,B5,0.268,0.20799999999999996
+YE,A7,YE 5% rep 2,39,0.479,B5,0.276,0.20299999999999996
+YE,A7,YE 5% rep 2,40,0.476,B5,0.262,0.21399999999999997
+YE,A7,YE 5% rep 2,41,0.477,B5,0.265,0.21199999999999997
+YE,A7,YE 5% rep 2,42,0.481,B5,0.277,0.20399999999999996
+YE,A7,YE 5% rep 2,43,0.474,B5,0.276,0.19799999999999995
+YE,A7,YE 5% rep 2,44,0.476,B5,0.272,0.20399999999999996
+YE,A7,YE 5% rep 2,45,0.48,B5,0.273,0.20699999999999996
+YE,A7,YE 5% rep 2,46,0.474,B5,0.273,0.20099999999999996
+YE,A7,YE 5% rep 2,47,0.483,B5,0.276,0.20699999999999996
+YE,A7,YE 5% rep 2,48,0.48,B5,0.284,0.196
+YE,A7,YE 5% rep 2,49,0.477,B5,0.277,0.19999999999999996
+YE,A7,YE 5% rep 2,50,0.48,B5,0.28,0.19999999999999996
+YE,A7,YE 5% rep 2,51,0.482,B5,0.272,0.20999999999999996
+YE,A7,YE 5% rep 2,52,0.483,B5,0.263,0.21999999999999997
+YE,A7,YE 5% rep 2,53,0.488,B5,0.284,0.20400000000000001
+YE,A7,YE 5% rep 2,54,0.484,B5,0.281,0.20299999999999996
+YE,A7,YE 5% rep 2,55,0.492,B5,0.276,0.21599999999999997
+YE,A7,YE 5% rep 2,56,0.491,B5,0.262,0.22899999999999998
+YE,A7,YE 5% rep 2,57,0.494,B5,0.281,0.21299999999999997
+YE,A7,YE 5% rep 2,58,0.501,B5,0.28,0.22099999999999997
+YE,A7,YE 5% rep 2,59,0.497,B5,0.28,0.21699999999999997
+YE,A7,YE 5% rep 2,60,0.501,B5,0.278,0.22299999999999998
+YE,A7,YE 5% rep 2,61,0.5,B5,0.285,0.21500000000000002
+YE,A7,YE 5% rep 2,62,0.507,B5,0.273,0.23399999999999999
+YE,A7,YE 5% rep 2,63,0.508,B5,0.269,0.239
+YE,A7,YE 5% rep 2,64,0.509,B5,0.29,0.21900000000000003
+YE,A7,YE 5% rep 2,65,0.51,B5,0.28,0.22999999999999998
+YE,A7,YE 5% rep 2,66,0.511,B5,0.276,0.235
+YE,A7,YE 5% rep 2,67,0.514,B5,0.279,0.235
+YE,A7,YE 5% rep 2,68,0.515,B5,0.285,0.23000000000000004
+YE,A7,YE 5% rep 2,69,0.516,B5,0.271,0.245
+YE,A7,YE 5% rep 2,70,0.518,B5,0.274,0.244
+YE,A7,YE 5% rep 2,71,0.521,B5,0.282,0.23900000000000005
+YE,A7,YE 5% rep 2,72,0.52,B5,0.261,0.259
+YE,A8,YE 5% rep 3,0,0.606,B5,0.348,0.258
+YE,A8,YE 5% rep 3,1,0.757,B5,0.293,0.464
+YE,A8,YE 5% rep 3,2,0.858,B5,0.282,0.5760000000000001
+YE,A8,YE 5% rep 3,3,0.91,B5,0.255,0.655
+YE,A8,YE 5% rep 3,4,0.929,B5,0.271,0.658
+YE,A8,YE 5% rep 3,5,0.927,B5,0.26,0.667
+YE,A8,YE 5% rep 3,6,0.932,B5,0.264,0.668
+YE,A8,YE 5% rep 3,7,0.936,B5,0.263,0.673
+YE,A8,YE 5% rep 3,8,0.914,B5,0.247,0.667
+YE,A8,YE 5% rep 3,9,0.931,B5,0.264,0.667
+YE,A8,YE 5% rep 3,10,0.931,B5,0.247,0.684
+YE,A8,YE 5% rep 3,11,0.922,B5,0.252,0.67
+YE,A8,YE 5% rep 3,12,0.928,B5,0.275,0.653
+YE,A8,YE 5% rep 3,13,0.932,B5,0.269,0.663
+YE,A8,YE 5% rep 3,14,0.928,B5,0.266,0.662
+YE,A8,YE 5% rep 3,15,0.913,B5,0.27,0.643
+YE,A8,YE 5% rep 3,16,0.925,B5,0.272,0.653
+YE,A8,YE 5% rep 3,17,0.922,B5,0.267,0.655
+YE,A8,YE 5% rep 3,18,0.933,B5,0.273,0.66
+YE,A8,YE 5% rep 3,19,0.922,B5,0.26,0.662
+YE,A8,YE 5% rep 3,20,0.93,B5,0.267,0.663
+YE,A8,YE 5% rep 3,21,0.905,B5,0.263,0.642
+YE,A8,YE 5% rep 3,22,0.93,B5,0.272,0.658
+YE,A8,YE 5% rep 3,23,0.937,B5,0.28,0.657
+YE,A8,YE 5% rep 3,24,0.931,B5,0.265,0.666
+YE,A8,YE 5% rep 3,25,0.921,B5,0.271,0.65
+YE,A8,YE 5% rep 3,26,0.908,B5,0.257,0.651
+YE,A8,YE 5% rep 3,27,0.914,B5,0.262,0.652
+YE,A8,YE 5% rep 3,28,0.916,B5,0.272,0.644
+YE,A8,YE 5% rep 3,29,0.92,B5,0.275,0.645
+YE,A8,YE 5% rep 3,30,0.912,B5,0.271,0.641
+YE,A8,YE 5% rep 3,31,0.897,B5,0.283,0.6140000000000001
+YE,A8,YE 5% rep 3,32,0.909,B5,0.278,0.631
+YE,A8,YE 5% rep 3,33,0.899,B5,0.263,0.636
+YE,A8,YE 5% rep 3,34,0.904,B5,0.268,0.636
+YE,A8,YE 5% rep 3,35,0.894,B5,0.278,0.616
+YE,A8,YE 5% rep 3,36,0.891,B5,0.26,0.631
+YE,A8,YE 5% rep 3,37,0.899,B5,0.276,0.623
+YE,A8,YE 5% rep 3,38,0.902,B5,0.268,0.634
+YE,A8,YE 5% rep 3,39,0.888,B5,0.276,0.612
+YE,A8,YE 5% rep 3,40,0.892,B5,0.262,0.63
+YE,A8,YE 5% rep 3,41,0.881,B5,0.265,0.616
+YE,A8,YE 5% rep 3,42,0.895,B5,0.277,0.618
+YE,A8,YE 5% rep 3,43,0.882,B5,0.276,0.606
+YE,A8,YE 5% rep 3,44,0.886,B5,0.272,0.614
+YE,A8,YE 5% rep 3,45,0.882,B5,0.273,0.609
+YE,A8,YE 5% rep 3,46,0.871,B5,0.273,0.598
+YE,A8,YE 5% rep 3,47,0.882,B5,0.276,0.606
+YE,A8,YE 5% rep 3,48,0.872,B5,0.284,0.5880000000000001
+YE,A8,YE 5% rep 3,49,0.875,B5,0.277,0.598
+YE,A8,YE 5% rep 3,50,0.864,B5,0.28,0.584
+YE,A8,YE 5% rep 3,51,0.883,B5,0.272,0.611
+YE,A8,YE 5% rep 3,52,0.867,B5,0.263,0.604
+YE,A8,YE 5% rep 3,53,0.876,B5,0.284,0.5920000000000001
+YE,A8,YE 5% rep 3,54,0.864,B5,0.281,0.583
+YE,A8,YE 5% rep 3,55,0.875,B5,0.276,0.599
+YE,A8,YE 5% rep 3,56,0.865,B5,0.262,0.603
+YE,A8,YE 5% rep 3,57,0.866,B5,0.281,0.585
+YE,A8,YE 5% rep 3,58,0.871,B5,0.28,0.591
+YE,A8,YE 5% rep 3,59,0.876,B5,0.28,0.596
+YE,A8,YE 5% rep 3,60,0.873,B5,0.278,0.595
+YE,A8,YE 5% rep 3,61,0.864,B5,0.285,0.579
+YE,A8,YE 5% rep 3,62,0.876,B5,0.273,0.603
+YE,A8,YE 5% rep 3,63,0.873,B5,0.269,0.604
+YE,A8,YE 5% rep 3,64,0.869,B5,0.29,0.579
+YE,A8,YE 5% rep 3,65,0.868,B5,0.28,0.588
+YE,A8,YE 5% rep 3,66,0.87,B5,0.276,0.594
+YE,A8,YE 5% rep 3,67,0.869,B5,0.279,0.59
+YE,A8,YE 5% rep 3,68,0.866,B5,0.285,0.581
+YE,A8,YE 5% rep 3,69,0.869,B5,0.271,0.598
+YE,A8,YE 5% rep 3,70,0.867,B5,0.274,0.593
+YE,A8,YE 5% rep 3,71,0.868,B5,0.282,0.5860000000000001
+YE,A8,YE 5% rep 3,72,0.872,B5,0.261,0.611
+YE,B6,blanco: YE 10% sin inocular,0,0.382,,,
+YE,B6,blanco: YE 10% sin inocular,1,0.346,,,
+YE,B6,blanco: YE 10% sin inocular,2,0.344,,,
+YE,B6,blanco: YE 10% sin inocular,3,0.336,,,
+YE,B6,blanco: YE 10% sin inocular,4,0.348,,,
+YE,B6,blanco: YE 10% sin inocular,5,0.347,,,
+YE,B6,blanco: YE 10% sin inocular,6,0.357,,,
+YE,B6,blanco: YE 10% sin inocular,7,0.362,,,
+YE,B6,blanco: YE 10% sin inocular,8,0.364,,,
+YE,B6,blanco: YE 10% sin inocular,9,0.372,,,
+YE,B6,blanco: YE 10% sin inocular,10,0.369,,,
+YE,B6,blanco: YE 10% sin inocular,11,0.373,,,
+YE,B6,blanco: YE 10% sin inocular,12,0.389,,,
+YE,B6,blanco: YE 10% sin inocular,13,0.386,,,
+YE,B6,blanco: YE 10% sin inocular,14,0.388,,,
+YE,B6,blanco: YE 10% sin inocular,15,0.397,,,
+YE,B6,blanco: YE 10% sin inocular,16,0.396,,,
+YE,B6,blanco: YE 10% sin inocular,17,0.397,,,
+YE,B6,blanco: YE 10% sin inocular,18,0.399,,,
+YE,B6,blanco: YE 10% sin inocular,19,0.39,,,
+YE,B6,blanco: YE 10% sin inocular,20,0.395,,,
+YE,B6,blanco: YE 10% sin inocular,21,0.393,,,
+YE,B6,blanco: YE 10% sin inocular,22,0.401,,,
+YE,B6,blanco: YE 10% sin inocular,23,0.404,,,
+YE,B6,blanco: YE 10% sin inocular,24,0.406,,,
+YE,B6,blanco: YE 10% sin inocular,25,0.403,,,
+YE,B6,blanco: YE 10% sin inocular,26,0.395,,,
+YE,B6,blanco: YE 10% sin inocular,27,0.399,,,
+YE,B6,blanco: YE 10% sin inocular,28,0.405,,,
+YE,B6,blanco: YE 10% sin inocular,29,0.405,,,
+YE,B6,blanco: YE 10% sin inocular,30,0.407,,,
+YE,B6,blanco: YE 10% sin inocular,31,0.418,,,
+YE,B6,blanco: YE 10% sin inocular,32,0.404,,,
+YE,B6,blanco: YE 10% sin inocular,33,0.402,,,
+YE,B6,blanco: YE 10% sin inocular,34,0.409,,,
+YE,B6,blanco: YE 10% sin inocular,35,0.412,,,
+YE,B6,blanco: YE 10% sin inocular,36,0.403,,,
+YE,B6,blanco: YE 10% sin inocular,37,0.408,,,
+YE,B6,blanco: YE 10% sin inocular,38,0.407,,,
+YE,B6,blanco: YE 10% sin inocular,39,0.411,,,
+YE,B6,blanco: YE 10% sin inocular,40,0.404,,,
+YE,B6,blanco: YE 10% sin inocular,41,0.407,,,
+YE,B6,blanco: YE 10% sin inocular,42,0.411,,,
+YE,B6,blanco: YE 10% sin inocular,43,0.409,,,
+YE,B6,blanco: YE 10% sin inocular,44,0.406,,,
+YE,B6,blanco: YE 10% sin inocular,45,0.409,,,
+YE,B6,blanco: YE 10% sin inocular,46,0.407,,,
+YE,B6,blanco: YE 10% sin inocular,47,0.41,,,
+YE,B6,blanco: YE 10% sin inocular,48,0.42,,,
+YE,B6,blanco: YE 10% sin inocular,49,0.41,,,
+YE,B6,blanco: YE 10% sin inocular,50,0.414,,,
+YE,B6,blanco: YE 10% sin inocular,51,0.408,,,
+YE,B6,blanco: YE 10% sin inocular,52,0.406,,,
+YE,B6,blanco: YE 10% sin inocular,53,0.414,,,
+YE,B6,blanco: YE 10% sin inocular,54,0.419,,,
+YE,B6,blanco: YE 10% sin inocular,55,0.411,,,
+YE,B6,blanco: YE 10% sin inocular,56,0.409,,,
+YE,B6,blanco: YE 10% sin inocular,57,0.416,,,
+YE,B6,blanco: YE 10% sin inocular,58,0.413,,,
+YE,B6,blanco: YE 10% sin inocular,59,0.406,,,
+YE,B6,blanco: YE 10% sin inocular,60,0.408,,,
+YE,B6,blanco: YE 10% sin inocular,61,0.412,,,
+YE,B6,blanco: YE 10% sin inocular,62,0.405,,,
+YE,B6,blanco: YE 10% sin inocular,63,0.404,,,
+YE,B6,blanco: YE 10% sin inocular,64,0.413,,,
+YE,B6,blanco: YE 10% sin inocular,65,0.409,,,
+YE,B6,blanco: YE 10% sin inocular,66,0.405,,,
+YE,B6,blanco: YE 10% sin inocular,67,0.41,,,
+YE,B6,blanco: YE 10% sin inocular,68,0.415,,,
+YE,B6,blanco: YE 10% sin inocular,69,0.404,,,
+YE,B6,blanco: YE 10% sin inocular,70,0.404,,,
+YE,B6,blanco: YE 10% sin inocular,71,0.409,,,
+YE,B6,blanco: YE 10% sin inocular,72,0.401,,,
+YE,B1,YE 10% rep 1,0,0.506,B6,0.382,0.124
+YE,B1,YE 10% rep 1,1,0.504,B6,0.346,0.15800000000000003
+YE,B1,YE 10% rep 1,2,0.496,B6,0.344,0.15200000000000002
+YE,B1,YE 10% rep 1,3,0.551,B6,0.336,0.21500000000000002
+YE,B1,YE 10% rep 1,4,0.549,B6,0.348,0.20100000000000007
+YE,B1,YE 10% rep 1,5,0.531,B6,0.347,0.18400000000000005
+YE,B1,YE 10% rep 1,6,0.551,B6,0.357,0.19400000000000006
+YE,B1,YE 10% rep 1,7,0.562,B6,0.362,0.20000000000000007
+YE,B1,YE 10% rep 1,8,0.564,B6,0.364,0.19999999999999996
+YE,B1,YE 10% rep 1,9,0.596,B6,0.372,0.22399999999999998
+YE,B1,YE 10% rep 1,10,0.589,B6,0.369,0.21999999999999997
+YE,B1,YE 10% rep 1,11,0.608,B6,0.373,0.235
+YE,B1,YE 10% rep 1,12,0.578,B6,0.389,0.18899999999999995
+YE,B1,YE 10% rep 1,13,0.553,B6,0.386,0.16700000000000004
+YE,B1,YE 10% rep 1,14,0.578,B6,0.388,0.18999999999999995
+YE,B1,YE 10% rep 1,15,0.562,B6,0.397,0.16500000000000004
+YE,B1,YE 10% rep 1,16,0.559,B6,0.396,0.16300000000000003
+YE,B1,YE 10% rep 1,17,0.564,B6,0.397,0.16699999999999993
+YE,B1,YE 10% rep 1,18,0.551,B6,0.399,0.15200000000000002
+YE,B1,YE 10% rep 1,19,0.577,B6,0.39,0.18699999999999994
+YE,B1,YE 10% rep 1,20,0.592,B6,0.395,0.19699999999999995
+YE,B1,YE 10% rep 1,21,0.596,B6,0.393,0.20299999999999996
+YE,B1,YE 10% rep 1,22,0.595,B6,0.401,0.19399999999999995
+YE,B1,YE 10% rep 1,23,0.616,B6,0.404,0.21199999999999997
+YE,B1,YE 10% rep 1,24,0.664,B6,0.406,0.258
+YE,B1,YE 10% rep 1,25,0.656,B6,0.403,0.253
+YE,B1,YE 10% rep 1,26,0.671,B6,0.395,0.276
+YE,B1,YE 10% rep 1,27,0.665,B6,0.399,0.266
+YE,B1,YE 10% rep 1,28,0.682,B6,0.405,0.277
+YE,B1,YE 10% rep 1,29,0.694,B6,0.405,0.2889999999999999
+YE,B1,YE 10% rep 1,30,0.713,B6,0.407,0.306
+YE,B1,YE 10% rep 1,31,0.714,B6,0.418,0.296
+YE,B1,YE 10% rep 1,32,0.725,B6,0.404,0.32099999999999995
+YE,B1,YE 10% rep 1,33,0.764,B6,0.402,0.362
+YE,B1,YE 10% rep 1,34,0.733,B6,0.409,0.324
+YE,B1,YE 10% rep 1,35,0.751,B6,0.412,0.339
+YE,B1,YE 10% rep 1,36,0.787,B6,0.403,0.384
+YE,B1,YE 10% rep 1,37,0.769,B6,0.408,0.36100000000000004
+YE,B1,YE 10% rep 1,38,0.764,B6,0.407,0.35700000000000004
+YE,B1,YE 10% rep 1,39,0.759,B6,0.411,0.34800000000000003
+YE,B1,YE 10% rep 1,40,0.753,B6,0.404,0.349
+YE,B1,YE 10% rep 1,41,0.758,B6,0.407,0.35100000000000003
+YE,B1,YE 10% rep 1,42,0.779,B6,0.411,0.36800000000000005
+YE,B1,YE 10% rep 1,43,0.778,B6,0.409,0.36900000000000005
+YE,B1,YE 10% rep 1,44,0.767,B6,0.406,0.361
+YE,B1,YE 10% rep 1,45,0.786,B6,0.409,0.37700000000000006
+YE,B1,YE 10% rep 1,46,0.78,B6,0.407,0.37300000000000005
+YE,B1,YE 10% rep 1,47,0.777,B6,0.41,0.36700000000000005
+YE,B1,YE 10% rep 1,48,0.775,B6,0.42,0.35500000000000004
+YE,B1,YE 10% rep 1,49,0.795,B6,0.41,0.38500000000000006
+YE,B1,YE 10% rep 1,50,0.79,B6,0.414,0.37600000000000006
+YE,B1,YE 10% rep 1,51,0.792,B6,0.408,0.38400000000000006
+YE,B1,YE 10% rep 1,52,0.791,B6,0.406,0.385
+YE,B1,YE 10% rep 1,53,0.786,B6,0.414,0.37200000000000005
+YE,B1,YE 10% rep 1,54,0.785,B6,0.419,0.36600000000000005
+YE,B1,YE 10% rep 1,55,0.801,B6,0.411,0.39000000000000007
+YE,B1,YE 10% rep 1,56,0.803,B6,0.409,0.3940000000000001
+YE,B1,YE 10% rep 1,57,0.82,B6,0.416,0.40399999999999997
+YE,B1,YE 10% rep 1,58,0.832,B6,0.413,0.419
+YE,B1,YE 10% rep 1,59,0.821,B6,0.406,0.4149999999999999
+YE,B1,YE 10% rep 1,60,0.828,B6,0.408,0.42
+YE,B1,YE 10% rep 1,61,0.837,B6,0.412,0.425
+YE,B1,YE 10% rep 1,62,0.828,B6,0.405,0.42299999999999993
+YE,B1,YE 10% rep 1,63,0.836,B6,0.404,0.43199999999999994
+YE,B1,YE 10% rep 1,64,0.844,B6,0.413,0.431
+YE,B1,YE 10% rep 1,65,0.861,B6,0.409,0.452
+YE,B1,YE 10% rep 1,66,0.84,B6,0.405,0.43499999999999994
+YE,B1,YE 10% rep 1,67,0.858,B6,0.41,0.448
+YE,B1,YE 10% rep 1,68,0.862,B6,0.415,0.447
+YE,B1,YE 10% rep 1,69,0.847,B6,0.404,0.44299999999999995
+YE,B1,YE 10% rep 1,70,0.858,B6,0.404,0.45399999999999996
+YE,B1,YE 10% rep 1,71,0.861,B6,0.409,0.452
+YE,B1,YE 10% rep 1,72,0.862,B6,0.401,0.46099999999999997
+YE,B2,YE 10% rep 2,0,0.478,B6,0.382,0.09599999999999997
+YE,B2,YE 10% rep 2,1,0.434,B6,0.346,0.08800000000000002
+YE,B2,YE 10% rep 2,2,0.451,B6,0.344,0.10700000000000004
+YE,B2,YE 10% rep 2,3,0.505,B6,0.336,0.16899999999999998
+YE,B2,YE 10% rep 2,4,0.489,B6,0.348,0.14100000000000001
+YE,B2,YE 10% rep 2,5,0.53,B6,0.347,0.18300000000000005
+YE,B2,YE 10% rep 2,6,0.549,B6,0.357,0.19200000000000006
+YE,B2,YE 10% rep 2,7,0.568,B6,0.362,0.20599999999999996
+YE,B2,YE 10% rep 2,8,0.563,B6,0.364,0.19899999999999995
+YE,B2,YE 10% rep 2,9,0.541,B6,0.372,0.16900000000000004
+YE,B2,YE 10% rep 2,10,0.535,B6,0.369,0.16600000000000004
+YE,B2,YE 10% rep 2,11,0.514,B6,0.373,0.14100000000000001
+YE,B2,YE 10% rep 2,12,0.531,B6,0.389,0.14200000000000002
+YE,B2,YE 10% rep 2,13,0.536,B6,0.386,0.15000000000000002
+YE,B2,YE 10% rep 2,14,0.528,B6,0.388,0.14
+YE,B2,YE 10% rep 2,15,0.54,B6,0.397,0.14300000000000002
+YE,B2,YE 10% rep 2,16,0.539,B6,0.396,0.14300000000000002
+YE,B2,YE 10% rep 2,17,0.561,B6,0.397,0.16400000000000003
+YE,B2,YE 10% rep 2,18,0.564,B6,0.399,0.16499999999999992
+YE,B2,YE 10% rep 2,19,0.562,B6,0.39,0.17200000000000004
+YE,B2,YE 10% rep 2,20,0.577,B6,0.395,0.18199999999999994
+YE,B2,YE 10% rep 2,21,0.601,B6,0.393,0.20799999999999996
+YE,B2,YE 10% rep 2,22,0.597,B6,0.401,0.19599999999999995
+YE,B2,YE 10% rep 2,23,0.592,B6,0.404,0.18799999999999994
+YE,B2,YE 10% rep 2,24,0.639,B6,0.406,0.23299999999999998
+YE,B2,YE 10% rep 2,25,0.674,B6,0.403,0.271
+YE,B2,YE 10% rep 2,26,0.705,B6,0.395,0.30999999999999994
+YE,B2,YE 10% rep 2,27,0.7,B6,0.399,0.30099999999999993
+YE,B2,YE 10% rep 2,28,0.73,B6,0.405,0.32499999999999996
+YE,B2,YE 10% rep 2,29,0.711,B6,0.405,0.30599999999999994
+YE,B2,YE 10% rep 2,30,0.759,B6,0.407,0.35200000000000004
+YE,B2,YE 10% rep 2,31,0.782,B6,0.418,0.36400000000000005
+YE,B2,YE 10% rep 2,32,0.779,B6,0.404,0.375
+YE,B2,YE 10% rep 2,33,0.793,B6,0.402,0.391
+YE,B2,YE 10% rep 2,34,0.772,B6,0.409,0.36300000000000004
+YE,B2,YE 10% rep 2,35,0.777,B6,0.412,0.36500000000000005
+YE,B2,YE 10% rep 2,36,0.794,B6,0.403,0.391
+YE,B2,YE 10% rep 2,37,0.78,B6,0.408,0.37200000000000005
+YE,B2,YE 10% rep 2,38,0.77,B6,0.407,0.36300000000000004
+YE,B2,YE 10% rep 2,39,0.798,B6,0.411,0.38700000000000007
+YE,B2,YE 10% rep 2,40,0.794,B6,0.404,0.39
+YE,B2,YE 10% rep 2,41,0.809,B6,0.407,0.4020000000000001
+YE,B2,YE 10% rep 2,42,0.79,B6,0.411,0.37900000000000006
+YE,B2,YE 10% rep 2,43,0.799,B6,0.409,0.39000000000000007
+YE,B2,YE 10% rep 2,44,0.8,B6,0.406,0.394
+YE,B2,YE 10% rep 2,45,0.809,B6,0.409,0.4000000000000001
+YE,B2,YE 10% rep 2,46,0.778,B6,0.407,0.37100000000000005
+YE,B2,YE 10% rep 2,47,0.809,B6,0.41,0.3990000000000001
+YE,B2,YE 10% rep 2,48,0.833,B6,0.42,0.413
+YE,B2,YE 10% rep 2,49,0.805,B6,0.41,0.3950000000000001
+YE,B2,YE 10% rep 2,50,0.807,B6,0.414,0.39300000000000007
+YE,B2,YE 10% rep 2,51,0.838,B6,0.408,0.43
+YE,B2,YE 10% rep 2,52,0.829,B6,0.406,0.42299999999999993
+YE,B2,YE 10% rep 2,53,0.837,B6,0.414,0.423
+YE,B2,YE 10% rep 2,54,0.86,B6,0.419,0.441
+YE,B2,YE 10% rep 2,55,0.888,B6,0.411,0.47700000000000004
+YE,B2,YE 10% rep 2,56,0.878,B6,0.409,0.46900000000000003
+YE,B2,YE 10% rep 2,57,0.884,B6,0.416,0.468
+YE,B2,YE 10% rep 2,58,0.894,B6,0.413,0.48100000000000004
+YE,B2,YE 10% rep 2,59,0.888,B6,0.406,0.482
+YE,B2,YE 10% rep 2,60,0.915,B6,0.408,0.5070000000000001
+YE,B2,YE 10% rep 2,61,0.924,B6,0.412,0.512
+YE,B2,YE 10% rep 2,62,0.913,B6,0.405,0.508
+YE,B2,YE 10% rep 2,63,0.918,B6,0.404,0.514
+YE,B2,YE 10% rep 2,64,0.919,B6,0.413,0.506
+YE,B2,YE 10% rep 2,65,0.908,B6,0.409,0.49900000000000005
+YE,B2,YE 10% rep 2,66,0.899,B6,0.405,0.494
+YE,B2,YE 10% rep 2,67,0.91,B6,0.41,0.5
+YE,B2,YE 10% rep 2,68,0.918,B6,0.415,0.5030000000000001
+YE,B2,YE 10% rep 2,69,0.912,B6,0.404,0.508
+YE,B2,YE 10% rep 2,70,0.901,B6,0.404,0.497
+YE,B2,YE 10% rep 2,71,0.911,B6,0.409,0.502
+YE,B2,YE 10% rep 2,72,0.913,B6,0.401,0.512
+YE,B3,YE 10% rep 3,0,0.361,B6,0.382,-0.02100000000000002
+YE,B3,YE 10% rep 3,1,0.308,B6,0.346,-0.03799999999999998
+YE,B3,YE 10% rep 3,2,0.354,B6,0.344,0.010000000000000009
+YE,B3,YE 10% rep 3,3,0.325,B6,0.336,-0.01100000000000001
+YE,B3,YE 10% rep 3,4,0.366,B6,0.348,0.018000000000000016
+YE,B3,YE 10% rep 3,5,0.364,B6,0.347,0.017000000000000015
+YE,B3,YE 10% rep 3,6,0.393,B6,0.357,0.03600000000000003
+YE,B3,YE 10% rep 3,7,0.426,B6,0.362,0.064
+YE,B3,YE 10% rep 3,8,0.437,B6,0.364,0.07300000000000001
+YE,B3,YE 10% rep 3,9,0.451,B6,0.372,0.07900000000000001
+YE,B3,YE 10% rep 3,10,0.441,B6,0.369,0.07200000000000001
+YE,B3,YE 10% rep 3,11,0.462,B6,0.373,0.08900000000000002
+YE,B3,YE 10% rep 3,12,0.434,B6,0.389,0.044999999999999984
+YE,B3,YE 10% rep 3,13,0.446,B6,0.386,0.06
+YE,B3,YE 10% rep 3,14,0.472,B6,0.388,0.08399999999999996
+YE,B3,YE 10% rep 3,15,0.48,B6,0.397,0.08299999999999996
+YE,B3,YE 10% rep 3,16,0.473,B6,0.396,0.07699999999999996
+YE,B3,YE 10% rep 3,17,0.474,B6,0.397,0.07699999999999996
+YE,B3,YE 10% rep 3,18,0.49,B6,0.399,0.09099999999999997
+YE,B3,YE 10% rep 3,19,0.492,B6,0.39,0.10199999999999998
+YE,B3,YE 10% rep 3,20,0.506,B6,0.395,0.11099999999999999
+YE,B3,YE 10% rep 3,21,0.523,B6,0.393,0.13
+YE,B3,YE 10% rep 3,22,0.556,B6,0.401,0.15500000000000003
+YE,B3,YE 10% rep 3,23,0.583,B6,0.404,0.17899999999999994
+YE,B3,YE 10% rep 3,24,0.604,B6,0.406,0.19799999999999995
+YE,B3,YE 10% rep 3,25,0.621,B6,0.403,0.21799999999999997
+YE,B3,YE 10% rep 3,26,0.618,B6,0.395,0.22299999999999998
+YE,B3,YE 10% rep 3,27,0.661,B6,0.399,0.262
+YE,B3,YE 10% rep 3,28,0.676,B6,0.405,0.271
+YE,B3,YE 10% rep 3,29,0.712,B6,0.405,0.30699999999999994
+YE,B3,YE 10% rep 3,30,0.686,B6,0.407,0.2790000000000001
+YE,B3,YE 10% rep 3,31,0.708,B6,0.418,0.29
+YE,B3,YE 10% rep 3,32,0.732,B6,0.404,0.32799999999999996
+YE,B3,YE 10% rep 3,33,0.7,B6,0.402,0.29799999999999993
+YE,B3,YE 10% rep 3,34,0.717,B6,0.409,0.308
+YE,B3,YE 10% rep 3,35,0.725,B6,0.412,0.313
+YE,B3,YE 10% rep 3,36,0.729,B6,0.403,0.32599999999999996
+YE,B3,YE 10% rep 3,37,0.737,B6,0.408,0.329
+YE,B3,YE 10% rep 3,38,0.74,B6,0.407,0.333
+YE,B3,YE 10% rep 3,39,0.741,B6,0.411,0.33
+YE,B3,YE 10% rep 3,40,0.746,B6,0.404,0.34199999999999997
+YE,B3,YE 10% rep 3,41,0.747,B6,0.407,0.34
+YE,B3,YE 10% rep 3,42,0.752,B6,0.411,0.341
+YE,B3,YE 10% rep 3,43,0.745,B6,0.409,0.336
+YE,B3,YE 10% rep 3,44,0.759,B6,0.406,0.353
+YE,B3,YE 10% rep 3,45,0.745,B6,0.409,0.336
+YE,B3,YE 10% rep 3,46,0.762,B6,0.407,0.35500000000000004
+YE,B3,YE 10% rep 3,47,0.764,B6,0.41,0.35400000000000004
+YE,B3,YE 10% rep 3,48,0.758,B6,0.42,0.338
+YE,B3,YE 10% rep 3,49,0.77,B6,0.41,0.36000000000000004
+YE,B3,YE 10% rep 3,50,0.775,B6,0.414,0.36100000000000004
+YE,B3,YE 10% rep 3,51,0.775,B6,0.408,0.36700000000000005
+YE,B3,YE 10% rep 3,52,0.773,B6,0.406,0.367
+YE,B3,YE 10% rep 3,53,0.773,B6,0.414,0.35900000000000004
+YE,B3,YE 10% rep 3,54,0.783,B6,0.419,0.36400000000000005
+YE,B3,YE 10% rep 3,55,0.793,B6,0.411,0.38200000000000006
+YE,B3,YE 10% rep 3,56,0.81,B6,0.409,0.4010000000000001
+YE,B3,YE 10% rep 3,57,0.822,B6,0.416,0.40599999999999997
+YE,B3,YE 10% rep 3,58,0.826,B6,0.413,0.413
+YE,B3,YE 10% rep 3,59,0.84,B6,0.406,0.43399999999999994
+YE,B3,YE 10% rep 3,60,0.847,B6,0.408,0.439
+YE,B3,YE 10% rep 3,61,0.851,B6,0.412,0.439
+YE,B3,YE 10% rep 3,62,0.868,B6,0.405,0.46299999999999997
+YE,B3,YE 10% rep 3,63,0.872,B6,0.404,0.46799999999999997
+YE,B3,YE 10% rep 3,64,0.861,B6,0.413,0.448
+YE,B3,YE 10% rep 3,65,0.877,B6,0.409,0.468
+YE,B3,YE 10% rep 3,66,0.866,B6,0.405,0.46099999999999997
+YE,B3,YE 10% rep 3,67,0.874,B6,0.41,0.464
+YE,B3,YE 10% rep 3,68,0.874,B6,0.415,0.459
+YE,B3,YE 10% rep 3,69,0.868,B6,0.404,0.46399999999999997
+YE,B3,YE 10% rep 3,70,0.865,B6,0.404,0.46099999999999997
+YE,B3,YE 10% rep 3,71,0.869,B6,0.409,0.46
+YE,B3,YE 10% rep 3,72,0.873,B6,0.401,0.472
+PIRUVATO,C1,control: medio base sin inocular,0,0.205,,,
+PIRUVATO,C1,control: medio base sin inocular,1,0.212,,,
+PIRUVATO,C1,control: medio base sin inocular,2,0.29,,,
+PIRUVATO,C1,control: medio base sin inocular,3,0.301,,,
+PIRUVATO,C1,control: medio base sin inocular,4,0.291,,,
+PIRUVATO,C1,control: medio base sin inocular,5,0.307,,,
+PIRUVATO,C1,control: medio base sin inocular,6,0.299,,,
+PIRUVATO,C1,control: medio base sin inocular,7,0.304,,,
+PIRUVATO,C1,control: medio base sin inocular,8,0.305,,,
+PIRUVATO,C1,control: medio base sin inocular,9,0.316,,,
+PIRUVATO,C1,control: medio base sin inocular,10,0.318,,,
+PIRUVATO,C1,control: medio base sin inocular,11,0.316,,,
+PIRUVATO,C1,control: medio base sin inocular,12,0.314,,,
+PIRUVATO,C1,control: medio base sin inocular,13,0.32,,,
+PIRUVATO,C1,control: medio base sin inocular,14,0.321,,,
+PIRUVATO,C1,control: medio base sin inocular,15,0.315,,,
+PIRUVATO,C1,control: medio base sin inocular,16,0.327,,,
+PIRUVATO,C1,control: medio base sin inocular,17,0.32,,,
+PIRUVATO,C1,control: medio base sin inocular,18,0.331,,,
+PIRUVATO,C1,control: medio base sin inocular,19,0.309,,,
+PIRUVATO,C1,control: medio base sin inocular,20,0.314,,,
+PIRUVATO,C1,control: medio base sin inocular,21,0.311,,,
+PIRUVATO,C1,control: medio base sin inocular,22,0.303,,,
+PIRUVATO,C1,control: medio base sin inocular,23,0.292,,,
+PIRUVATO,C1,control: medio base sin inocular,24,0.304,,,
+PIRUVATO,C1,control: medio base sin inocular,25,0.283,,,
+PIRUVATO,C1,control: medio base sin inocular,26,0.281,,,
+PIRUVATO,C1,control: medio base sin inocular,27,0.275,,,
+PIRUVATO,C1,control: medio base sin inocular,28,0.277,,,
+PIRUVATO,C1,control: medio base sin inocular,29,0.271,,,
+PIRUVATO,C1,control: medio base sin inocular,30,0.277,,,
+PIRUVATO,C1,control: medio base sin inocular,31,0.271,,,
+PIRUVATO,C1,control: medio base sin inocular,32,0.274,,,
+PIRUVATO,C1,control: medio base sin inocular,33,0.26,,,
+PIRUVATO,C1,control: medio base sin inocular,34,0.272,,,
+PIRUVATO,C1,control: medio base sin inocular,35,0.269,,,
+PIRUVATO,C1,control: medio base sin inocular,36,0.27,,,
+PIRUVATO,C1,control: medio base sin inocular,37,0.266,,,
+PIRUVATO,C1,control: medio base sin inocular,38,0.27,,,
+PIRUVATO,C1,control: medio base sin inocular,39,0.26,,,
+PIRUVATO,C1,control: medio base sin inocular,40,0.27,,,
+PIRUVATO,C1,control: medio base sin inocular,41,0.279,,,
+PIRUVATO,C1,control: medio base sin inocular,42,0.28,,,
+PIRUVATO,C1,control: medio base sin inocular,43,0.263,,,
+PIRUVATO,C1,control: medio base sin inocular,44,0.249,,,
+PIRUVATO,C1,control: medio base sin inocular,45,0.248,,,
+PIRUVATO,C1,control: medio base sin inocular,46,0.244,,,
+PIRUVATO,C1,control: medio base sin inocular,47,0.251,,,
+PIRUVATO,C1,control: medio base sin inocular,48,0.239,,,
+PIRUVATO,C1,control: medio base sin inocular,49,0.238,,,
+PIRUVATO,C1,control: medio base sin inocular,50,0.241,,,
+PIRUVATO,C1,control: medio base sin inocular,51,0.247,,,
+PIRUVATO,C1,control: medio base sin inocular,52,0.256,,,
+PIRUVATO,C1,control: medio base sin inocular,53,0.248,,,
+PIRUVATO,C1,control: medio base sin inocular,54,0.249,,,
+PIRUVATO,C1,control: medio base sin inocular,55,0.27,,,
+PIRUVATO,C1,control: medio base sin inocular,56,0.243,,,
+PIRUVATO,C1,control: medio base sin inocular,57,0.231,,,
+PIRUVATO,C1,control: medio base sin inocular,58,0.234,,,
+PIRUVATO,C1,control: medio base sin inocular,59,0.236,,,
+PIRUVATO,C1,control: medio base sin inocular,60,0.24,,,
+PIRUVATO,C1,control: medio base sin inocular,61,0.24,,,
+PIRUVATO,C1,control: medio base sin inocular,62,0.249,,,
+PIRUVATO,C1,control: medio base sin inocular,63,0.264,,,
+PIRUVATO,C1,control: medio base sin inocular,64,0.285,,,
+PIRUVATO,C1,control: medio base sin inocular,65,0.277,,,
+PIRUVATO,C1,control: medio base sin inocular,66,0.268,,,
+PIRUVATO,C1,control: medio base sin inocular,67,0.266,,,
+PIRUVATO,C1,control: medio base sin inocular,68,0.292,,,
+PIRUVATO,C1,control: medio base sin inocular,69,0.292,,,
+PIRUVATO,C1,control: medio base sin inocular,70,0.282,,,
+PIRUVATO,C1,control: medio base sin inocular,71,0.29,,,
+PIRUVATO,C1,control: medio base sin inocular,72,0.291,,,
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,0,0.199,C1,0.205,-0.005999999999999978
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,1,0.179,C1,0.212,-0.033
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,2,0.237,C1,0.29,-0.05299999999999999
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,3,0.228,C1,0.301,-0.07299999999999998
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,4,0.226,C1,0.291,-0.06499999999999997
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,5,0.224,C1,0.307,-0.08299999999999999
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,6,0.226,C1,0.299,-0.07299999999999998
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,7,0.22,C1,0.304,-0.08399999999999999
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,8,0.226,C1,0.305,-0.07899999999999999
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,9,0.222,C1,0.316,-0.094
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,10,0.227,C1,0.318,-0.091
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,11,0.231,C1,0.316,-0.08499999999999999
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,12,0.227,C1,0.314,-0.087
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,13,0.229,C1,0.32,-0.091
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,14,0.217,C1,0.321,-0.10400000000000001
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,15,0.227,C1,0.315,-0.088
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,16,0.231,C1,0.327,-0.096
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,17,0.23,C1,0.32,-0.09
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,18,0.228,C1,0.331,-0.10300000000000001
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,19,0.234,C1,0.309,-0.07499999999999998
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,20,0.239,C1,0.314,-0.07500000000000001
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,21,0.254,C1,0.311,-0.056999999999999995
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,22,0.231,C1,0.303,-0.07199999999999998
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,23,0.22,C1,0.292,-0.07199999999999998
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,24,0.225,C1,0.304,-0.07899999999999999
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,25,0.228,C1,0.283,-0.054999999999999966
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,26,0.244,C1,0.281,-0.03700000000000003
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,27,0.231,C1,0.275,-0.04400000000000001
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,28,0.229,C1,0.277,-0.048000000000000015
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,29,0.216,C1,0.271,-0.05500000000000002
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,30,0.229,C1,0.277,-0.048000000000000015
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,31,0.226,C1,0.271,-0.04500000000000001
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,32,0.216,C1,0.274,-0.058000000000000024
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,33,0.218,C1,0.26,-0.04200000000000001
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,34,0.21,C1,0.272,-0.06200000000000003
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,35,0.228,C1,0.269,-0.04100000000000001
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,36,0.217,C1,0.27,-0.05300000000000002
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,37,0.222,C1,0.266,-0.04400000000000001
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,38,0.234,C1,0.27,-0.036000000000000004
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,39,0.209,C1,0.26,-0.05100000000000002
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,40,0.218,C1,0.27,-0.05200000000000002
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,41,0.226,C1,0.279,-0.05300000000000002
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,42,0.22,C1,0.28,-0.060000000000000026
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,43,0.216,C1,0.263,-0.047000000000000014
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,44,0.217,C1,0.249,-0.032
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,45,0.211,C1,0.248,-0.037000000000000005
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,46,0.212,C1,0.244,-0.032
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,47,0.207,C1,0.251,-0.04400000000000001
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,48,0.21,C1,0.239,-0.028999999999999998
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,49,0.216,C1,0.238,-0.021999999999999992
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,50,0.202,C1,0.241,-0.03899999999999998
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,51,0.256,C1,0.247,0.009000000000000008
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,52,0.217,C1,0.256,-0.03900000000000001
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,53,0.215,C1,0.248,-0.033
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,54,0.211,C1,0.249,-0.038000000000000006
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,55,0.211,C1,0.27,-0.059000000000000025
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,56,0.222,C1,0.243,-0.02099999999999999
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,57,0.203,C1,0.231,-0.027999999999999997
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,58,0.226,C1,0.234,-0.008000000000000007
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,59,0.207,C1,0.236,-0.028999999999999998
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,60,0.217,C1,0.24,-0.022999999999999993
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,61,0.207,C1,0.24,-0.033
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,62,0.218,C1,0.249,-0.031
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,63,0.214,C1,0.264,-0.05000000000000002
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,64,0.208,C1,0.285,-0.07699999999999999
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,65,0.213,C1,0.277,-0.06400000000000003
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,66,0.221,C1,0.268,-0.047000000000000014
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,67,0.216,C1,0.266,-0.05000000000000002
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,68,0.214,C1,0.292,-0.07799999999999999
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,69,0.225,C1,0.292,-0.06699999999999998
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,70,0.219,C1,0.282,-0.06299999999999997
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,71,0.21,C1,0.29,-0.07999999999999999
+PIRUVATO,C2,control: medio base inoculado sin fuente de C,72,0.211,C1,0.291,-0.07999999999999999
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,0,0.203,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,1,0.143,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,2,0.154,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,3,0.177,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,4,0.213,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,5,0.221,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,6,0.218,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,7,0.24,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,8,0.249,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,9,0.244,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,10,0.252,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,11,0.255,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,12,0.253,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,13,0.248,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,14,0.248,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,15,0.246,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,16,0.248,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,17,0.233,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,18,0.239,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,19,0.242,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,20,0.256,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,21,0.25,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,22,0.21,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,23,0.22,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,24,0.199,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,25,0.18,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,26,0.204,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,27,0.21,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,28,0.195,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,29,0.198,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,30,0.188,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,31,0.179,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,32,0.19,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,33,0.201,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,34,0.185,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,35,0.197,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,36,0.202,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,37,0.194,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,38,0.188,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,39,0.19,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,40,0.2,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,41,0.2,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,42,0.191,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,43,0.198,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,44,0.203,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,45,0.199,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,46,0.198,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,47,0.193,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,48,0.212,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,49,0.203,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,50,0.198,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,51,0.185,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,52,0.188,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,53,0.198,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,54,0.193,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,55,0.183,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,56,0.202,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,57,0.206,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,58,0.184,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,59,0.19,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,60,0.189,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,61,0.19,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,62,0.189,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,63,0.204,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,64,0.185,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,65,0.2,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,66,0.183,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,67,0.197,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,68,0.192,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,69,0.199,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,70,0.206,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,71,0.193,,,
+PIRUVATO,D4,blanco: Piruvato 10 mM sin inocular,72,0.213,,,
+PIRUVATO,C3,Piruvato 10 mM rep 1,0,0.158,D4,0.203,-0.04500000000000001
+PIRUVATO,C3,Piruvato 10 mM rep 1,1,0.144,D4,0.143,0.0010000000000000009
+PIRUVATO,C3,Piruvato 10 mM rep 1,2,0.164,D4,0.154,0.010000000000000009
+PIRUVATO,C3,Piruvato 10 mM rep 1,3,0.192,D4,0.177,0.015000000000000013
+PIRUVATO,C3,Piruvato 10 mM rep 1,4,0.183,D4,0.213,-0.03
+PIRUVATO,C3,Piruvato 10 mM rep 1,5,0.193,D4,0.221,-0.027999999999999997
+PIRUVATO,C3,Piruvato 10 mM rep 1,6,0.197,D4,0.218,-0.02099999999999999
+PIRUVATO,C3,Piruvato 10 mM rep 1,7,0.19,D4,0.24,-0.04999999999999999
+PIRUVATO,C3,Piruvato 10 mM rep 1,8,0.197,D4,0.249,-0.05199999999999999
+PIRUVATO,C3,Piruvato 10 mM rep 1,9,0.186,D4,0.244,-0.057999999999999996
+PIRUVATO,C3,Piruvato 10 mM rep 1,10,0.188,D4,0.252,-0.064
+PIRUVATO,C3,Piruvato 10 mM rep 1,11,0.19,D4,0.255,-0.065
+PIRUVATO,C3,Piruvato 10 mM rep 1,12,0.184,D4,0.253,-0.069
+PIRUVATO,C3,Piruvato 10 mM rep 1,13,0.198,D4,0.248,-0.04999999999999999
+PIRUVATO,C3,Piruvato 10 mM rep 1,14,0.189,D4,0.248,-0.059
+PIRUVATO,C3,Piruvato 10 mM rep 1,15,0.183,D4,0.246,-0.063
+PIRUVATO,C3,Piruvato 10 mM rep 1,16,0.199,D4,0.248,-0.04899999999999999
+PIRUVATO,C3,Piruvato 10 mM rep 1,17,0.193,D4,0.233,-0.04000000000000001
+PIRUVATO,C3,Piruvato 10 mM rep 1,18,0.19,D4,0.239,-0.04899999999999999
+PIRUVATO,C3,Piruvato 10 mM rep 1,19,0.195,D4,0.242,-0.046999999999999986
+PIRUVATO,C3,Piruvato 10 mM rep 1,20,0.225,D4,0.256,-0.031
+PIRUVATO,C3,Piruvato 10 mM rep 1,21,0.216,D4,0.25,-0.034
+PIRUVATO,C3,Piruvato 10 mM rep 1,22,0.219,D4,0.21,0.009000000000000008
+PIRUVATO,C3,Piruvato 10 mM rep 1,23,0.217,D4,0.22,-0.0030000000000000027
+PIRUVATO,C3,Piruvato 10 mM rep 1,24,0.212,D4,0.199,0.012999999999999984
+PIRUVATO,C3,Piruvato 10 mM rep 1,25,0.209,D4,0.18,0.028999999999999998
+PIRUVATO,C3,Piruvato 10 mM rep 1,26,0.202,D4,0.204,-0.001999999999999974
+PIRUVATO,C3,Piruvato 10 mM rep 1,27,0.213,D4,0.21,0.0030000000000000027
+PIRUVATO,C3,Piruvato 10 mM rep 1,28,0.205,D4,0.195,0.009999999999999981
+PIRUVATO,C3,Piruvato 10 mM rep 1,29,0.219,D4,0.198,0.02099999999999999
+PIRUVATO,C3,Piruvato 10 mM rep 1,30,0.203,D4,0.188,0.015000000000000013
+PIRUVATO,C3,Piruvato 10 mM rep 1,31,0.198,D4,0.179,0.019000000000000017
+PIRUVATO,C3,Piruvato 10 mM rep 1,32,0.203,D4,0.19,0.013000000000000012
+PIRUVATO,C3,Piruvato 10 mM rep 1,33,0.209,D4,0.201,0.00799999999999998
+PIRUVATO,C3,Piruvato 10 mM rep 1,34,0.212,D4,0.185,0.026999999999999996
+PIRUVATO,C3,Piruvato 10 mM rep 1,35,0.192,D4,0.197,-0.0050000000000000044
+PIRUVATO,C3,Piruvato 10 mM rep 1,36,0.21,D4,0.202,0.00799999999999998
+PIRUVATO,C3,Piruvato 10 mM rep 1,37,0.201,D4,0.194,0.007000000000000006
+PIRUVATO,C3,Piruvato 10 mM rep 1,38,0.203,D4,0.188,0.015000000000000013
+PIRUVATO,C3,Piruvato 10 mM rep 1,39,0.204,D4,0.19,0.013999999999999985
+PIRUVATO,C3,Piruvato 10 mM rep 1,40,0.204,D4,0.2,0.003999999999999976
+PIRUVATO,C3,Piruvato 10 mM rep 1,41,0.203,D4,0.2,0.0030000000000000027
+PIRUVATO,C3,Piruvato 10 mM rep 1,42,0.217,D4,0.191,0.025999999999999995
+PIRUVATO,C3,Piruvato 10 mM rep 1,43,0.204,D4,0.198,0.005999999999999978
+PIRUVATO,C3,Piruvato 10 mM rep 1,44,0.217,D4,0.203,0.013999999999999985
+PIRUVATO,C3,Piruvato 10 mM rep 1,45,0.211,D4,0.199,0.011999999999999983
+PIRUVATO,C3,Piruvato 10 mM rep 1,46,0.214,D4,0.198,0.015999999999999986
+PIRUVATO,C3,Piruvato 10 mM rep 1,47,0.196,D4,0.193,0.0030000000000000027
+PIRUVATO,C3,Piruvato 10 mM rep 1,48,0.206,D4,0.212,-0.006000000000000005
+PIRUVATO,C3,Piruvato 10 mM rep 1,49,0.19,D4,0.203,-0.013000000000000012
+PIRUVATO,C3,Piruvato 10 mM rep 1,50,0.186,D4,0.198,-0.01200000000000001
+PIRUVATO,C3,Piruvato 10 mM rep 1,51,0.185,D4,0.185,0.0
+PIRUVATO,C3,Piruvato 10 mM rep 1,52,0.167,D4,0.188,-0.02099999999999999
+PIRUVATO,C3,Piruvato 10 mM rep 1,53,0.172,D4,0.198,-0.026000000000000023
+PIRUVATO,C3,Piruvato 10 mM rep 1,54,0.164,D4,0.193,-0.028999999999999998
+PIRUVATO,C3,Piruvato 10 mM rep 1,55,0.195,D4,0.183,0.01200000000000001
+PIRUVATO,C3,Piruvato 10 mM rep 1,56,0.221,D4,0.202,0.01899999999999999
+PIRUVATO,C3,Piruvato 10 mM rep 1,57,0.203,D4,0.206,-0.002999999999999975
+PIRUVATO,C3,Piruvato 10 mM rep 1,58,0.199,D4,0.184,0.015000000000000013
+PIRUVATO,C3,Piruvato 10 mM rep 1,59,0.192,D4,0.19,0.0020000000000000018
+PIRUVATO,C3,Piruvato 10 mM rep 1,60,0.211,D4,0.189,0.021999999999999992
+PIRUVATO,C3,Piruvato 10 mM rep 1,61,0.217,D4,0.19,0.026999999999999996
+PIRUVATO,C3,Piruvato 10 mM rep 1,62,0.215,D4,0.189,0.025999999999999995
+PIRUVATO,C3,Piruvato 10 mM rep 1,63,0.223,D4,0.204,0.019000000000000017
+PIRUVATO,C3,Piruvato 10 mM rep 1,64,0.199,D4,0.185,0.014000000000000012
+PIRUVATO,C3,Piruvato 10 mM rep 1,65,0.216,D4,0.2,0.015999999999999986
+PIRUVATO,C3,Piruvato 10 mM rep 1,66,0.204,D4,0.183,0.02099999999999999
+PIRUVATO,C3,Piruvato 10 mM rep 1,67,0.216,D4,0.197,0.01899999999999999
+PIRUVATO,C3,Piruvato 10 mM rep 1,68,0.175,D4,0.192,-0.017000000000000015
+PIRUVATO,C3,Piruvato 10 mM rep 1,69,0.183,D4,0.199,-0.016000000000000014
+PIRUVATO,C3,Piruvato 10 mM rep 1,70,0.177,D4,0.206,-0.028999999999999998
+PIRUVATO,C3,Piruvato 10 mM rep 1,71,0.166,D4,0.193,-0.026999999999999996
+PIRUVATO,C3,Piruvato 10 mM rep 1,72,0.172,D4,0.213,-0.04100000000000001
+PIRUVATO,C4,Piruvato 10 mM rep 2,0,0.147,D4,0.203,-0.05600000000000002
+PIRUVATO,C4,Piruvato 10 mM rep 2,1,0.123,D4,0.143,-0.01999999999999999
+PIRUVATO,C4,Piruvato 10 mM rep 2,2,0.143,D4,0.154,-0.01100000000000001
+PIRUVATO,C4,Piruvato 10 mM rep 2,3,0.159,D4,0.177,-0.017999999999999988
+PIRUVATO,C4,Piruvato 10 mM rep 2,4,0.146,D4,0.213,-0.067
+PIRUVATO,C4,Piruvato 10 mM rep 2,5,0.164,D4,0.221,-0.056999999999999995
+PIRUVATO,C4,Piruvato 10 mM rep 2,6,0.146,D4,0.218,-0.07200000000000001
+PIRUVATO,C4,Piruvato 10 mM rep 2,7,0.165,D4,0.24,-0.07499999999999998
+PIRUVATO,C4,Piruvato 10 mM rep 2,8,0.156,D4,0.249,-0.093
+PIRUVATO,C4,Piruvato 10 mM rep 2,9,0.152,D4,0.244,-0.092
+PIRUVATO,C4,Piruvato 10 mM rep 2,10,0.153,D4,0.252,-0.099
+PIRUVATO,C4,Piruvato 10 mM rep 2,11,0.15,D4,0.255,-0.10500000000000001
+PIRUVATO,C4,Piruvato 10 mM rep 2,12,0.159,D4,0.253,-0.094
+PIRUVATO,C4,Piruvato 10 mM rep 2,13,0.149,D4,0.248,-0.099
+PIRUVATO,C4,Piruvato 10 mM rep 2,14,0.16,D4,0.248,-0.088
+PIRUVATO,C4,Piruvato 10 mM rep 2,15,0.148,D4,0.246,-0.098
+PIRUVATO,C4,Piruvato 10 mM rep 2,16,0.143,D4,0.248,-0.10500000000000001
+PIRUVATO,C4,Piruvato 10 mM rep 2,17,0.148,D4,0.233,-0.08500000000000002
+PIRUVATO,C4,Piruvato 10 mM rep 2,18,0.139,D4,0.239,-0.09999999999999998
+PIRUVATO,C4,Piruvato 10 mM rep 2,19,0.141,D4,0.242,-0.101
+PIRUVATO,C4,Piruvato 10 mM rep 2,20,0.146,D4,0.256,-0.11000000000000001
+PIRUVATO,C4,Piruvato 10 mM rep 2,21,0.136,D4,0.25,-0.11399999999999999
+PIRUVATO,C4,Piruvato 10 mM rep 2,22,0.143,D4,0.21,-0.067
+PIRUVATO,C4,Piruvato 10 mM rep 2,23,0.141,D4,0.22,-0.07900000000000001
+PIRUVATO,C4,Piruvato 10 mM rep 2,24,0.142,D4,0.199,-0.05700000000000002
+PIRUVATO,C4,Piruvato 10 mM rep 2,25,0.143,D4,0.18,-0.037000000000000005
+PIRUVATO,C4,Piruvato 10 mM rep 2,26,0.142,D4,0.204,-0.062
+PIRUVATO,C4,Piruvato 10 mM rep 2,27,0.137,D4,0.21,-0.07299999999999998
+PIRUVATO,C4,Piruvato 10 mM rep 2,28,0.146,D4,0.195,-0.049000000000000016
+PIRUVATO,C4,Piruvato 10 mM rep 2,29,0.138,D4,0.198,-0.06
+PIRUVATO,C4,Piruvato 10 mM rep 2,30,0.141,D4,0.188,-0.047000000000000014
+PIRUVATO,C4,Piruvato 10 mM rep 2,31,0.141,D4,0.179,-0.038000000000000006
+PIRUVATO,C4,Piruvato 10 mM rep 2,32,0.143,D4,0.19,-0.047000000000000014
+PIRUVATO,C4,Piruvato 10 mM rep 2,33,0.136,D4,0.201,-0.065
+PIRUVATO,C4,Piruvato 10 mM rep 2,34,0.139,D4,0.185,-0.045999999999999985
+PIRUVATO,C4,Piruvato 10 mM rep 2,35,0.144,D4,0.197,-0.05300000000000002
+PIRUVATO,C4,Piruvato 10 mM rep 2,36,0.143,D4,0.202,-0.059000000000000025
+PIRUVATO,C4,Piruvato 10 mM rep 2,37,0.136,D4,0.194,-0.057999999999999996
+PIRUVATO,C4,Piruvato 10 mM rep 2,38,0.144,D4,0.188,-0.04400000000000001
+PIRUVATO,C4,Piruvato 10 mM rep 2,39,0.134,D4,0.19,-0.055999999999999994
+PIRUVATO,C4,Piruvato 10 mM rep 2,40,0.136,D4,0.2,-0.064
+PIRUVATO,C4,Piruvato 10 mM rep 2,41,0.134,D4,0.2,-0.066
+PIRUVATO,C4,Piruvato 10 mM rep 2,42,0.134,D4,0.191,-0.056999999999999995
+PIRUVATO,C4,Piruvato 10 mM rep 2,43,0.135,D4,0.198,-0.063
+PIRUVATO,C4,Piruvato 10 mM rep 2,44,0.132,D4,0.203,-0.07100000000000001
+PIRUVATO,C4,Piruvato 10 mM rep 2,45,0.135,D4,0.199,-0.064
+PIRUVATO,C4,Piruvato 10 mM rep 2,46,0.137,D4,0.198,-0.061
+PIRUVATO,C4,Piruvato 10 mM rep 2,47,0.13,D4,0.193,-0.063
+PIRUVATO,C4,Piruvato 10 mM rep 2,48,0.132,D4,0.212,-0.07999999999999999
+PIRUVATO,C4,Piruvato 10 mM rep 2,49,0.134,D4,0.203,-0.069
+PIRUVATO,C4,Piruvato 10 mM rep 2,50,0.137,D4,0.198,-0.061
+PIRUVATO,C4,Piruvato 10 mM rep 2,51,0.146,D4,0.185,-0.03900000000000001
+PIRUVATO,C4,Piruvato 10 mM rep 2,52,0.141,D4,0.188,-0.047000000000000014
+PIRUVATO,C4,Piruvato 10 mM rep 2,53,0.14,D4,0.198,-0.057999999999999996
+PIRUVATO,C4,Piruvato 10 mM rep 2,54,0.145,D4,0.193,-0.048000000000000015
+PIRUVATO,C4,Piruvato 10 mM rep 2,55,0.134,D4,0.183,-0.04899999999999999
+PIRUVATO,C4,Piruvato 10 mM rep 2,56,0.135,D4,0.202,-0.067
+PIRUVATO,C4,Piruvato 10 mM rep 2,57,0.139,D4,0.206,-0.06699999999999998
+PIRUVATO,C4,Piruvato 10 mM rep 2,58,0.141,D4,0.184,-0.04300000000000001
+PIRUVATO,C4,Piruvato 10 mM rep 2,59,0.135,D4,0.19,-0.05499999999999999
+PIRUVATO,C4,Piruvato 10 mM rep 2,60,0.128,D4,0.189,-0.061
+PIRUVATO,C4,Piruvato 10 mM rep 2,61,0.125,D4,0.19,-0.065
+PIRUVATO,C4,Piruvato 10 mM rep 2,62,0.123,D4,0.189,-0.066
+PIRUVATO,C4,Piruvato 10 mM rep 2,63,0.127,D4,0.204,-0.07699999999999999
+PIRUVATO,C4,Piruvato 10 mM rep 2,64,0.128,D4,0.185,-0.056999999999999995
+PIRUVATO,C4,Piruvato 10 mM rep 2,65,0.127,D4,0.2,-0.07300000000000001
+PIRUVATO,C4,Piruvato 10 mM rep 2,66,0.131,D4,0.183,-0.05199999999999999
+PIRUVATO,C4,Piruvato 10 mM rep 2,67,0.124,D4,0.197,-0.07300000000000001
+PIRUVATO,C4,Piruvato 10 mM rep 2,68,0.131,D4,0.192,-0.061
+PIRUVATO,C4,Piruvato 10 mM rep 2,69,0.137,D4,0.199,-0.062
+PIRUVATO,C4,Piruvato 10 mM rep 2,70,0.138,D4,0.206,-0.06799999999999998
+PIRUVATO,C4,Piruvato 10 mM rep 2,71,0.133,D4,0.193,-0.06
+PIRUVATO,C4,Piruvato 10 mM rep 2,72,0.136,D4,0.213,-0.07699999999999999
+PIRUVATO,C5,Piruvato 10 mM rep 3,0,0.204,D4,0.203,0.0009999999999999731
+PIRUVATO,C5,Piruvato 10 mM rep 3,1,0.192,D4,0.143,0.049000000000000016
+PIRUVATO,C5,Piruvato 10 mM rep 3,2,0.213,D4,0.154,0.059
+PIRUVATO,C5,Piruvato 10 mM rep 3,3,0.228,D4,0.177,0.05100000000000002
+PIRUVATO,C5,Piruvato 10 mM rep 3,4,0.216,D4,0.213,0.0030000000000000027
+PIRUVATO,C5,Piruvato 10 mM rep 3,5,0.226,D4,0.221,0.0050000000000000044
+PIRUVATO,C5,Piruvato 10 mM rep 3,6,0.239,D4,0.218,0.02099999999999999
+PIRUVATO,C5,Piruvato 10 mM rep 3,7,0.251,D4,0.24,0.01100000000000001
+PIRUVATO,C5,Piruvato 10 mM rep 3,8,0.267,D4,0.249,0.018000000000000016
+PIRUVATO,C5,Piruvato 10 mM rep 3,9,0.266,D4,0.244,0.02200000000000002
+PIRUVATO,C5,Piruvato 10 mM rep 3,10,0.256,D4,0.252,0.0040000000000000036
+PIRUVATO,C5,Piruvato 10 mM rep 3,11,0.266,D4,0.255,0.01100000000000001
+PIRUVATO,C5,Piruvato 10 mM rep 3,12,0.261,D4,0.253,0.008000000000000007
+PIRUVATO,C5,Piruvato 10 mM rep 3,13,0.275,D4,0.248,0.027000000000000024
+PIRUVATO,C5,Piruvato 10 mM rep 3,14,0.255,D4,0.248,0.007000000000000006
+PIRUVATO,C5,Piruvato 10 mM rep 3,15,0.247,D4,0.246,0.0010000000000000009
+PIRUVATO,C5,Piruvato 10 mM rep 3,16,0.256,D4,0.248,0.008000000000000007
+PIRUVATO,C5,Piruvato 10 mM rep 3,17,0.247,D4,0.233,0.013999999999999985
+PIRUVATO,C5,Piruvato 10 mM rep 3,18,0.242,D4,0.239,0.0030000000000000027
+PIRUVATO,C5,Piruvato 10 mM rep 3,19,0.259,D4,0.242,0.017000000000000015
+PIRUVATO,C5,Piruvato 10 mM rep 3,20,0.267,D4,0.256,0.01100000000000001
+PIRUVATO,C5,Piruvato 10 mM rep 3,21,0.266,D4,0.25,0.016000000000000014
+PIRUVATO,C5,Piruvato 10 mM rep 3,22,0.258,D4,0.21,0.048000000000000015
+PIRUVATO,C5,Piruvato 10 mM rep 3,23,0.255,D4,0.22,0.035
+PIRUVATO,C5,Piruvato 10 mM rep 3,24,0.241,D4,0.199,0.04199999999999998
+PIRUVATO,C5,Piruvato 10 mM rep 3,25,0.276,D4,0.18,0.09600000000000003
+PIRUVATO,C5,Piruvato 10 mM rep 3,26,0.273,D4,0.204,0.06900000000000003
+PIRUVATO,C5,Piruvato 10 mM rep 3,27,0.259,D4,0.21,0.049000000000000016
+PIRUVATO,C5,Piruvato 10 mM rep 3,28,0.271,D4,0.195,0.07600000000000001
+PIRUVATO,C5,Piruvato 10 mM rep 3,29,0.253,D4,0.198,0.05499999999999999
+PIRUVATO,C5,Piruvato 10 mM rep 3,30,0.277,D4,0.188,0.08900000000000002
+PIRUVATO,C5,Piruvato 10 mM rep 3,31,0.276,D4,0.179,0.09700000000000003
+PIRUVATO,C5,Piruvato 10 mM rep 3,32,0.289,D4,0.19,0.09899999999999998
+PIRUVATO,C5,Piruvato 10 mM rep 3,33,0.254,D4,0.201,0.05299999999999999
+PIRUVATO,C5,Piruvato 10 mM rep 3,34,0.255,D4,0.185,0.07
+PIRUVATO,C5,Piruvato 10 mM rep 3,35,0.265,D4,0.197,0.068
+PIRUVATO,C5,Piruvato 10 mM rep 3,36,0.26,D4,0.202,0.057999999999999996
+PIRUVATO,C5,Piruvato 10 mM rep 3,37,0.26,D4,0.194,0.066
+PIRUVATO,C5,Piruvato 10 mM rep 3,38,0.268,D4,0.188,0.08000000000000002
+PIRUVATO,C5,Piruvato 10 mM rep 3,39,0.247,D4,0.19,0.056999999999999995
+PIRUVATO,C5,Piruvato 10 mM rep 3,40,0.242,D4,0.2,0.04199999999999998
+PIRUVATO,C5,Piruvato 10 mM rep 3,41,0.25,D4,0.2,0.04999999999999999
+PIRUVATO,C5,Piruvato 10 mM rep 3,42,0.27,D4,0.191,0.07900000000000001
+PIRUVATO,C5,Piruvato 10 mM rep 3,43,0.276,D4,0.198,0.07800000000000001
+PIRUVATO,C5,Piruvato 10 mM rep 3,44,0.267,D4,0.203,0.064
+PIRUVATO,C5,Piruvato 10 mM rep 3,45,0.266,D4,0.199,0.067
+PIRUVATO,C5,Piruvato 10 mM rep 3,46,0.282,D4,0.198,0.08399999999999996
+PIRUVATO,C5,Piruvato 10 mM rep 3,47,0.27,D4,0.193,0.07700000000000001
+PIRUVATO,C5,Piruvato 10 mM rep 3,48,0.279,D4,0.212,0.06700000000000003
+PIRUVATO,C5,Piruvato 10 mM rep 3,49,0.282,D4,0.203,0.07899999999999996
+PIRUVATO,C5,Piruvato 10 mM rep 3,50,0.275,D4,0.198,0.07700000000000001
+PIRUVATO,C5,Piruvato 10 mM rep 3,51,0.284,D4,0.185,0.09899999999999998
+PIRUVATO,C5,Piruvato 10 mM rep 3,52,0.306,D4,0.188,0.118
+PIRUVATO,C5,Piruvato 10 mM rep 3,53,0.293,D4,0.198,0.09499999999999997
+PIRUVATO,C5,Piruvato 10 mM rep 3,54,0.27,D4,0.193,0.07700000000000001
+PIRUVATO,C5,Piruvato 10 mM rep 3,55,0.269,D4,0.183,0.08600000000000002
+PIRUVATO,C5,Piruvato 10 mM rep 3,56,0.283,D4,0.202,0.08099999999999996
+PIRUVATO,C5,Piruvato 10 mM rep 3,57,0.276,D4,0.206,0.07000000000000003
+PIRUVATO,C5,Piruvato 10 mM rep 3,58,0.276,D4,0.184,0.09200000000000003
+PIRUVATO,C5,Piruvato 10 mM rep 3,59,0.265,D4,0.19,0.07500000000000001
+PIRUVATO,C5,Piruvato 10 mM rep 3,60,0.283,D4,0.189,0.09399999999999997
+PIRUVATO,C5,Piruvato 10 mM rep 3,61,0.279,D4,0.19,0.08900000000000002
+PIRUVATO,C5,Piruvato 10 mM rep 3,62,0.274,D4,0.189,0.08500000000000002
+PIRUVATO,C5,Piruvato 10 mM rep 3,63,0.249,D4,0.204,0.04500000000000001
+PIRUVATO,C5,Piruvato 10 mM rep 3,64,0.252,D4,0.185,0.067
+PIRUVATO,C5,Piruvato 10 mM rep 3,65,0.249,D4,0.2,0.04899999999999999
+PIRUVATO,C5,Piruvato 10 mM rep 3,66,0.253,D4,0.183,0.07
+PIRUVATO,C5,Piruvato 10 mM rep 3,67,0.269,D4,0.197,0.07200000000000001
+PIRUVATO,C5,Piruvato 10 mM rep 3,68,0.266,D4,0.192,0.07400000000000001
+PIRUVATO,C5,Piruvato 10 mM rep 3,69,0.281,D4,0.199,0.08200000000000002
+PIRUVATO,C5,Piruvato 10 mM rep 3,70,0.272,D4,0.206,0.06600000000000003
+PIRUVATO,C5,Piruvato 10 mM rep 3,71,0.278,D4,0.193,0.08500000000000002
+PIRUVATO,C5,Piruvato 10 mM rep 3,72,0.276,D4,0.213,0.06300000000000003
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,0,0.166,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,1,0.21,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,2,0.254,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,3,0.285,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,4,0.292,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,5,0.261,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,6,0.252,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,7,0.247,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,8,0.243,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,9,0.225,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,10,0.241,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,11,0.231,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,12,0.226,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,13,0.216,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,14,0.208,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,15,0.214,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,16,0.203,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,17,0.205,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,18,0.206,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,19,0.208,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,20,0.199,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,21,0.212,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,22,0.202,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,23,0.213,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,24,0.206,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,25,0.199,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,26,0.209,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,27,0.2,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,28,0.204,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,29,0.196,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,30,0.198,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,31,0.197,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,32,0.194,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,33,0.195,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,34,0.195,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,35,0.188,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,36,0.206,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,37,0.193,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,38,0.197,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,39,0.202,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,40,0.2,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,41,0.202,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,42,0.2,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,43,0.205,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,44,0.209,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,45,0.197,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,46,0.202,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,47,0.196,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,48,0.196,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,49,0.205,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,50,0.195,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,51,0.2,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,52,0.197,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,53,0.203,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,54,0.208,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,55,0.198,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,56,0.201,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,57,0.202,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,58,0.189,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,59,0.196,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,60,0.196,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,61,0.199,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,62,0.203,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,63,0.207,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,64,0.205,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,65,0.204,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,66,0.198,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,67,0.202,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,68,0.198,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,69,0.204,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,70,0.206,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,71,0.199,,,
+PIRUVATO,D5,blanco: Piruvato 25 mM sin inocular,72,0.206,,,
+PIRUVATO,C6,Piruvato 25 mM rep 1,0,0.171,D5,0.166,0.0050000000000000044
+PIRUVATO,C6,Piruvato 25 mM rep 1,1,0.189,D5,0.21,-0.02099999999999999
+PIRUVATO,C6,Piruvato 25 mM rep 1,2,0.205,D5,0.254,-0.049000000000000016
+PIRUVATO,C6,Piruvato 25 mM rep 1,3,0.204,D5,0.285,-0.08099999999999999
+PIRUVATO,C6,Piruvato 25 mM rep 1,4,0.217,D5,0.292,-0.07499999999999998
+PIRUVATO,C6,Piruvato 25 mM rep 1,5,0.236,D5,0.261,-0.025000000000000022
+PIRUVATO,C6,Piruvato 25 mM rep 1,6,0.22,D5,0.252,-0.032
+PIRUVATO,C6,Piruvato 25 mM rep 1,7,0.223,D5,0.247,-0.023999999999999994
+PIRUVATO,C6,Piruvato 25 mM rep 1,8,0.242,D5,0.243,-0.0010000000000000009
+PIRUVATO,C6,Piruvato 25 mM rep 1,9,0.235,D5,0.225,0.009999999999999981
+PIRUVATO,C6,Piruvato 25 mM rep 1,10,0.249,D5,0.241,0.008000000000000007
+PIRUVATO,C6,Piruvato 25 mM rep 1,11,0.263,D5,0.231,0.032
+PIRUVATO,C6,Piruvato 25 mM rep 1,12,0.238,D5,0.226,0.011999999999999983
+PIRUVATO,C6,Piruvato 25 mM rep 1,13,0.256,D5,0.216,0.04000000000000001
+PIRUVATO,C6,Piruvato 25 mM rep 1,14,0.249,D5,0.208,0.04100000000000001
+PIRUVATO,C6,Piruvato 25 mM rep 1,15,0.249,D5,0.214,0.035
+PIRUVATO,C6,Piruvato 25 mM rep 1,16,0.251,D5,0.203,0.04799999999999999
+PIRUVATO,C6,Piruvato 25 mM rep 1,17,0.249,D5,0.205,0.04400000000000001
+PIRUVATO,C6,Piruvato 25 mM rep 1,18,0.254,D5,0.206,0.048000000000000015
+PIRUVATO,C6,Piruvato 25 mM rep 1,19,0.267,D5,0.208,0.059000000000000025
+PIRUVATO,C6,Piruvato 25 mM rep 1,20,0.262,D5,0.199,0.063
+PIRUVATO,C6,Piruvato 25 mM rep 1,21,0.256,D5,0.212,0.04400000000000001
+PIRUVATO,C6,Piruvato 25 mM rep 1,22,0.254,D5,0.202,0.05199999999999999
+PIRUVATO,C6,Piruvato 25 mM rep 1,23,0.249,D5,0.213,0.036000000000000004
+PIRUVATO,C6,Piruvato 25 mM rep 1,24,0.243,D5,0.206,0.037000000000000005
+PIRUVATO,C6,Piruvato 25 mM rep 1,25,0.261,D5,0.199,0.062
+PIRUVATO,C6,Piruvato 25 mM rep 1,26,0.267,D5,0.209,0.058000000000000024
+PIRUVATO,C6,Piruvato 25 mM rep 1,27,0.286,D5,0.2,0.08599999999999997
+PIRUVATO,C6,Piruvato 25 mM rep 1,28,0.312,D5,0.204,0.10800000000000001
+PIRUVATO,C6,Piruvato 25 mM rep 1,29,0.291,D5,0.196,0.09499999999999997
+PIRUVATO,C6,Piruvato 25 mM rep 1,30,0.301,D5,0.198,0.10299999999999998
+PIRUVATO,C6,Piruvato 25 mM rep 1,31,0.267,D5,0.197,0.07
+PIRUVATO,C6,Piruvato 25 mM rep 1,32,0.258,D5,0.194,0.064
+PIRUVATO,C6,Piruvato 25 mM rep 1,33,0.265,D5,0.195,0.07
+PIRUVATO,C6,Piruvato 25 mM rep 1,34,0.256,D5,0.195,0.061
+PIRUVATO,C6,Piruvato 25 mM rep 1,35,0.258,D5,0.188,0.07
+PIRUVATO,C6,Piruvato 25 mM rep 1,36,0.28,D5,0.206,0.07400000000000004
+PIRUVATO,C6,Piruvato 25 mM rep 1,37,0.253,D5,0.193,0.06
+PIRUVATO,C6,Piruvato 25 mM rep 1,38,0.261,D5,0.197,0.064
+PIRUVATO,C6,Piruvato 25 mM rep 1,39,0.264,D5,0.202,0.062
+PIRUVATO,C6,Piruvato 25 mM rep 1,40,0.284,D5,0.2,0.08399999999999996
+PIRUVATO,C6,Piruvato 25 mM rep 1,41,0.283,D5,0.202,0.08099999999999996
+PIRUVATO,C6,Piruvato 25 mM rep 1,42,0.281,D5,0.2,0.08100000000000002
+PIRUVATO,C6,Piruvato 25 mM rep 1,43,0.259,D5,0.205,0.05400000000000002
+PIRUVATO,C6,Piruvato 25 mM rep 1,44,0.267,D5,0.209,0.058000000000000024
+PIRUVATO,C6,Piruvato 25 mM rep 1,45,0.268,D5,0.197,0.07100000000000001
+PIRUVATO,C6,Piruvato 25 mM rep 1,46,0.281,D5,0.202,0.07900000000000001
+PIRUVATO,C6,Piruvato 25 mM rep 1,47,0.257,D5,0.196,0.061
+PIRUVATO,C6,Piruvato 25 mM rep 1,48,0.268,D5,0.196,0.07200000000000001
+PIRUVATO,C6,Piruvato 25 mM rep 1,49,0.273,D5,0.205,0.06800000000000003
+PIRUVATO,C6,Piruvato 25 mM rep 1,50,0.266,D5,0.195,0.07100000000000001
+PIRUVATO,C6,Piruvato 25 mM rep 1,51,0.262,D5,0.2,0.062
+PIRUVATO,C6,Piruvato 25 mM rep 1,52,0.281,D5,0.197,0.08400000000000002
+PIRUVATO,C6,Piruvato 25 mM rep 1,53,0.264,D5,0.203,0.061
+PIRUVATO,C6,Piruvato 25 mM rep 1,54,0.278,D5,0.208,0.07000000000000003
+PIRUVATO,C6,Piruvato 25 mM rep 1,55,0.263,D5,0.198,0.065
+PIRUVATO,C6,Piruvato 25 mM rep 1,56,0.27,D5,0.201,0.069
+PIRUVATO,C6,Piruvato 25 mM rep 1,57,0.266,D5,0.202,0.064
+PIRUVATO,C6,Piruvato 25 mM rep 1,58,0.272,D5,0.189,0.08300000000000002
+PIRUVATO,C6,Piruvato 25 mM rep 1,59,0.256,D5,0.196,0.06
+PIRUVATO,C6,Piruvato 25 mM rep 1,60,0.263,D5,0.196,0.067
+PIRUVATO,C6,Piruvato 25 mM rep 1,61,0.285,D5,0.199,0.08599999999999997
+PIRUVATO,C6,Piruvato 25 mM rep 1,62,0.274,D5,0.203,0.07100000000000001
+PIRUVATO,C6,Piruvato 25 mM rep 1,63,0.273,D5,0.207,0.06600000000000003
+PIRUVATO,C6,Piruvato 25 mM rep 1,64,0.273,D5,0.205,0.06800000000000003
+PIRUVATO,C6,Piruvato 25 mM rep 1,65,0.274,D5,0.204,0.07000000000000003
+PIRUVATO,C6,Piruvato 25 mM rep 1,66,0.264,D5,0.198,0.066
+PIRUVATO,C6,Piruvato 25 mM rep 1,67,0.269,D5,0.202,0.067
+PIRUVATO,C6,Piruvato 25 mM rep 1,68,0.256,D5,0.198,0.057999999999999996
+PIRUVATO,C6,Piruvato 25 mM rep 1,69,0.262,D5,0.204,0.058000000000000024
+PIRUVATO,C6,Piruvato 25 mM rep 1,70,0.272,D5,0.206,0.06600000000000003
+PIRUVATO,C6,Piruvato 25 mM rep 1,71,0.258,D5,0.199,0.059
+PIRUVATO,C6,Piruvato 25 mM rep 1,72,0.26,D5,0.206,0.05400000000000002
+PIRUVATO,C7,Piruvato 25 mM rep 2,0,0.33,D5,0.166,0.164
+PIRUVATO,C7,Piruvato 25 mM rep 2,1,0.397,D5,0.21,0.18700000000000003
+PIRUVATO,C7,Piruvato 25 mM rep 2,2,0.434,D5,0.254,0.18
+PIRUVATO,C7,Piruvato 25 mM rep 2,3,0.439,D5,0.285,0.15400000000000003
+PIRUVATO,C7,Piruvato 25 mM rep 2,4,0.443,D5,0.292,0.15100000000000002
+PIRUVATO,C7,Piruvato 25 mM rep 2,5,0.461,D5,0.261,0.2
+PIRUVATO,C7,Piruvato 25 mM rep 2,6,0.44,D5,0.252,0.188
+PIRUVATO,C7,Piruvato 25 mM rep 2,7,0.436,D5,0.247,0.189
+PIRUVATO,C7,Piruvato 25 mM rep 2,8,0.431,D5,0.243,0.188
+PIRUVATO,C7,Piruvato 25 mM rep 2,9,0.432,D5,0.225,0.207
+PIRUVATO,C7,Piruvato 25 mM rep 2,10,0.424,D5,0.241,0.183
+PIRUVATO,C7,Piruvato 25 mM rep 2,11,0.432,D5,0.231,0.20099999999999998
+PIRUVATO,C7,Piruvato 25 mM rep 2,12,0.416,D5,0.226,0.18999999999999997
+PIRUVATO,C7,Piruvato 25 mM rep 2,13,0.412,D5,0.216,0.19599999999999998
+PIRUVATO,C7,Piruvato 25 mM rep 2,14,0.426,D5,0.208,0.218
+PIRUVATO,C7,Piruvato 25 mM rep 2,15,0.42,D5,0.214,0.206
+PIRUVATO,C7,Piruvato 25 mM rep 2,16,0.419,D5,0.203,0.21599999999999997
+PIRUVATO,C7,Piruvato 25 mM rep 2,17,0.423,D5,0.205,0.218
+PIRUVATO,C7,Piruvato 25 mM rep 2,18,0.418,D5,0.206,0.212
+PIRUVATO,C7,Piruvato 25 mM rep 2,19,0.423,D5,0.208,0.215
+PIRUVATO,C7,Piruvato 25 mM rep 2,20,0.417,D5,0.199,0.21799999999999997
+PIRUVATO,C7,Piruvato 25 mM rep 2,21,0.427,D5,0.212,0.215
+PIRUVATO,C7,Piruvato 25 mM rep 2,22,0.424,D5,0.202,0.22199999999999998
+PIRUVATO,C7,Piruvato 25 mM rep 2,23,0.418,D5,0.213,0.205
+PIRUVATO,C7,Piruvato 25 mM rep 2,24,0.423,D5,0.206,0.217
+PIRUVATO,C7,Piruvato 25 mM rep 2,25,0.42,D5,0.199,0.22099999999999997
+PIRUVATO,C7,Piruvato 25 mM rep 2,26,0.428,D5,0.209,0.219
+PIRUVATO,C7,Piruvato 25 mM rep 2,27,0.432,D5,0.2,0.23199999999999998
+PIRUVATO,C7,Piruvato 25 mM rep 2,28,0.432,D5,0.204,0.228
+PIRUVATO,C7,Piruvato 25 mM rep 2,29,0.428,D5,0.196,0.23199999999999998
+PIRUVATO,C7,Piruvato 25 mM rep 2,30,0.44,D5,0.198,0.242
+PIRUVATO,C7,Piruvato 25 mM rep 2,31,0.426,D5,0.197,0.22899999999999998
+PIRUVATO,C7,Piruvato 25 mM rep 2,32,0.428,D5,0.194,0.23399999999999999
+PIRUVATO,C7,Piruvato 25 mM rep 2,33,0.436,D5,0.195,0.241
+PIRUVATO,C7,Piruvato 25 mM rep 2,34,0.423,D5,0.195,0.22799999999999998
+PIRUVATO,C7,Piruvato 25 mM rep 2,35,0.44,D5,0.188,0.252
+PIRUVATO,C7,Piruvato 25 mM rep 2,36,0.443,D5,0.206,0.23700000000000002
+PIRUVATO,C7,Piruvato 25 mM rep 2,37,0.433,D5,0.193,0.24
+PIRUVATO,C7,Piruvato 25 mM rep 2,38,0.436,D5,0.197,0.239
+PIRUVATO,C7,Piruvato 25 mM rep 2,39,0.437,D5,0.202,0.235
+PIRUVATO,C7,Piruvato 25 mM rep 2,40,0.444,D5,0.2,0.244
+PIRUVATO,C7,Piruvato 25 mM rep 2,41,0.443,D5,0.202,0.241
+PIRUVATO,C7,Piruvato 25 mM rep 2,42,0.434,D5,0.2,0.23399999999999999
+PIRUVATO,C7,Piruvato 25 mM rep 2,43,0.441,D5,0.205,0.23600000000000002
+PIRUVATO,C7,Piruvato 25 mM rep 2,44,0.445,D5,0.209,0.23600000000000002
+PIRUVATO,C7,Piruvato 25 mM rep 2,45,0.438,D5,0.197,0.241
+PIRUVATO,C7,Piruvato 25 mM rep 2,46,0.444,D5,0.202,0.242
+PIRUVATO,C7,Piruvato 25 mM rep 2,47,0.444,D5,0.196,0.248
+PIRUVATO,C7,Piruvato 25 mM rep 2,48,0.445,D5,0.196,0.249
+PIRUVATO,C7,Piruvato 25 mM rep 2,49,0.457,D5,0.205,0.252
+PIRUVATO,C7,Piruvato 25 mM rep 2,50,0.447,D5,0.195,0.252
+PIRUVATO,C7,Piruvato 25 mM rep 2,51,0.45,D5,0.2,0.25
+PIRUVATO,C7,Piruvato 25 mM rep 2,52,0.46,D5,0.197,0.263
+PIRUVATO,C7,Piruvato 25 mM rep 2,53,0.448,D5,0.203,0.245
+PIRUVATO,C7,Piruvato 25 mM rep 2,54,0.447,D5,0.208,0.23900000000000002
+PIRUVATO,C7,Piruvato 25 mM rep 2,55,0.453,D5,0.198,0.255
+PIRUVATO,C7,Piruvato 25 mM rep 2,56,0.467,D5,0.201,0.266
+PIRUVATO,C7,Piruvato 25 mM rep 2,57,0.452,D5,0.202,0.25
+PIRUVATO,C7,Piruvato 25 mM rep 2,58,0.458,D5,0.189,0.269
+PIRUVATO,C7,Piruvato 25 mM rep 2,59,0.456,D5,0.196,0.26
+PIRUVATO,C7,Piruvato 25 mM rep 2,60,0.461,D5,0.196,0.265
+PIRUVATO,C7,Piruvato 25 mM rep 2,61,0.451,D5,0.199,0.252
+PIRUVATO,C7,Piruvato 25 mM rep 2,62,0.456,D5,0.203,0.253
+PIRUVATO,C7,Piruvato 25 mM rep 2,63,0.454,D5,0.207,0.24700000000000003
+PIRUVATO,C7,Piruvato 25 mM rep 2,64,0.458,D5,0.205,0.253
+PIRUVATO,C7,Piruvato 25 mM rep 2,65,0.457,D5,0.204,0.253
+PIRUVATO,C7,Piruvato 25 mM rep 2,66,0.46,D5,0.198,0.262
+PIRUVATO,C7,Piruvato 25 mM rep 2,67,0.457,D5,0.202,0.255
+PIRUVATO,C7,Piruvato 25 mM rep 2,68,0.456,D5,0.198,0.258
+PIRUVATO,C7,Piruvato 25 mM rep 2,69,0.462,D5,0.204,0.258
+PIRUVATO,C7,Piruvato 25 mM rep 2,70,0.461,D5,0.206,0.255
+PIRUVATO,C7,Piruvato 25 mM rep 2,71,0.462,D5,0.199,0.263
+PIRUVATO,C7,Piruvato 25 mM rep 2,72,0.466,D5,0.206,0.26
+PIRUVATO,C8,Piruvato 25 mM rep 3,0,0.332,D5,0.166,0.166
+PIRUVATO,C8,Piruvato 25 mM rep 3,1,0.417,D5,0.21,0.207
+PIRUVATO,C8,Piruvato 25 mM rep 3,2,0.47,D5,0.254,0.21599999999999997
+PIRUVATO,C8,Piruvato 25 mM rep 3,3,0.457,D5,0.285,0.17200000000000004
+PIRUVATO,C8,Piruvato 25 mM rep 3,4,0.473,D5,0.292,0.181
+PIRUVATO,C8,Piruvato 25 mM rep 3,5,0.476,D5,0.261,0.21499999999999997
+PIRUVATO,C8,Piruvato 25 mM rep 3,6,0.49,D5,0.252,0.238
+PIRUVATO,C8,Piruvato 25 mM rep 3,7,0.485,D5,0.247,0.238
+PIRUVATO,C8,Piruvato 25 mM rep 3,8,0.494,D5,0.243,0.251
+PIRUVATO,C8,Piruvato 25 mM rep 3,9,0.502,D5,0.225,0.277
+PIRUVATO,C8,Piruvato 25 mM rep 3,10,0.506,D5,0.241,0.265
+PIRUVATO,C8,Piruvato 25 mM rep 3,11,0.526,D5,0.231,0.29500000000000004
+PIRUVATO,C8,Piruvato 25 mM rep 3,12,0.511,D5,0.226,0.28500000000000003
+PIRUVATO,C8,Piruvato 25 mM rep 3,13,0.514,D5,0.216,0.29800000000000004
+PIRUVATO,C8,Piruvato 25 mM rep 3,14,0.515,D5,0.208,0.30700000000000005
+PIRUVATO,C8,Piruvato 25 mM rep 3,15,0.515,D5,0.214,0.30100000000000005
+PIRUVATO,C8,Piruvato 25 mM rep 3,16,0.517,D5,0.203,0.314
+PIRUVATO,C8,Piruvato 25 mM rep 3,17,0.517,D5,0.205,0.31200000000000006
+PIRUVATO,C8,Piruvato 25 mM rep 3,18,0.512,D5,0.206,0.30600000000000005
+PIRUVATO,C8,Piruvato 25 mM rep 3,19,0.498,D5,0.208,0.29000000000000004
+PIRUVATO,C8,Piruvato 25 mM rep 3,20,0.499,D5,0.199,0.3
+PIRUVATO,C8,Piruvato 25 mM rep 3,21,0.486,D5,0.212,0.274
+PIRUVATO,C8,Piruvato 25 mM rep 3,22,0.48,D5,0.202,0.27799999999999997
+PIRUVATO,C8,Piruvato 25 mM rep 3,23,0.471,D5,0.213,0.258
+PIRUVATO,C8,Piruvato 25 mM rep 3,24,0.473,D5,0.206,0.267
+PIRUVATO,C8,Piruvato 25 mM rep 3,25,0.471,D5,0.199,0.27199999999999996
+PIRUVATO,C8,Piruvato 25 mM rep 3,26,0.466,D5,0.209,0.257
+PIRUVATO,C8,Piruvato 25 mM rep 3,27,0.456,D5,0.2,0.256
+PIRUVATO,C8,Piruvato 25 mM rep 3,28,0.465,D5,0.204,0.261
+PIRUVATO,C8,Piruvato 25 mM rep 3,29,0.456,D5,0.196,0.26
+PIRUVATO,C8,Piruvato 25 mM rep 3,30,0.464,D5,0.198,0.266
+PIRUVATO,C8,Piruvato 25 mM rep 3,31,0.456,D5,0.197,0.259
+PIRUVATO,C8,Piruvato 25 mM rep 3,32,0.46,D5,0.194,0.266
+PIRUVATO,C8,Piruvato 25 mM rep 3,33,0.46,D5,0.195,0.265
+PIRUVATO,C8,Piruvato 25 mM rep 3,34,0.466,D5,0.195,0.271
+PIRUVATO,C8,Piruvato 25 mM rep 3,35,0.461,D5,0.188,0.273
+PIRUVATO,C8,Piruvato 25 mM rep 3,36,0.471,D5,0.206,0.265
+PIRUVATO,C8,Piruvato 25 mM rep 3,37,0.475,D5,0.193,0.282
+PIRUVATO,C8,Piruvato 25 mM rep 3,38,0.459,D5,0.197,0.262
+PIRUVATO,C8,Piruvato 25 mM rep 3,39,0.465,D5,0.202,0.263
+PIRUVATO,C8,Piruvato 25 mM rep 3,40,0.463,D5,0.2,0.263
+PIRUVATO,C8,Piruvato 25 mM rep 3,41,0.469,D5,0.202,0.26699999999999996
+PIRUVATO,C8,Piruvato 25 mM rep 3,42,0.461,D5,0.2,0.261
+PIRUVATO,C8,Piruvato 25 mM rep 3,43,0.46,D5,0.205,0.255
+PIRUVATO,C8,Piruvato 25 mM rep 3,44,0.493,D5,0.209,0.28400000000000003
+PIRUVATO,C8,Piruvato 25 mM rep 3,45,0.465,D5,0.197,0.268
+PIRUVATO,C8,Piruvato 25 mM rep 3,46,0.46,D5,0.202,0.258
+PIRUVATO,C8,Piruvato 25 mM rep 3,47,0.476,D5,0.196,0.27999999999999997
+PIRUVATO,C8,Piruvato 25 mM rep 3,48,0.5,D5,0.196,0.304
+PIRUVATO,C8,Piruvato 25 mM rep 3,49,0.52,D5,0.205,0.31500000000000006
+PIRUVATO,C8,Piruvato 25 mM rep 3,50,0.514,D5,0.195,0.319
+PIRUVATO,C8,Piruvato 25 mM rep 3,51,0.516,D5,0.2,0.316
+PIRUVATO,C8,Piruvato 25 mM rep 3,52,0.491,D5,0.197,0.294
+PIRUVATO,C8,Piruvato 25 mM rep 3,53,0.466,D5,0.203,0.263
+PIRUVATO,C8,Piruvato 25 mM rep 3,54,0.472,D5,0.208,0.264
+PIRUVATO,C8,Piruvato 25 mM rep 3,55,0.545,D5,0.198,0.34700000000000003
+PIRUVATO,C8,Piruvato 25 mM rep 3,56,0.514,D5,0.201,0.313
+PIRUVATO,C8,Piruvato 25 mM rep 3,57,0.47,D5,0.202,0.26799999999999996
+PIRUVATO,C8,Piruvato 25 mM rep 3,58,0.501,D5,0.189,0.312
+PIRUVATO,C8,Piruvato 25 mM rep 3,59,0.47,D5,0.196,0.27399999999999997
+PIRUVATO,C8,Piruvato 25 mM rep 3,60,0.506,D5,0.196,0.31
+PIRUVATO,C8,Piruvato 25 mM rep 3,61,0.475,D5,0.199,0.27599999999999997
+PIRUVATO,C8,Piruvato 25 mM rep 3,62,0.476,D5,0.203,0.27299999999999996
+PIRUVATO,C8,Piruvato 25 mM rep 3,63,0.478,D5,0.207,0.271
+PIRUVATO,C8,Piruvato 25 mM rep 3,64,0.478,D5,0.205,0.273
+PIRUVATO,C8,Piruvato 25 mM rep 3,65,0.476,D5,0.204,0.272
+PIRUVATO,C8,Piruvato 25 mM rep 3,66,0.481,D5,0.198,0.283
+PIRUVATO,C8,Piruvato 25 mM rep 3,67,0.51,D5,0.202,0.308
+PIRUVATO,C8,Piruvato 25 mM rep 3,68,0.48,D5,0.198,0.282
+PIRUVATO,C8,Piruvato 25 mM rep 3,69,0.494,D5,0.204,0.29000000000000004
+PIRUVATO,C8,Piruvato 25 mM rep 3,70,0.509,D5,0.206,0.30300000000000005
+PIRUVATO,C8,Piruvato 25 mM rep 3,71,0.482,D5,0.199,0.283
+PIRUVATO,C8,Piruvato 25 mM rep 3,72,0.484,D5,0.206,0.278
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,0,0.186,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,1,0.227,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,2,0.28,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,3,0.29,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,4,0.302,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,5,0.288,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,6,0.296,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,7,0.295,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,8,0.264,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,9,0.248,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,10,0.264,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,11,0.277,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,12,0.26,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,13,0.237,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,14,0.237,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,15,0.239,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,16,0.234,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,17,0.228,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,18,0.229,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,19,0.234,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,20,0.232,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,21,0.233,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,22,0.226,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,23,0.235,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,24,0.224,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,25,0.221,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,26,0.232,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,27,0.235,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,28,0.226,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,29,0.223,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,30,0.235,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,31,0.233,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,32,0.222,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,33,0.234,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,34,0.223,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,35,0.221,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,36,0.226,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,37,0.219,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,38,0.225,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,39,0.236,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,40,0.221,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,41,0.225,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,42,0.226,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,43,0.246,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,44,0.232,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,45,0.223,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,46,0.239,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,47,0.227,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,48,0.244,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,49,0.233,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,50,0.228,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,51,0.225,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,52,0.225,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,53,0.225,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,54,0.245,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,55,0.233,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,56,0.24,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,57,0.24,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,58,0.225,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,59,0.229,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,60,0.235,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,61,0.237,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,62,0.234,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,63,0.235,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,64,0.256,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,65,0.246,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,66,0.231,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,67,0.236,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,68,0.236,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,69,0.234,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,70,0.251,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,71,0.241,,,
+PIRUVATO,D6,blanco: Piruvato 50 mM sin inocular,72,0.247,,,
+PIRUVATO,D1,Piruvato 50 mM rep 1,0,0.231,D6,0.186,0.04500000000000001
+PIRUVATO,D1,Piruvato 50 mM rep 1,1,0.303,D6,0.227,0.07599999999999998
+PIRUVATO,D1,Piruvato 50 mM rep 1,2,0.327,D6,0.28,0.046999999999999986
+PIRUVATO,D1,Piruvato 50 mM rep 1,3,0.336,D6,0.29,0.04600000000000004
+PIRUVATO,D1,Piruvato 50 mM rep 1,4,0.353,D6,0.302,0.05099999999999999
+PIRUVATO,D1,Piruvato 50 mM rep 1,5,0.373,D6,0.288,0.08500000000000002
+PIRUVATO,D1,Piruvato 50 mM rep 1,6,0.373,D6,0.296,0.07700000000000001
+PIRUVATO,D1,Piruvato 50 mM rep 1,7,0.427,D6,0.295,0.132
+PIRUVATO,D1,Piruvato 50 mM rep 1,8,0.396,D6,0.264,0.132
+PIRUVATO,D1,Piruvato 50 mM rep 1,9,0.426,D6,0.248,0.178
+PIRUVATO,D1,Piruvato 50 mM rep 1,10,0.419,D6,0.264,0.15499999999999997
+PIRUVATO,D1,Piruvato 50 mM rep 1,11,0.425,D6,0.277,0.14799999999999996
+PIRUVATO,D1,Piruvato 50 mM rep 1,12,0.429,D6,0.26,0.16899999999999998
+PIRUVATO,D1,Piruvato 50 mM rep 1,13,0.43,D6,0.237,0.193
+PIRUVATO,D1,Piruvato 50 mM rep 1,14,0.449,D6,0.237,0.21200000000000002
+PIRUVATO,D1,Piruvato 50 mM rep 1,15,0.445,D6,0.239,0.20600000000000002
+PIRUVATO,D1,Piruvato 50 mM rep 1,16,0.452,D6,0.234,0.218
+PIRUVATO,D1,Piruvato 50 mM rep 1,17,0.444,D6,0.228,0.216
+PIRUVATO,D1,Piruvato 50 mM rep 1,18,0.446,D6,0.229,0.217
+PIRUVATO,D1,Piruvato 50 mM rep 1,19,0.422,D6,0.234,0.18799999999999997
+PIRUVATO,D1,Piruvato 50 mM rep 1,20,0.411,D6,0.232,0.17899999999999996
+PIRUVATO,D1,Piruvato 50 mM rep 1,21,0.413,D6,0.233,0.17999999999999997
+PIRUVATO,D1,Piruvato 50 mM rep 1,22,0.402,D6,0.226,0.17600000000000002
+PIRUVATO,D1,Piruvato 50 mM rep 1,23,0.407,D6,0.235,0.172
+PIRUVATO,D1,Piruvato 50 mM rep 1,24,0.412,D6,0.224,0.18799999999999997
+PIRUVATO,D1,Piruvato 50 mM rep 1,25,0.415,D6,0.221,0.19399999999999998
+PIRUVATO,D1,Piruvato 50 mM rep 1,26,0.389,D6,0.232,0.157
+PIRUVATO,D1,Piruvato 50 mM rep 1,27,0.385,D6,0.235,0.15000000000000002
+PIRUVATO,D1,Piruvato 50 mM rep 1,28,0.392,D6,0.226,0.166
+PIRUVATO,D1,Piruvato 50 mM rep 1,29,0.381,D6,0.223,0.158
+PIRUVATO,D1,Piruvato 50 mM rep 1,30,0.385,D6,0.235,0.15000000000000002
+PIRUVATO,D1,Piruvato 50 mM rep 1,31,0.383,D6,0.233,0.15
+PIRUVATO,D1,Piruvato 50 mM rep 1,32,0.379,D6,0.222,0.157
+PIRUVATO,D1,Piruvato 50 mM rep 1,33,0.385,D6,0.234,0.151
+PIRUVATO,D1,Piruvato 50 mM rep 1,34,0.387,D6,0.223,0.164
+PIRUVATO,D1,Piruvato 50 mM rep 1,35,0.386,D6,0.221,0.165
+PIRUVATO,D1,Piruvato 50 mM rep 1,36,0.389,D6,0.226,0.163
+PIRUVATO,D1,Piruvato 50 mM rep 1,37,0.396,D6,0.219,0.17700000000000002
+PIRUVATO,D1,Piruvato 50 mM rep 1,38,0.379,D6,0.225,0.154
+PIRUVATO,D1,Piruvato 50 mM rep 1,39,0.396,D6,0.236,0.16000000000000003
+PIRUVATO,D1,Piruvato 50 mM rep 1,40,0.405,D6,0.221,0.18400000000000002
+PIRUVATO,D1,Piruvato 50 mM rep 1,41,0.392,D6,0.225,0.167
+PIRUVATO,D1,Piruvato 50 mM rep 1,42,0.383,D6,0.226,0.157
+PIRUVATO,D1,Piruvato 50 mM rep 1,43,0.403,D6,0.246,0.15700000000000003
+PIRUVATO,D1,Piruvato 50 mM rep 1,44,0.413,D6,0.232,0.18099999999999997
+PIRUVATO,D1,Piruvato 50 mM rep 1,45,0.415,D6,0.223,0.19199999999999998
+PIRUVATO,D1,Piruvato 50 mM rep 1,46,0.4,D6,0.239,0.16100000000000003
+PIRUVATO,D1,Piruvato 50 mM rep 1,47,0.407,D6,0.227,0.17999999999999997
+PIRUVATO,D1,Piruvato 50 mM rep 1,48,0.407,D6,0.244,0.16299999999999998
+PIRUVATO,D1,Piruvato 50 mM rep 1,49,0.396,D6,0.233,0.163
+PIRUVATO,D1,Piruvato 50 mM rep 1,50,0.397,D6,0.228,0.169
+PIRUVATO,D1,Piruvato 50 mM rep 1,51,0.389,D6,0.225,0.164
+PIRUVATO,D1,Piruvato 50 mM rep 1,52,0.381,D6,0.225,0.156
+PIRUVATO,D1,Piruvato 50 mM rep 1,53,0.399,D6,0.225,0.17400000000000002
+PIRUVATO,D1,Piruvato 50 mM rep 1,54,0.385,D6,0.245,0.14
+PIRUVATO,D1,Piruvato 50 mM rep 1,55,0.411,D6,0.233,0.17799999999999996
+PIRUVATO,D1,Piruvato 50 mM rep 1,56,0.386,D6,0.24,0.14600000000000002
+PIRUVATO,D1,Piruvato 50 mM rep 1,57,0.424,D6,0.24,0.184
+PIRUVATO,D1,Piruvato 50 mM rep 1,58,0.419,D6,0.225,0.19399999999999998
+PIRUVATO,D1,Piruvato 50 mM rep 1,59,0.398,D6,0.229,0.169
+PIRUVATO,D1,Piruvato 50 mM rep 1,60,0.381,D6,0.235,0.14600000000000002
+PIRUVATO,D1,Piruvato 50 mM rep 1,61,0.388,D6,0.237,0.15100000000000002
+PIRUVATO,D1,Piruvato 50 mM rep 1,62,0.381,D6,0.234,0.147
+PIRUVATO,D1,Piruvato 50 mM rep 1,63,0.373,D6,0.235,0.138
+PIRUVATO,D1,Piruvato 50 mM rep 1,64,0.406,D6,0.256,0.15000000000000002
+PIRUVATO,D1,Piruvato 50 mM rep 1,65,0.38,D6,0.246,0.134
+PIRUVATO,D1,Piruvato 50 mM rep 1,66,0.364,D6,0.231,0.13299999999999998
+PIRUVATO,D1,Piruvato 50 mM rep 1,67,0.366,D6,0.236,0.13
+PIRUVATO,D1,Piruvato 50 mM rep 1,68,0.391,D6,0.236,0.15500000000000003
+PIRUVATO,D1,Piruvato 50 mM rep 1,69,0.384,D6,0.234,0.15
+PIRUVATO,D1,Piruvato 50 mM rep 1,70,0.372,D6,0.251,0.121
+PIRUVATO,D1,Piruvato 50 mM rep 1,71,0.393,D6,0.241,0.15200000000000002
+PIRUVATO,D1,Piruvato 50 mM rep 1,72,0.372,D6,0.247,0.125
+PIRUVATO,D2,Piruvato 50 mM rep 2,0,0.284,D6,0.186,0.09799999999999998
+PIRUVATO,D2,Piruvato 50 mM rep 2,1,0.307,D6,0.227,0.07999999999999999
+PIRUVATO,D2,Piruvato 50 mM rep 2,2,0.296,D6,0.28,0.01599999999999996
+PIRUVATO,D2,Piruvato 50 mM rep 2,3,0.302,D6,0.29,0.01200000000000001
+PIRUVATO,D2,Piruvato 50 mM rep 2,4,0.314,D6,0.302,0.01200000000000001
+PIRUVATO,D2,Piruvato 50 mM rep 2,5,0.337,D6,0.288,0.049000000000000044
+PIRUVATO,D2,Piruvato 50 mM rep 2,6,0.331,D6,0.296,0.03500000000000003
+PIRUVATO,D2,Piruvato 50 mM rep 2,7,0.355,D6,0.295,0.06
+PIRUVATO,D2,Piruvato 50 mM rep 2,8,0.363,D6,0.264,0.09899999999999998
+PIRUVATO,D2,Piruvato 50 mM rep 2,9,0.372,D6,0.248,0.124
+PIRUVATO,D2,Piruvato 50 mM rep 2,10,0.352,D6,0.264,0.08799999999999997
+PIRUVATO,D2,Piruvato 50 mM rep 2,11,0.371,D6,0.277,0.09399999999999997
+PIRUVATO,D2,Piruvato 50 mM rep 2,12,0.388,D6,0.26,0.128
+PIRUVATO,D2,Piruvato 50 mM rep 2,13,0.37,D6,0.237,0.133
+PIRUVATO,D2,Piruvato 50 mM rep 2,14,0.391,D6,0.237,0.15400000000000003
+PIRUVATO,D2,Piruvato 50 mM rep 2,15,0.401,D6,0.239,0.16200000000000003
+PIRUVATO,D2,Piruvato 50 mM rep 2,16,0.39,D6,0.234,0.156
+PIRUVATO,D2,Piruvato 50 mM rep 2,17,0.355,D6,0.228,0.12699999999999997
+PIRUVATO,D2,Piruvato 50 mM rep 2,18,0.354,D6,0.229,0.12499999999999997
+PIRUVATO,D2,Piruvato 50 mM rep 2,19,0.354,D6,0.234,0.11999999999999997
+PIRUVATO,D2,Piruvato 50 mM rep 2,20,0.381,D6,0.232,0.149
+PIRUVATO,D2,Piruvato 50 mM rep 2,21,0.386,D6,0.233,0.153
+PIRUVATO,D2,Piruvato 50 mM rep 2,22,0.375,D6,0.226,0.149
+PIRUVATO,D2,Piruvato 50 mM rep 2,23,0.389,D6,0.235,0.15400000000000003
+PIRUVATO,D2,Piruvato 50 mM rep 2,24,0.374,D6,0.224,0.15
+PIRUVATO,D2,Piruvato 50 mM rep 2,25,0.38,D6,0.221,0.159
+PIRUVATO,D2,Piruvato 50 mM rep 2,26,0.355,D6,0.232,0.12299999999999997
+PIRUVATO,D2,Piruvato 50 mM rep 2,27,0.368,D6,0.235,0.133
+PIRUVATO,D2,Piruvato 50 mM rep 2,28,0.373,D6,0.226,0.147
+PIRUVATO,D2,Piruvato 50 mM rep 2,29,0.383,D6,0.223,0.16
+PIRUVATO,D2,Piruvato 50 mM rep 2,30,0.39,D6,0.235,0.15500000000000003
+PIRUVATO,D2,Piruvato 50 mM rep 2,31,0.387,D6,0.233,0.154
+PIRUVATO,D2,Piruvato 50 mM rep 2,32,0.387,D6,0.222,0.165
+PIRUVATO,D2,Piruvato 50 mM rep 2,33,0.378,D6,0.234,0.144
+PIRUVATO,D2,Piruvato 50 mM rep 2,34,0.375,D6,0.223,0.152
+PIRUVATO,D2,Piruvato 50 mM rep 2,35,0.399,D6,0.221,0.17800000000000002
+PIRUVATO,D2,Piruvato 50 mM rep 2,36,0.377,D6,0.226,0.151
+PIRUVATO,D2,Piruvato 50 mM rep 2,37,0.391,D6,0.219,0.17200000000000001
+PIRUVATO,D2,Piruvato 50 mM rep 2,38,0.382,D6,0.225,0.157
+PIRUVATO,D2,Piruvato 50 mM rep 2,39,0.394,D6,0.236,0.15800000000000003
+PIRUVATO,D2,Piruvato 50 mM rep 2,40,0.39,D6,0.221,0.169
+PIRUVATO,D2,Piruvato 50 mM rep 2,41,0.387,D6,0.225,0.162
+PIRUVATO,D2,Piruvato 50 mM rep 2,42,0.396,D6,0.226,0.17
+PIRUVATO,D2,Piruvato 50 mM rep 2,43,0.394,D6,0.246,0.14800000000000002
+PIRUVATO,D2,Piruvato 50 mM rep 2,44,0.394,D6,0.232,0.162
+PIRUVATO,D2,Piruvato 50 mM rep 2,45,0.402,D6,0.223,0.17900000000000002
+PIRUVATO,D2,Piruvato 50 mM rep 2,46,0.402,D6,0.239,0.16300000000000003
+PIRUVATO,D2,Piruvato 50 mM rep 2,47,0.406,D6,0.227,0.17900000000000002
+PIRUVATO,D2,Piruvato 50 mM rep 2,48,0.412,D6,0.244,0.16799999999999998
+PIRUVATO,D2,Piruvato 50 mM rep 2,49,0.408,D6,0.233,0.17499999999999996
+PIRUVATO,D2,Piruvato 50 mM rep 2,50,0.41,D6,0.228,0.18199999999999997
+PIRUVATO,D2,Piruvato 50 mM rep 2,51,0.41,D6,0.225,0.18499999999999997
+PIRUVATO,D2,Piruvato 50 mM rep 2,52,0.409,D6,0.225,0.18399999999999997
+PIRUVATO,D2,Piruvato 50 mM rep 2,53,0.404,D6,0.225,0.17900000000000002
+PIRUVATO,D2,Piruvato 50 mM rep 2,54,0.406,D6,0.245,0.16100000000000003
+PIRUVATO,D2,Piruvato 50 mM rep 2,55,0.409,D6,0.233,0.17599999999999996
+PIRUVATO,D2,Piruvato 50 mM rep 2,56,0.408,D6,0.24,0.16799999999999998
+PIRUVATO,D2,Piruvato 50 mM rep 2,57,0.395,D6,0.24,0.15500000000000003
+PIRUVATO,D2,Piruvato 50 mM rep 2,58,0.385,D6,0.225,0.16
+PIRUVATO,D2,Piruvato 50 mM rep 2,59,0.388,D6,0.229,0.159
+PIRUVATO,D2,Piruvato 50 mM rep 2,60,0.387,D6,0.235,0.15200000000000002
+PIRUVATO,D2,Piruvato 50 mM rep 2,61,0.376,D6,0.237,0.139
+PIRUVATO,D2,Piruvato 50 mM rep 2,62,0.378,D6,0.234,0.144
+PIRUVATO,D2,Piruvato 50 mM rep 2,63,0.375,D6,0.235,0.14
+PIRUVATO,D2,Piruvato 50 mM rep 2,64,0.367,D6,0.256,0.11099999999999999
+PIRUVATO,D2,Piruvato 50 mM rep 2,65,0.361,D6,0.246,0.11499999999999999
+PIRUVATO,D2,Piruvato 50 mM rep 2,66,0.369,D6,0.231,0.13799999999999998
+PIRUVATO,D2,Piruvato 50 mM rep 2,67,0.387,D6,0.236,0.15100000000000002
+PIRUVATO,D2,Piruvato 50 mM rep 2,68,0.372,D6,0.236,0.136
+PIRUVATO,D2,Piruvato 50 mM rep 2,69,0.375,D6,0.234,0.141
+PIRUVATO,D2,Piruvato 50 mM rep 2,70,0.369,D6,0.251,0.118
+PIRUVATO,D2,Piruvato 50 mM rep 2,71,0.343,D6,0.241,0.10200000000000004
+PIRUVATO,D2,Piruvato 50 mM rep 2,72,0.349,D6,0.247,0.10199999999999998
+PIRUVATO,D3,Piruvato 50 mM rep 3,0,0.203,D6,0.186,0.017000000000000015
+PIRUVATO,D3,Piruvato 50 mM rep 3,1,0.216,D6,0.227,-0.01100000000000001
+PIRUVATO,D3,Piruvato 50 mM rep 3,2,0.224,D6,0.28,-0.05600000000000002
+PIRUVATO,D3,Piruvato 50 mM rep 3,3,0.258,D6,0.29,-0.03199999999999997
+PIRUVATO,D3,Piruvato 50 mM rep 3,4,0.271,D6,0.302,-0.030999999999999972
+PIRUVATO,D3,Piruvato 50 mM rep 3,5,0.279,D6,0.288,-0.008999999999999952
+PIRUVATO,D3,Piruvato 50 mM rep 3,6,0.279,D6,0.296,-0.01699999999999996
+PIRUVATO,D3,Piruvato 50 mM rep 3,7,0.297,D6,0.295,0.0020000000000000018
+PIRUVATO,D3,Piruvato 50 mM rep 3,8,0.292,D6,0.264,0.02799999999999997
+PIRUVATO,D3,Piruvato 50 mM rep 3,9,0.317,D6,0.248,0.069
+PIRUVATO,D3,Piruvato 50 mM rep 3,10,0.307,D6,0.264,0.04299999999999998
+PIRUVATO,D3,Piruvato 50 mM rep 3,11,0.325,D6,0.277,0.04799999999999999
+PIRUVATO,D3,Piruvato 50 mM rep 3,12,0.331,D6,0.26,0.07100000000000001
+PIRUVATO,D3,Piruvato 50 mM rep 3,13,0.308,D6,0.237,0.07100000000000001
+PIRUVATO,D3,Piruvato 50 mM rep 3,14,0.317,D6,0.237,0.08000000000000002
+PIRUVATO,D3,Piruvato 50 mM rep 3,15,0.33,D6,0.239,0.09100000000000003
+PIRUVATO,D3,Piruvato 50 mM rep 3,16,0.322,D6,0.234,0.088
+PIRUVATO,D3,Piruvato 50 mM rep 3,17,0.318,D6,0.228,0.09
+PIRUVATO,D3,Piruvato 50 mM rep 3,18,0.323,D6,0.229,0.094
+PIRUVATO,D3,Piruvato 50 mM rep 3,19,0.322,D6,0.234,0.088
+PIRUVATO,D3,Piruvato 50 mM rep 3,20,0.314,D6,0.232,0.08199999999999999
+PIRUVATO,D3,Piruvato 50 mM rep 3,21,0.328,D6,0.233,0.095
+PIRUVATO,D3,Piruvato 50 mM rep 3,22,0.329,D6,0.226,0.10300000000000001
+PIRUVATO,D3,Piruvato 50 mM rep 3,23,0.345,D6,0.235,0.10999999999999999
+PIRUVATO,D3,Piruvato 50 mM rep 3,24,0.341,D6,0.224,0.11700000000000002
+PIRUVATO,D3,Piruvato 50 mM rep 3,25,0.336,D6,0.221,0.11500000000000002
+PIRUVATO,D3,Piruvato 50 mM rep 3,26,0.341,D6,0.232,0.10900000000000001
+PIRUVATO,D3,Piruvato 50 mM rep 3,27,0.343,D6,0.235,0.10800000000000004
+PIRUVATO,D3,Piruvato 50 mM rep 3,28,0.343,D6,0.226,0.11700000000000002
+PIRUVATO,D3,Piruvato 50 mM rep 3,29,0.333,D6,0.223,0.11000000000000001
+PIRUVATO,D3,Piruvato 50 mM rep 3,30,0.349,D6,0.235,0.11399999999999999
+PIRUVATO,D3,Piruvato 50 mM rep 3,31,0.345,D6,0.233,0.11199999999999996
+PIRUVATO,D3,Piruvato 50 mM rep 3,32,0.336,D6,0.222,0.11400000000000002
+PIRUVATO,D3,Piruvato 50 mM rep 3,33,0.357,D6,0.234,0.12299999999999997
+PIRUVATO,D3,Piruvato 50 mM rep 3,34,0.34,D6,0.223,0.11700000000000002
+PIRUVATO,D3,Piruvato 50 mM rep 3,35,0.342,D6,0.221,0.12100000000000002
+PIRUVATO,D3,Piruvato 50 mM rep 3,36,0.336,D6,0.226,0.11000000000000001
+PIRUVATO,D3,Piruvato 50 mM rep 3,37,0.322,D6,0.219,0.10300000000000001
+PIRUVATO,D3,Piruvato 50 mM rep 3,38,0.33,D6,0.225,0.10500000000000001
+PIRUVATO,D3,Piruvato 50 mM rep 3,39,0.348,D6,0.236,0.11199999999999999
+PIRUVATO,D3,Piruvato 50 mM rep 3,40,0.331,D6,0.221,0.11000000000000001
+PIRUVATO,D3,Piruvato 50 mM rep 3,41,0.319,D6,0.225,0.094
+PIRUVATO,D3,Piruvato 50 mM rep 3,42,0.32,D6,0.226,0.094
+PIRUVATO,D3,Piruvato 50 mM rep 3,43,0.325,D6,0.246,0.07900000000000001
+PIRUVATO,D3,Piruvato 50 mM rep 3,44,0.323,D6,0.232,0.091
+PIRUVATO,D3,Piruvato 50 mM rep 3,45,0.292,D6,0.223,0.06899999999999998
+PIRUVATO,D3,Piruvato 50 mM rep 3,46,0.314,D6,0.239,0.07500000000000001
+PIRUVATO,D3,Piruvato 50 mM rep 3,47,0.296,D6,0.227,0.06899999999999998
+PIRUVATO,D3,Piruvato 50 mM rep 3,48,0.297,D6,0.244,0.05299999999999999
+PIRUVATO,D3,Piruvato 50 mM rep 3,49,0.296,D6,0.233,0.06299999999999997
+PIRUVATO,D3,Piruvato 50 mM rep 3,50,0.295,D6,0.228,0.06699999999999998
+PIRUVATO,D3,Piruvato 50 mM rep 3,51,0.295,D6,0.225,0.06999999999999998
+PIRUVATO,D3,Piruvato 50 mM rep 3,52,0.287,D6,0.225,0.06199999999999997
+PIRUVATO,D3,Piruvato 50 mM rep 3,53,0.289,D6,0.225,0.06399999999999997
+PIRUVATO,D3,Piruvato 50 mM rep 3,54,0.294,D6,0.245,0.04899999999999999
+PIRUVATO,D3,Piruvato 50 mM rep 3,55,0.295,D6,0.233,0.06199999999999997
+PIRUVATO,D3,Piruvato 50 mM rep 3,56,0.285,D6,0.24,0.044999999999999984
+PIRUVATO,D3,Piruvato 50 mM rep 3,57,0.28,D6,0.24,0.040000000000000036
+PIRUVATO,D3,Piruvato 50 mM rep 3,58,0.282,D6,0.225,0.05699999999999997
+PIRUVATO,D3,Piruvato 50 mM rep 3,59,0.28,D6,0.229,0.05100000000000002
+PIRUVATO,D3,Piruvato 50 mM rep 3,60,0.288,D6,0.235,0.05299999999999999
+PIRUVATO,D3,Piruvato 50 mM rep 3,61,0.283,D6,0.237,0.045999999999999985
+PIRUVATO,D3,Piruvato 50 mM rep 3,62,0.278,D6,0.234,0.04400000000000001
+PIRUVATO,D3,Piruvato 50 mM rep 3,63,0.28,D6,0.235,0.04500000000000004
+PIRUVATO,D3,Piruvato 50 mM rep 3,64,0.291,D6,0.256,0.034999999999999976
+PIRUVATO,D3,Piruvato 50 mM rep 3,65,0.282,D6,0.246,0.035999999999999976
+PIRUVATO,D3,Piruvato 50 mM rep 3,66,0.278,D6,0.231,0.047000000000000014
+PIRUVATO,D3,Piruvato 50 mM rep 3,67,0.273,D6,0.236,0.03700000000000003
+PIRUVATO,D3,Piruvato 50 mM rep 3,68,0.279,D6,0.236,0.04300000000000004
+PIRUVATO,D3,Piruvato 50 mM rep 3,69,0.279,D6,0.234,0.04500000000000001
+PIRUVATO,D3,Piruvato 50 mM rep 3,70,0.278,D6,0.251,0.027000000000000024
+PIRUVATO,D3,Piruvato 50 mM rep 3,71,0.277,D6,0.241,0.03600000000000003
+PIRUVATO,D3,Piruvato 50 mM rep 3,72,0.279,D6,0.247,0.03200000000000003
+GLICEROL,E1,control: medio base sin inocular,0,0.226,,,
+GLICEROL,E1,control: medio base sin inocular,1,0.365,,,
+GLICEROL,E1,control: medio base sin inocular,2,0.343,,,
+GLICEROL,E1,control: medio base sin inocular,3,0.384,,,
+GLICEROL,E1,control: medio base sin inocular,4,0.34,,,
+GLICEROL,E1,control: medio base sin inocular,5,0.339,,,
+GLICEROL,E1,control: medio base sin inocular,6,0.343,,,
+GLICEROL,E1,control: medio base sin inocular,7,0.349,,,
+GLICEROL,E1,control: medio base sin inocular,8,0.352,,,
+GLICEROL,E1,control: medio base sin inocular,9,0.366,,,
+GLICEROL,E1,control: medio base sin inocular,10,0.364,,,
+GLICEROL,E1,control: medio base sin inocular,11,0.369,,,
+GLICEROL,E1,control: medio base sin inocular,12,0.357,,,
+GLICEROL,E1,control: medio base sin inocular,13,0.397,,,
+GLICEROL,E1,control: medio base sin inocular,14,0.404,,,
+GLICEROL,E1,control: medio base sin inocular,15,0.402,,,
+GLICEROL,E1,control: medio base sin inocular,16,0.379,,,
+GLICEROL,E1,control: medio base sin inocular,17,0.379,,,
+GLICEROL,E1,control: medio base sin inocular,18,0.389,,,
+GLICEROL,E1,control: medio base sin inocular,19,0.375,,,
+GLICEROL,E1,control: medio base sin inocular,20,0.383,,,
+GLICEROL,E1,control: medio base sin inocular,21,0.37,,,
+GLICEROL,E1,control: medio base sin inocular,22,0.371,,,
+GLICEROL,E1,control: medio base sin inocular,23,0.382,,,
+GLICEROL,E1,control: medio base sin inocular,24,0.379,,,
+GLICEROL,E1,control: medio base sin inocular,25,0.379,,,
+GLICEROL,E1,control: medio base sin inocular,26,0.368,,,
+GLICEROL,E1,control: medio base sin inocular,27,0.37,,,
+GLICEROL,E1,control: medio base sin inocular,28,0.374,,,
+GLICEROL,E1,control: medio base sin inocular,29,0.373,,,
+GLICEROL,E1,control: medio base sin inocular,30,0.364,,,
+GLICEROL,E1,control: medio base sin inocular,31,0.367,,,
+GLICEROL,E1,control: medio base sin inocular,32,0.366,,,
+GLICEROL,E1,control: medio base sin inocular,33,0.364,,,
+GLICEROL,E1,control: medio base sin inocular,34,0.365,,,
+GLICEROL,E1,control: medio base sin inocular,35,0.363,,,
+GLICEROL,E1,control: medio base sin inocular,36,0.36,,,
+GLICEROL,E1,control: medio base sin inocular,37,0.366,,,
+GLICEROL,E1,control: medio base sin inocular,38,0.354,,,
+GLICEROL,E1,control: medio base sin inocular,39,0.38,,,
+GLICEROL,E1,control: medio base sin inocular,40,0.384,,,
+GLICEROL,E1,control: medio base sin inocular,41,0.369,,,
+GLICEROL,E1,control: medio base sin inocular,42,0.378,,,
+GLICEROL,E1,control: medio base sin inocular,43,0.385,,,
+GLICEROL,E1,control: medio base sin inocular,44,0.39,,,
+GLICEROL,E1,control: medio base sin inocular,45,0.343,,,
+GLICEROL,E1,control: medio base sin inocular,46,0.368,,,
+GLICEROL,E1,control: medio base sin inocular,47,0.393,,,
+GLICEROL,E1,control: medio base sin inocular,48,0.381,,,
+GLICEROL,E1,control: medio base sin inocular,49,0.369,,,
+GLICEROL,E1,control: medio base sin inocular,50,0.376,,,
+GLICEROL,E1,control: medio base sin inocular,51,0.374,,,
+GLICEROL,E1,control: medio base sin inocular,52,0.346,,,
+GLICEROL,E1,control: medio base sin inocular,53,0.347,,,
+GLICEROL,E1,control: medio base sin inocular,54,0.35,,,
+GLICEROL,E1,control: medio base sin inocular,55,0.354,,,
+GLICEROL,E1,control: medio base sin inocular,56,0.352,,,
+GLICEROL,E1,control: medio base sin inocular,57,0.35,,,
+GLICEROL,E1,control: medio base sin inocular,58,0.351,,,
+GLICEROL,E1,control: medio base sin inocular,59,0.347,,,
+GLICEROL,E1,control: medio base sin inocular,60,0.356,,,
+GLICEROL,E1,control: medio base sin inocular,61,0.35,,,
+GLICEROL,E1,control: medio base sin inocular,62,0.355,,,
+GLICEROL,E1,control: medio base sin inocular,63,0.353,,,
+GLICEROL,E1,control: medio base sin inocular,64,0.355,,,
+GLICEROL,E1,control: medio base sin inocular,65,0.355,,,
+GLICEROL,E1,control: medio base sin inocular,66,0.352,,,
+GLICEROL,E1,control: medio base sin inocular,67,0.347,,,
+GLICEROL,E1,control: medio base sin inocular,68,0.356,,,
+GLICEROL,E1,control: medio base sin inocular,69,0.354,,,
+GLICEROL,E1,control: medio base sin inocular,70,0.356,,,
+GLICEROL,E1,control: medio base sin inocular,71,0.375,,,
+GLICEROL,E1,control: medio base sin inocular,72,0.393,,,
+GLICEROL,E2,control: medio base inoculado sin fuente de C,0,0.249,E1,0.226,0.022999999999999993
+GLICEROL,E2,control: medio base inoculado sin fuente de C,1,0.355,E1,0.365,-0.010000000000000009
+GLICEROL,E2,control: medio base inoculado sin fuente de C,2,0.303,E1,0.343,-0.040000000000000036
+GLICEROL,E2,control: medio base inoculado sin fuente de C,3,0.311,E1,0.384,-0.07300000000000001
+GLICEROL,E2,control: medio base inoculado sin fuente de C,4,0.295,E1,0.34,-0.04500000000000004
+GLICEROL,E2,control: medio base inoculado sin fuente de C,5,0.3,E1,0.339,-0.039000000000000035
+GLICEROL,E2,control: medio base inoculado sin fuente de C,6,0.311,E1,0.343,-0.03200000000000003
+GLICEROL,E2,control: medio base inoculado sin fuente de C,7,0.316,E1,0.349,-0.032999999999999974
+GLICEROL,E2,control: medio base inoculado sin fuente de C,8,0.334,E1,0.352,-0.01799999999999996
+GLICEROL,E2,control: medio base inoculado sin fuente de C,9,0.307,E1,0.366,-0.059
+GLICEROL,E2,control: medio base inoculado sin fuente de C,10,0.312,E1,0.364,-0.05199999999999999
+GLICEROL,E2,control: medio base inoculado sin fuente de C,11,0.308,E1,0.369,-0.061
+GLICEROL,E2,control: medio base inoculado sin fuente de C,12,0.304,E1,0.357,-0.05299999999999999
+GLICEROL,E2,control: medio base inoculado sin fuente de C,13,0.304,E1,0.397,-0.09300000000000003
+GLICEROL,E2,control: medio base inoculado sin fuente de C,14,0.302,E1,0.404,-0.10200000000000004
+GLICEROL,E2,control: medio base inoculado sin fuente de C,15,0.301,E1,0.402,-0.10100000000000003
+GLICEROL,E2,control: medio base inoculado sin fuente de C,16,0.302,E1,0.379,-0.07700000000000001
+GLICEROL,E2,control: medio base inoculado sin fuente de C,17,0.311,E1,0.379,-0.068
+GLICEROL,E2,control: medio base inoculado sin fuente de C,18,0.314,E1,0.389,-0.07500000000000001
+GLICEROL,E2,control: medio base inoculado sin fuente de C,19,0.32,E1,0.375,-0.05499999999999999
+GLICEROL,E2,control: medio base inoculado sin fuente de C,20,0.316,E1,0.383,-0.067
+GLICEROL,E2,control: medio base inoculado sin fuente de C,21,0.319,E1,0.37,-0.05099999999999999
+GLICEROL,E2,control: medio base inoculado sin fuente de C,22,0.316,E1,0.371,-0.05499999999999999
+GLICEROL,E2,control: medio base inoculado sin fuente de C,23,0.324,E1,0.382,-0.057999999999999996
+GLICEROL,E2,control: medio base inoculado sin fuente de C,24,0.319,E1,0.379,-0.06
+GLICEROL,E2,control: medio base inoculado sin fuente de C,25,0.322,E1,0.379,-0.056999999999999995
+GLICEROL,E2,control: medio base inoculado sin fuente de C,26,0.346,E1,0.368,-0.02200000000000002
+GLICEROL,E2,control: medio base inoculado sin fuente de C,27,0.355,E1,0.37,-0.015000000000000013
+GLICEROL,E2,control: medio base inoculado sin fuente de C,28,0.351,E1,0.374,-0.02300000000000002
+GLICEROL,E2,control: medio base inoculado sin fuente de C,29,0.345,E1,0.373,-0.028000000000000025
+GLICEROL,E2,control: medio base inoculado sin fuente de C,30,0.344,E1,0.364,-0.020000000000000018
+GLICEROL,E2,control: medio base inoculado sin fuente de C,31,0.354,E1,0.367,-0.013000000000000012
+GLICEROL,E2,control: medio base inoculado sin fuente de C,32,0.361,E1,0.366,-0.0050000000000000044
+GLICEROL,E2,control: medio base inoculado sin fuente de C,33,0.366,E1,0.364,0.0020000000000000018
+GLICEROL,E2,control: medio base inoculado sin fuente de C,34,0.36,E1,0.365,-0.0050000000000000044
+GLICEROL,E2,control: medio base inoculado sin fuente de C,35,0.357,E1,0.363,-0.006000000000000005
+GLICEROL,E2,control: medio base inoculado sin fuente de C,36,0.365,E1,0.36,0.0050000000000000044
+GLICEROL,E2,control: medio base inoculado sin fuente de C,37,0.348,E1,0.366,-0.018000000000000016
+GLICEROL,E2,control: medio base inoculado sin fuente de C,38,0.35,E1,0.354,-0.0040000000000000036
+GLICEROL,E2,control: medio base inoculado sin fuente de C,39,0.355,E1,0.38,-0.025000000000000022
+GLICEROL,E2,control: medio base inoculado sin fuente de C,40,0.365,E1,0.384,-0.019000000000000017
+GLICEROL,E2,control: medio base inoculado sin fuente de C,41,0.363,E1,0.369,-0.006000000000000005
+GLICEROL,E2,control: medio base inoculado sin fuente de C,42,0.357,E1,0.378,-0.02100000000000002
+GLICEROL,E2,control: medio base inoculado sin fuente de C,43,0.36,E1,0.385,-0.025000000000000022
+GLICEROL,E2,control: medio base inoculado sin fuente de C,44,0.359,E1,0.39,-0.031000000000000028
+GLICEROL,E2,control: medio base inoculado sin fuente de C,45,0.356,E1,0.343,0.012999999999999956
+GLICEROL,E2,control: medio base inoculado sin fuente de C,46,0.362,E1,0.368,-0.006000000000000005
+GLICEROL,E2,control: medio base inoculado sin fuente de C,47,0.354,E1,0.393,-0.039000000000000035
+GLICEROL,E2,control: medio base inoculado sin fuente de C,48,0.365,E1,0.381,-0.016000000000000014
+GLICEROL,E2,control: medio base inoculado sin fuente de C,49,0.368,E1,0.369,-0.0010000000000000009
+GLICEROL,E2,control: medio base inoculado sin fuente de C,50,0.372,E1,0.376,-0.0040000000000000036
+GLICEROL,E2,control: medio base inoculado sin fuente de C,51,0.363,E1,0.374,-0.01100000000000001
+GLICEROL,E2,control: medio base inoculado sin fuente de C,52,0.377,E1,0.346,0.031000000000000028
+GLICEROL,E2,control: medio base inoculado sin fuente de C,53,0.369,E1,0.347,0.02200000000000002
+GLICEROL,E2,control: medio base inoculado sin fuente de C,54,0.366,E1,0.35,0.016000000000000014
+GLICEROL,E2,control: medio base inoculado sin fuente de C,55,0.372,E1,0.354,0.018000000000000016
+GLICEROL,E2,control: medio base inoculado sin fuente de C,56,0.384,E1,0.352,0.03200000000000003
+GLICEROL,E2,control: medio base inoculado sin fuente de C,57,0.365,E1,0.35,0.015000000000000013
+GLICEROL,E2,control: medio base inoculado sin fuente de C,58,0.352,E1,0.351,0.0010000000000000009
+GLICEROL,E2,control: medio base inoculado sin fuente de C,59,0.359,E1,0.347,0.01200000000000001
+GLICEROL,E2,control: medio base inoculado sin fuente de C,60,0.364,E1,0.356,0.008000000000000007
+GLICEROL,E2,control: medio base inoculado sin fuente de C,61,0.363,E1,0.35,0.013000000000000012
+GLICEROL,E2,control: medio base inoculado sin fuente de C,62,0.368,E1,0.355,0.013000000000000012
+GLICEROL,E2,control: medio base inoculado sin fuente de C,63,0.373,E1,0.353,0.020000000000000018
+GLICEROL,E2,control: medio base inoculado sin fuente de C,64,0.367,E1,0.355,0.01200000000000001
+GLICEROL,E2,control: medio base inoculado sin fuente de C,65,0.364,E1,0.355,0.009000000000000008
+GLICEROL,E2,control: medio base inoculado sin fuente de C,66,0.351,E1,0.352,-0.0010000000000000009
+GLICEROL,E2,control: medio base inoculado sin fuente de C,67,0.361,E1,0.347,0.014000000000000012
+GLICEROL,E2,control: medio base inoculado sin fuente de C,68,0.355,E1,0.356,-0.0010000000000000009
+GLICEROL,E2,control: medio base inoculado sin fuente de C,69,0.367,E1,0.354,0.013000000000000012
+GLICEROL,E2,control: medio base inoculado sin fuente de C,70,0.366,E1,0.356,0.010000000000000009
+GLICEROL,E2,control: medio base inoculado sin fuente de C,71,0.363,E1,0.375,-0.01200000000000001
+GLICEROL,E2,control: medio base inoculado sin fuente de C,72,0.369,E1,0.393,-0.02400000000000002
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,0,0.19,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,1,0.263,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,2,0.254,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,3,0.241,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,4,0.222,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,5,0.183,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,6,0.192,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,7,0.205,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,8,0.232,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,9,0.229,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,10,0.243,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,11,0.254,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,12,0.235,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,13,0.244,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,14,0.232,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,15,0.246,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,16,0.257,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,17,0.262,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,18,0.237,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,19,0.273,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,20,0.272,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,21,0.263,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,22,0.258,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,23,0.224,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,24,0.25,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,25,0.243,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,26,0.251,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,27,0.257,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,28,0.246,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,29,0.242,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,30,0.271,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,31,0.252,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,32,0.278,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,33,0.261,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,34,0.281,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,35,0.28,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,36,0.292,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,37,0.266,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,38,0.292,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,39,0.26,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,40,0.295,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,41,0.297,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,42,0.266,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,43,0.268,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,44,0.265,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,45,0.272,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,46,0.27,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,47,0.275,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,48,0.278,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,49,0.264,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,50,0.268,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,51,0.282,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,52,0.297,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,53,0.269,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,54,0.272,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,55,0.262,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,56,0.275,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,57,0.253,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,58,0.261,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,59,0.264,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,60,0.26,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,61,0.258,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,62,0.276,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,63,0.275,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,64,0.244,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,65,0.241,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,66,0.26,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,67,0.243,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,68,0.288,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,69,0.328,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,70,0.257,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,71,0.244,,,
+GLICEROL,F4,blanco: Glicerol 0.25% sin inocular,72,0.268,,,
+GLICEROL,E3,Glicerol 0.25% rep 1,0,0.206,F4,0.19,0.015999999999999986
+GLICEROL,E3,Glicerol 0.25% rep 1,1,0.21,F4,0.263,-0.05300000000000002
+GLICEROL,E3,Glicerol 0.25% rep 1,2,0.189,F4,0.254,-0.065
+GLICEROL,E3,Glicerol 0.25% rep 1,3,0.217,F4,0.241,-0.023999999999999994
+GLICEROL,E3,Glicerol 0.25% rep 1,4,0.253,F4,0.222,0.031
+GLICEROL,E3,Glicerol 0.25% rep 1,5,0.274,F4,0.183,0.09100000000000003
+GLICEROL,E3,Glicerol 0.25% rep 1,6,0.281,F4,0.192,0.08900000000000002
+GLICEROL,E3,Glicerol 0.25% rep 1,7,0.287,F4,0.205,0.08199999999999999
+GLICEROL,E3,Glicerol 0.25% rep 1,8,0.301,F4,0.232,0.06899999999999998
+GLICEROL,E3,Glicerol 0.25% rep 1,9,0.291,F4,0.229,0.06199999999999997
+GLICEROL,E3,Glicerol 0.25% rep 1,10,0.3,F4,0.243,0.056999999999999995
+GLICEROL,E3,Glicerol 0.25% rep 1,11,0.286,F4,0.254,0.03199999999999997
+GLICEROL,E3,Glicerol 0.25% rep 1,12,0.289,F4,0.235,0.05399999999999999
+GLICEROL,E3,Glicerol 0.25% rep 1,13,0.292,F4,0.244,0.04799999999999999
+GLICEROL,E3,Glicerol 0.25% rep 1,14,0.292,F4,0.232,0.05999999999999997
+GLICEROL,E3,Glicerol 0.25% rep 1,15,0.298,F4,0.246,0.05199999999999999
+GLICEROL,E3,Glicerol 0.25% rep 1,16,0.292,F4,0.257,0.034999999999999976
+GLICEROL,E3,Glicerol 0.25% rep 1,17,0.296,F4,0.262,0.033999999999999975
+GLICEROL,E3,Glicerol 0.25% rep 1,18,0.295,F4,0.237,0.057999999999999996
+GLICEROL,E3,Glicerol 0.25% rep 1,19,0.297,F4,0.273,0.023999999999999966
+GLICEROL,E3,Glicerol 0.25% rep 1,20,0.295,F4,0.272,0.022999999999999965
+GLICEROL,E3,Glicerol 0.25% rep 1,21,0.288,F4,0.263,0.024999999999999967
+GLICEROL,E3,Glicerol 0.25% rep 1,22,0.295,F4,0.258,0.03699999999999998
+GLICEROL,E3,Glicerol 0.25% rep 1,23,0.294,F4,0.224,0.06999999999999998
+GLICEROL,E3,Glicerol 0.25% rep 1,24,0.294,F4,0.25,0.043999999999999984
+GLICEROL,E3,Glicerol 0.25% rep 1,25,0.295,F4,0.243,0.05199999999999999
+GLICEROL,E3,Glicerol 0.25% rep 1,26,0.299,F4,0.251,0.04799999999999999
+GLICEROL,E3,Glicerol 0.25% rep 1,27,0.288,F4,0.257,0.030999999999999972
+GLICEROL,E3,Glicerol 0.25% rep 1,28,0.3,F4,0.246,0.05399999999999999
+GLICEROL,E3,Glicerol 0.25% rep 1,29,0.292,F4,0.242,0.04999999999999999
+GLICEROL,E3,Glicerol 0.25% rep 1,30,0.298,F4,0.271,0.02699999999999997
+GLICEROL,E3,Glicerol 0.25% rep 1,31,0.31,F4,0.252,0.057999999999999996
+GLICEROL,E3,Glicerol 0.25% rep 1,32,0.307,F4,0.278,0.02899999999999997
+GLICEROL,E3,Glicerol 0.25% rep 1,33,0.3,F4,0.261,0.03899999999999998
+GLICEROL,E3,Glicerol 0.25% rep 1,34,0.302,F4,0.281,0.020999999999999963
+GLICEROL,E3,Glicerol 0.25% rep 1,35,0.299,F4,0.28,0.01899999999999996
+GLICEROL,E3,Glicerol 0.25% rep 1,36,0.301,F4,0.292,0.009000000000000008
+GLICEROL,E3,Glicerol 0.25% rep 1,37,0.291,F4,0.266,0.024999999999999967
+GLICEROL,E3,Glicerol 0.25% rep 1,38,0.298,F4,0.292,0.006000000000000005
+GLICEROL,E3,Glicerol 0.25% rep 1,39,0.289,F4,0.26,0.02899999999999997
+GLICEROL,E3,Glicerol 0.25% rep 1,40,0.286,F4,0.295,-0.009000000000000008
+GLICEROL,E3,Glicerol 0.25% rep 1,41,0.294,F4,0.297,-0.0030000000000000027
+GLICEROL,E3,Glicerol 0.25% rep 1,42,0.275,F4,0.266,0.009000000000000008
+GLICEROL,E3,Glicerol 0.25% rep 1,43,0.283,F4,0.268,0.014999999999999958
+GLICEROL,E3,Glicerol 0.25% rep 1,44,0.3,F4,0.265,0.034999999999999976
+GLICEROL,E3,Glicerol 0.25% rep 1,45,0.28,F4,0.272,0.008000000000000007
+GLICEROL,E3,Glicerol 0.25% rep 1,46,0.289,F4,0.27,0.01899999999999996
+GLICEROL,E3,Glicerol 0.25% rep 1,47,0.275,F4,0.275,0.0
+GLICEROL,E3,Glicerol 0.25% rep 1,48,0.284,F4,0.278,0.00599999999999995
+GLICEROL,E3,Glicerol 0.25% rep 1,49,0.269,F4,0.264,0.0050000000000000044
+GLICEROL,E3,Glicerol 0.25% rep 1,50,0.262,F4,0.268,-0.006000000000000005
+GLICEROL,E3,Glicerol 0.25% rep 1,51,0.289,F4,0.282,0.007000000000000006
+GLICEROL,E3,Glicerol 0.25% rep 1,52,0.284,F4,0.297,-0.013000000000000012
+GLICEROL,E3,Glicerol 0.25% rep 1,53,0.267,F4,0.269,-0.0020000000000000018
+GLICEROL,E3,Glicerol 0.25% rep 1,54,0.29,F4,0.272,0.01799999999999996
+GLICEROL,E3,Glicerol 0.25% rep 1,55,0.277,F4,0.262,0.015000000000000013
+GLICEROL,E3,Glicerol 0.25% rep 1,56,0.281,F4,0.275,0.006000000000000005
+GLICEROL,E3,Glicerol 0.25% rep 1,57,0.252,F4,0.253,-0.0010000000000000009
+GLICEROL,E3,Glicerol 0.25% rep 1,58,0.267,F4,0.261,0.006000000000000005
+GLICEROL,E3,Glicerol 0.25% rep 1,59,0.266,F4,0.264,0.0020000000000000018
+GLICEROL,E3,Glicerol 0.25% rep 1,60,0.252,F4,0.26,-0.008000000000000007
+GLICEROL,E3,Glicerol 0.25% rep 1,61,0.248,F4,0.258,-0.010000000000000009
+GLICEROL,E3,Glicerol 0.25% rep 1,62,0.259,F4,0.276,-0.017000000000000015
+GLICEROL,E3,Glicerol 0.25% rep 1,63,0.275,F4,0.275,0.0
+GLICEROL,E3,Glicerol 0.25% rep 1,64,0.249,F4,0.244,0.0050000000000000044
+GLICEROL,E3,Glicerol 0.25% rep 1,65,0.246,F4,0.241,0.0050000000000000044
+GLICEROL,E3,Glicerol 0.25% rep 1,66,0.25,F4,0.26,-0.010000000000000009
+GLICEROL,E3,Glicerol 0.25% rep 1,67,0.267,F4,0.243,0.02400000000000002
+GLICEROL,E3,Glicerol 0.25% rep 1,68,0.25,F4,0.288,-0.03799999999999998
+GLICEROL,E3,Glicerol 0.25% rep 1,69,0.258,F4,0.328,-0.07
+GLICEROL,E3,Glicerol 0.25% rep 1,70,0.247,F4,0.257,-0.010000000000000009
+GLICEROL,E3,Glicerol 0.25% rep 1,71,0.229,F4,0.244,-0.014999999999999986
+GLICEROL,E3,Glicerol 0.25% rep 1,72,0.253,F4,0.268,-0.015000000000000013
+GLICEROL,E4,Glicerol 0.25% rep 2,0,0.232,F4,0.19,0.04200000000000001
+GLICEROL,E4,Glicerol 0.25% rep 2,1,0.221,F4,0.263,-0.04200000000000001
+GLICEROL,E4,Glicerol 0.25% rep 2,2,0.196,F4,0.254,-0.057999999999999996
+GLICEROL,E4,Glicerol 0.25% rep 2,3,0.202,F4,0.241,-0.03899999999999998
+GLICEROL,E4,Glicerol 0.25% rep 2,4,0.2,F4,0.222,-0.021999999999999992
+GLICEROL,E4,Glicerol 0.25% rep 2,5,0.221,F4,0.183,0.038000000000000006
+GLICEROL,E4,Glicerol 0.25% rep 2,6,0.224,F4,0.192,0.032
+GLICEROL,E4,Glicerol 0.25% rep 2,7,0.238,F4,0.205,0.033
+GLICEROL,E4,Glicerol 0.25% rep 2,8,0.244,F4,0.232,0.011999999999999983
+GLICEROL,E4,Glicerol 0.25% rep 2,9,0.241,F4,0.229,0.011999999999999983
+GLICEROL,E4,Glicerol 0.25% rep 2,10,0.259,F4,0.243,0.016000000000000014
+GLICEROL,E4,Glicerol 0.25% rep 2,11,0.258,F4,0.254,0.0040000000000000036
+GLICEROL,E4,Glicerol 0.25% rep 2,12,0.253,F4,0.235,0.018000000000000016
+GLICEROL,E4,Glicerol 0.25% rep 2,13,0.261,F4,0.244,0.017000000000000015
+GLICEROL,E4,Glicerol 0.25% rep 2,14,0.256,F4,0.232,0.023999999999999994
+GLICEROL,E4,Glicerol 0.25% rep 2,15,0.252,F4,0.246,0.006000000000000005
+GLICEROL,E4,Glicerol 0.25% rep 2,16,0.256,F4,0.257,-0.0010000000000000009
+GLICEROL,E4,Glicerol 0.25% rep 2,17,0.261,F4,0.262,-0.0010000000000000009
+GLICEROL,E4,Glicerol 0.25% rep 2,18,0.259,F4,0.237,0.02200000000000002
+GLICEROL,E4,Glicerol 0.25% rep 2,19,0.259,F4,0.273,-0.014000000000000012
+GLICEROL,E4,Glicerol 0.25% rep 2,20,0.26,F4,0.272,-0.01200000000000001
+GLICEROL,E4,Glicerol 0.25% rep 2,21,0.248,F4,0.263,-0.015000000000000013
+GLICEROL,E4,Glicerol 0.25% rep 2,22,0.257,F4,0.258,-0.0010000000000000009
+GLICEROL,E4,Glicerol 0.25% rep 2,23,0.246,F4,0.224,0.021999999999999992
+GLICEROL,E4,Glicerol 0.25% rep 2,24,0.248,F4,0.25,-0.0020000000000000018
+GLICEROL,E4,Glicerol 0.25% rep 2,25,0.256,F4,0.243,0.013000000000000012
+GLICEROL,E4,Glicerol 0.25% rep 2,26,0.259,F4,0.251,0.008000000000000007
+GLICEROL,E4,Glicerol 0.25% rep 2,27,0.252,F4,0.257,-0.0050000000000000044
+GLICEROL,E4,Glicerol 0.25% rep 2,28,0.261,F4,0.246,0.015000000000000013
+GLICEROL,E4,Glicerol 0.25% rep 2,29,0.256,F4,0.242,0.014000000000000012
+GLICEROL,E4,Glicerol 0.25% rep 2,30,0.255,F4,0.271,-0.016000000000000014
+GLICEROL,E4,Glicerol 0.25% rep 2,31,0.259,F4,0.252,0.007000000000000006
+GLICEROL,E4,Glicerol 0.25% rep 2,32,0.254,F4,0.278,-0.02400000000000002
+GLICEROL,E4,Glicerol 0.25% rep 2,33,0.258,F4,0.261,-0.0030000000000000027
+GLICEROL,E4,Glicerol 0.25% rep 2,34,0.257,F4,0.281,-0.02400000000000002
+GLICEROL,E4,Glicerol 0.25% rep 2,35,0.26,F4,0.28,-0.020000000000000018
+GLICEROL,E4,Glicerol 0.25% rep 2,36,0.259,F4,0.292,-0.032999999999999974
+GLICEROL,E4,Glicerol 0.25% rep 2,37,0.255,F4,0.266,-0.01100000000000001
+GLICEROL,E4,Glicerol 0.25% rep 2,38,0.263,F4,0.292,-0.02899999999999997
+GLICEROL,E4,Glicerol 0.25% rep 2,39,0.254,F4,0.26,-0.006000000000000005
+GLICEROL,E4,Glicerol 0.25% rep 2,40,0.258,F4,0.295,-0.03699999999999998
+GLICEROL,E4,Glicerol 0.25% rep 2,41,0.256,F4,0.297,-0.04099999999999998
+GLICEROL,E4,Glicerol 0.25% rep 2,42,0.252,F4,0.266,-0.014000000000000012
+GLICEROL,E4,Glicerol 0.25% rep 2,43,0.249,F4,0.268,-0.019000000000000017
+GLICEROL,E4,Glicerol 0.25% rep 2,44,0.255,F4,0.265,-0.010000000000000009
+GLICEROL,E4,Glicerol 0.25% rep 2,45,0.253,F4,0.272,-0.019000000000000017
+GLICEROL,E4,Glicerol 0.25% rep 2,46,0.25,F4,0.27,-0.020000000000000018
+GLICEROL,E4,Glicerol 0.25% rep 2,47,0.245,F4,0.275,-0.030000000000000027
+GLICEROL,E4,Glicerol 0.25% rep 2,48,0.248,F4,0.278,-0.030000000000000027
+GLICEROL,E4,Glicerol 0.25% rep 2,49,0.237,F4,0.264,-0.027000000000000024
+GLICEROL,E4,Glicerol 0.25% rep 2,50,0.241,F4,0.268,-0.027000000000000024
+GLICEROL,E4,Glicerol 0.25% rep 2,51,0.249,F4,0.282,-0.032999999999999974
+GLICEROL,E4,Glicerol 0.25% rep 2,52,0.248,F4,0.297,-0.04899999999999999
+GLICEROL,E4,Glicerol 0.25% rep 2,53,0.238,F4,0.269,-0.031000000000000028
+GLICEROL,E4,Glicerol 0.25% rep 2,54,0.242,F4,0.272,-0.030000000000000027
+GLICEROL,E4,Glicerol 0.25% rep 2,55,0.242,F4,0.262,-0.020000000000000018
+GLICEROL,E4,Glicerol 0.25% rep 2,56,0.249,F4,0.275,-0.026000000000000023
+GLICEROL,E4,Glicerol 0.25% rep 2,57,0.229,F4,0.253,-0.023999999999999994
+GLICEROL,E4,Glicerol 0.25% rep 2,58,0.239,F4,0.261,-0.02200000000000002
+GLICEROL,E4,Glicerol 0.25% rep 2,59,0.24,F4,0.264,-0.02400000000000002
+GLICEROL,E4,Glicerol 0.25% rep 2,60,0.238,F4,0.26,-0.02200000000000002
+GLICEROL,E4,Glicerol 0.25% rep 2,61,0.224,F4,0.258,-0.034
+GLICEROL,E4,Glicerol 0.25% rep 2,62,0.234,F4,0.276,-0.04200000000000001
+GLICEROL,E4,Glicerol 0.25% rep 2,63,0.237,F4,0.275,-0.038000000000000034
+GLICEROL,E4,Glicerol 0.25% rep 2,64,0.227,F4,0.244,-0.016999999999999987
+GLICEROL,E4,Glicerol 0.25% rep 2,65,0.222,F4,0.241,-0.01899999999999999
+GLICEROL,E4,Glicerol 0.25% rep 2,66,0.227,F4,0.26,-0.033
+GLICEROL,E4,Glicerol 0.25% rep 2,67,0.235,F4,0.243,-0.008000000000000007
+GLICEROL,E4,Glicerol 0.25% rep 2,68,0.222,F4,0.288,-0.06599999999999998
+GLICEROL,E4,Glicerol 0.25% rep 2,69,0.228,F4,0.328,-0.1
+GLICEROL,E4,Glicerol 0.25% rep 2,70,0.217,F4,0.257,-0.04000000000000001
+GLICEROL,E4,Glicerol 0.25% rep 2,71,0.212,F4,0.244,-0.032
+GLICEROL,E4,Glicerol 0.25% rep 2,72,0.218,F4,0.268,-0.05000000000000002
+GLICEROL,E5,Glicerol 0.25% rep 3,0,0.226,F4,0.19,0.036000000000000004
+GLICEROL,E5,Glicerol 0.25% rep 3,1,0.176,F4,0.263,-0.08700000000000002
+GLICEROL,E5,Glicerol 0.25% rep 3,2,0.184,F4,0.254,-0.07
+GLICEROL,E5,Glicerol 0.25% rep 3,3,0.221,F4,0.241,-0.01999999999999999
+GLICEROL,E5,Glicerol 0.25% rep 3,4,0.234,F4,0.222,0.01200000000000001
+GLICEROL,E5,Glicerol 0.25% rep 3,5,0.241,F4,0.183,0.057999999999999996
+GLICEROL,E5,Glicerol 0.25% rep 3,6,0.243,F4,0.192,0.05099999999999999
+GLICEROL,E5,Glicerol 0.25% rep 3,7,0.25,F4,0.205,0.04500000000000001
+GLICEROL,E5,Glicerol 0.25% rep 3,8,0.262,F4,0.232,0.03
+GLICEROL,E5,Glicerol 0.25% rep 3,9,0.256,F4,0.229,0.026999999999999996
+GLICEROL,E5,Glicerol 0.25% rep 3,10,0.27,F4,0.243,0.027000000000000024
+GLICEROL,E5,Glicerol 0.25% rep 3,11,0.262,F4,0.254,0.008000000000000007
+GLICEROL,E5,Glicerol 0.25% rep 3,12,0.263,F4,0.235,0.028000000000000025
+GLICEROL,E5,Glicerol 0.25% rep 3,13,0.272,F4,0.244,0.028000000000000025
+GLICEROL,E5,Glicerol 0.25% rep 3,14,0.272,F4,0.232,0.04000000000000001
+GLICEROL,E5,Glicerol 0.25% rep 3,15,0.262,F4,0.246,0.016000000000000014
+GLICEROL,E5,Glicerol 0.25% rep 3,16,0.24,F4,0.257,-0.017000000000000015
+GLICEROL,E5,Glicerol 0.25% rep 3,17,0.276,F4,0.262,0.014000000000000012
+GLICEROL,E5,Glicerol 0.25% rep 3,18,0.27,F4,0.237,0.03300000000000003
+GLICEROL,E5,Glicerol 0.25% rep 3,19,0.264,F4,0.273,-0.009000000000000008
+GLICEROL,E5,Glicerol 0.25% rep 3,20,0.269,F4,0.272,-0.0030000000000000027
+GLICEROL,E5,Glicerol 0.25% rep 3,21,0.269,F4,0.263,0.006000000000000005
+GLICEROL,E5,Glicerol 0.25% rep 3,22,0.273,F4,0.258,0.015000000000000013
+GLICEROL,E5,Glicerol 0.25% rep 3,23,0.268,F4,0.224,0.04400000000000001
+GLICEROL,E5,Glicerol 0.25% rep 3,24,0.273,F4,0.25,0.02300000000000002
+GLICEROL,E5,Glicerol 0.25% rep 3,25,0.268,F4,0.243,0.025000000000000022
+GLICEROL,E5,Glicerol 0.25% rep 3,26,0.269,F4,0.251,0.018000000000000016
+GLICEROL,E5,Glicerol 0.25% rep 3,27,0.266,F4,0.257,0.009000000000000008
+GLICEROL,E5,Glicerol 0.25% rep 3,28,0.274,F4,0.246,0.028000000000000025
+GLICEROL,E5,Glicerol 0.25% rep 3,29,0.27,F4,0.242,0.028000000000000025
+GLICEROL,E5,Glicerol 0.25% rep 3,30,0.263,F4,0.271,-0.008000000000000007
+GLICEROL,E5,Glicerol 0.25% rep 3,31,0.265,F4,0.252,0.013000000000000012
+GLICEROL,E5,Glicerol 0.25% rep 3,32,0.26,F4,0.278,-0.018000000000000016
+GLICEROL,E5,Glicerol 0.25% rep 3,33,0.266,F4,0.261,0.0050000000000000044
+GLICEROL,E5,Glicerol 0.25% rep 3,34,0.266,F4,0.281,-0.015000000000000013
+GLICEROL,E5,Glicerol 0.25% rep 3,35,0.275,F4,0.28,-0.0050000000000000044
+GLICEROL,E5,Glicerol 0.25% rep 3,36,0.266,F4,0.292,-0.025999999999999968
+GLICEROL,E5,Glicerol 0.25% rep 3,37,0.266,F4,0.266,0.0
+GLICEROL,E5,Glicerol 0.25% rep 3,38,0.275,F4,0.292,-0.01699999999999996
+GLICEROL,E5,Glicerol 0.25% rep 3,39,0.256,F4,0.26,-0.0040000000000000036
+GLICEROL,E5,Glicerol 0.25% rep 3,40,0.265,F4,0.295,-0.02999999999999997
+GLICEROL,E5,Glicerol 0.25% rep 3,41,0.247,F4,0.297,-0.04999999999999999
+GLICEROL,E5,Glicerol 0.25% rep 3,42,0.251,F4,0.266,-0.015000000000000013
+GLICEROL,E5,Glicerol 0.25% rep 3,43,0.262,F4,0.268,-0.006000000000000005
+GLICEROL,E5,Glicerol 0.25% rep 3,44,0.261,F4,0.265,-0.0040000000000000036
+GLICEROL,E5,Glicerol 0.25% rep 3,45,0.251,F4,0.272,-0.02100000000000002
+GLICEROL,E5,Glicerol 0.25% rep 3,46,0.247,F4,0.27,-0.02300000000000002
+GLICEROL,E5,Glicerol 0.25% rep 3,47,0.251,F4,0.275,-0.02400000000000002
+GLICEROL,E5,Glicerol 0.25% rep 3,48,0.267,F4,0.278,-0.01100000000000001
+GLICEROL,E5,Glicerol 0.25% rep 3,49,0.259,F4,0.264,-0.0050000000000000044
+GLICEROL,E5,Glicerol 0.25% rep 3,50,0.259,F4,0.268,-0.009000000000000008
+GLICEROL,E5,Glicerol 0.25% rep 3,51,0.259,F4,0.282,-0.022999999999999965
+GLICEROL,E5,Glicerol 0.25% rep 3,52,0.256,F4,0.297,-0.04099999999999998
+GLICEROL,E5,Glicerol 0.25% rep 3,53,0.256,F4,0.269,-0.013000000000000012
+GLICEROL,E5,Glicerol 0.25% rep 3,54,0.259,F4,0.272,-0.013000000000000012
+GLICEROL,E5,Glicerol 0.25% rep 3,55,0.248,F4,0.262,-0.014000000000000012
+GLICEROL,E5,Glicerol 0.25% rep 3,56,0.256,F4,0.275,-0.019000000000000017
+GLICEROL,E5,Glicerol 0.25% rep 3,57,0.24,F4,0.253,-0.013000000000000012
+GLICEROL,E5,Glicerol 0.25% rep 3,58,0.247,F4,0.261,-0.014000000000000012
+GLICEROL,E5,Glicerol 0.25% rep 3,59,0.242,F4,0.264,-0.02200000000000002
+GLICEROL,E5,Glicerol 0.25% rep 3,60,0.25,F4,0.26,-0.010000000000000009
+GLICEROL,E5,Glicerol 0.25% rep 3,61,0.241,F4,0.258,-0.017000000000000015
+GLICEROL,E5,Glicerol 0.25% rep 3,62,0.242,F4,0.276,-0.03400000000000003
+GLICEROL,E5,Glicerol 0.25% rep 3,63,0.239,F4,0.275,-0.03600000000000003
+GLICEROL,E5,Glicerol 0.25% rep 3,64,0.239,F4,0.244,-0.0050000000000000044
+GLICEROL,E5,Glicerol 0.25% rep 3,65,0.234,F4,0.241,-0.0069999999999999785
+GLICEROL,E5,Glicerol 0.25% rep 3,66,0.249,F4,0.26,-0.01100000000000001
+GLICEROL,E5,Glicerol 0.25% rep 3,67,0.234,F4,0.243,-0.00899999999999998
+GLICEROL,E5,Glicerol 0.25% rep 3,68,0.223,F4,0.288,-0.06499999999999997
+GLICEROL,E5,Glicerol 0.25% rep 3,69,0.23,F4,0.328,-0.098
+GLICEROL,E5,Glicerol 0.25% rep 3,70,0.23,F4,0.257,-0.026999999999999996
+GLICEROL,E5,Glicerol 0.25% rep 3,71,0.215,F4,0.244,-0.028999999999999998
+GLICEROL,E5,Glicerol 0.25% rep 3,72,0.219,F4,0.268,-0.049000000000000016
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,0,0.205,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,1,0.244,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,2,0.26,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,3,0.286,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,4,0.266,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,5,0.272,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,6,0.265,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,7,0.248,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,8,0.254,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,9,0.254,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,10,0.26,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,11,0.256,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,12,0.252,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,13,0.256,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,14,0.271,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,15,0.287,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,16,0.267,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,17,0.264,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,18,0.275,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,19,0.282,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,20,0.261,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,21,0.268,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,22,0.267,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,23,0.279,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,24,0.276,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,25,0.291,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,26,0.287,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,27,0.28,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,28,0.28,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,29,0.271,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,30,0.274,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,31,0.261,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,32,0.259,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,33,0.269,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,34,0.275,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,35,0.252,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,36,0.272,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,37,0.263,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,38,0.251,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,39,0.252,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,40,0.28,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,41,0.275,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,42,0.265,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,43,0.273,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,44,0.267,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,45,0.274,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,46,0.263,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,47,0.27,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,48,0.256,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,49,0.277,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,50,0.274,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,51,0.26,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,52,0.272,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,53,0.255,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,54,0.247,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,55,0.263,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,56,0.266,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,57,0.247,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,58,0.253,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,59,0.249,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,60,0.268,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,61,0.264,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,62,0.265,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,63,0.26,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,64,0.248,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,65,0.256,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,66,0.252,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,67,0.273,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,68,0.261,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,69,0.264,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,70,0.265,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,71,0.265,,,
+GLICEROL,F5,blanco: Glicerol 0.5% sin inocular,72,0.265,,,
+GLICEROL,E6,Glicerol 0.5% rep 1,0,0.239,F5,0.205,0.034
+GLICEROL,E6,Glicerol 0.5% rep 1,1,0.26,F5,0.244,0.016000000000000014
+GLICEROL,E6,Glicerol 0.5% rep 1,2,0.269,F5,0.26,0.009000000000000008
+GLICEROL,E6,Glicerol 0.5% rep 1,3,0.296,F5,0.286,0.010000000000000009
+GLICEROL,E6,Glicerol 0.5% rep 1,4,0.292,F5,0.266,0.025999999999999968
+GLICEROL,E6,Glicerol 0.5% rep 1,5,0.341,F5,0.272,0.069
+GLICEROL,E6,Glicerol 0.5% rep 1,6,0.328,F5,0.265,0.063
+GLICEROL,E6,Glicerol 0.5% rep 1,7,0.302,F5,0.248,0.05399999999999999
+GLICEROL,E6,Glicerol 0.5% rep 1,8,0.32,F5,0.254,0.066
+GLICEROL,E6,Glicerol 0.5% rep 1,9,0.337,F5,0.254,0.08300000000000002
+GLICEROL,E6,Glicerol 0.5% rep 1,10,0.315,F5,0.26,0.05499999999999999
+GLICEROL,E6,Glicerol 0.5% rep 1,11,0.365,F5,0.256,0.10899999999999999
+GLICEROL,E6,Glicerol 0.5% rep 1,12,0.336,F5,0.252,0.08400000000000002
+GLICEROL,E6,Glicerol 0.5% rep 1,13,0.353,F5,0.256,0.09699999999999998
+GLICEROL,E6,Glicerol 0.5% rep 1,14,0.328,F5,0.271,0.056999999999999995
+GLICEROL,E6,Glicerol 0.5% rep 1,15,0.375,F5,0.287,0.08800000000000002
+GLICEROL,E6,Glicerol 0.5% rep 1,16,0.362,F5,0.267,0.09499999999999997
+GLICEROL,E6,Glicerol 0.5% rep 1,17,0.339,F5,0.264,0.07500000000000001
+GLICEROL,E6,Glicerol 0.5% rep 1,18,0.375,F5,0.275,0.09999999999999998
+GLICEROL,E6,Glicerol 0.5% rep 1,19,0.383,F5,0.282,0.10100000000000003
+GLICEROL,E6,Glicerol 0.5% rep 1,20,0.369,F5,0.261,0.10799999999999998
+GLICEROL,E6,Glicerol 0.5% rep 1,21,0.38,F5,0.268,0.11199999999999999
+GLICEROL,E6,Glicerol 0.5% rep 1,22,0.384,F5,0.267,0.11699999999999999
+GLICEROL,E6,Glicerol 0.5% rep 1,23,0.352,F5,0.279,0.07299999999999995
+GLICEROL,E6,Glicerol 0.5% rep 1,24,0.37,F5,0.276,0.09399999999999997
+GLICEROL,E6,Glicerol 0.5% rep 1,25,0.344,F5,0.291,0.05299999999999999
+GLICEROL,E6,Glicerol 0.5% rep 1,26,0.357,F5,0.287,0.07
+GLICEROL,E6,Glicerol 0.5% rep 1,27,0.392,F5,0.28,0.11199999999999999
+GLICEROL,E6,Glicerol 0.5% rep 1,28,0.348,F5,0.28,0.06799999999999995
+GLICEROL,E6,Glicerol 0.5% rep 1,29,0.387,F5,0.271,0.11599999999999999
+GLICEROL,E6,Glicerol 0.5% rep 1,30,0.375,F5,0.274,0.10099999999999998
+GLICEROL,E6,Glicerol 0.5% rep 1,31,0.327,F5,0.261,0.066
+GLICEROL,E6,Glicerol 0.5% rep 1,32,0.344,F5,0.259,0.08499999999999996
+GLICEROL,E6,Glicerol 0.5% rep 1,33,0.347,F5,0.269,0.07799999999999996
+GLICEROL,E6,Glicerol 0.5% rep 1,34,0.378,F5,0.275,0.10299999999999998
+GLICEROL,E6,Glicerol 0.5% rep 1,35,0.329,F5,0.252,0.07700000000000001
+GLICEROL,E6,Glicerol 0.5% rep 1,36,0.376,F5,0.272,0.10399999999999998
+GLICEROL,E6,Glicerol 0.5% rep 1,37,0.381,F5,0.263,0.118
+GLICEROL,E6,Glicerol 0.5% rep 1,38,0.364,F5,0.251,0.11299999999999999
+GLICEROL,E6,Glicerol 0.5% rep 1,39,0.34,F5,0.252,0.08800000000000002
+GLICEROL,E6,Glicerol 0.5% rep 1,40,0.357,F5,0.28,0.07699999999999996
+GLICEROL,E6,Glicerol 0.5% rep 1,41,0.363,F5,0.275,0.08799999999999997
+GLICEROL,E6,Glicerol 0.5% rep 1,42,0.345,F5,0.265,0.07999999999999996
+GLICEROL,E6,Glicerol 0.5% rep 1,43,0.359,F5,0.273,0.08599999999999997
+GLICEROL,E6,Glicerol 0.5% rep 1,44,0.33,F5,0.267,0.063
+GLICEROL,E6,Glicerol 0.5% rep 1,45,0.354,F5,0.274,0.07999999999999996
+GLICEROL,E6,Glicerol 0.5% rep 1,46,0.339,F5,0.263,0.07600000000000001
+GLICEROL,E6,Glicerol 0.5% rep 1,47,0.367,F5,0.27,0.09699999999999998
+GLICEROL,E6,Glicerol 0.5% rep 1,48,0.378,F5,0.256,0.122
+GLICEROL,E6,Glicerol 0.5% rep 1,49,0.335,F5,0.277,0.057999999999999996
+GLICEROL,E6,Glicerol 0.5% rep 1,50,0.344,F5,0.274,0.06999999999999995
+GLICEROL,E6,Glicerol 0.5% rep 1,51,0.334,F5,0.26,0.07400000000000001
+GLICEROL,E6,Glicerol 0.5% rep 1,52,0.34,F5,0.272,0.068
+GLICEROL,E6,Glicerol 0.5% rep 1,53,0.363,F5,0.255,0.10799999999999998
+GLICEROL,E6,Glicerol 0.5% rep 1,54,0.317,F5,0.247,0.07
+GLICEROL,E6,Glicerol 0.5% rep 1,55,0.353,F5,0.263,0.08999999999999997
+GLICEROL,E6,Glicerol 0.5% rep 1,56,0.33,F5,0.266,0.064
+GLICEROL,E6,Glicerol 0.5% rep 1,57,0.336,F5,0.247,0.08900000000000002
+GLICEROL,E6,Glicerol 0.5% rep 1,58,0.365,F5,0.253,0.11199999999999999
+GLICEROL,E6,Glicerol 0.5% rep 1,59,0.339,F5,0.249,0.09000000000000002
+GLICEROL,E6,Glicerol 0.5% rep 1,60,0.323,F5,0.268,0.05499999999999999
+GLICEROL,E6,Glicerol 0.5% rep 1,61,0.35,F5,0.264,0.08599999999999997
+GLICEROL,E6,Glicerol 0.5% rep 1,62,0.363,F5,0.265,0.09799999999999998
+GLICEROL,E6,Glicerol 0.5% rep 1,63,0.339,F5,0.26,0.07900000000000001
+GLICEROL,E6,Glicerol 0.5% rep 1,64,0.33,F5,0.248,0.08200000000000002
+GLICEROL,E6,Glicerol 0.5% rep 1,65,0.329,F5,0.256,0.07300000000000001
+GLICEROL,E6,Glicerol 0.5% rep 1,66,0.321,F5,0.252,0.069
+GLICEROL,E6,Glicerol 0.5% rep 1,67,0.349,F5,0.273,0.07599999999999996
+GLICEROL,E6,Glicerol 0.5% rep 1,68,0.345,F5,0.261,0.08399999999999996
+GLICEROL,E6,Glicerol 0.5% rep 1,69,0.34,F5,0.264,0.07600000000000001
+GLICEROL,E6,Glicerol 0.5% rep 1,70,0.362,F5,0.265,0.09699999999999998
+GLICEROL,E6,Glicerol 0.5% rep 1,71,0.346,F5,0.265,0.08099999999999996
+GLICEROL,E6,Glicerol 0.5% rep 1,72,0.357,F5,0.265,0.09199999999999997
+GLICEROL,E7,Glicerol 0.5% rep 2,0,0.276,F5,0.205,0.07100000000000004
+GLICEROL,E7,Glicerol 0.5% rep 2,1,0.296,F5,0.244,0.05199999999999999
+GLICEROL,E7,Glicerol 0.5% rep 2,2,0.304,F5,0.26,0.043999999999999984
+GLICEROL,E7,Glicerol 0.5% rep 2,3,0.321,F5,0.286,0.03500000000000003
+GLICEROL,E7,Glicerol 0.5% rep 2,4,0.33,F5,0.266,0.064
+GLICEROL,E7,Glicerol 0.5% rep 2,5,0.392,F5,0.272,0.12
+GLICEROL,E7,Glicerol 0.5% rep 2,6,0.406,F5,0.265,0.14100000000000001
+GLICEROL,E7,Glicerol 0.5% rep 2,7,0.356,F5,0.248,0.10799999999999998
+GLICEROL,E7,Glicerol 0.5% rep 2,8,0.346,F5,0.254,0.09199999999999997
+GLICEROL,E7,Glicerol 0.5% rep 2,9,0.386,F5,0.254,0.132
+GLICEROL,E7,Glicerol 0.5% rep 2,10,0.365,F5,0.26,0.10499999999999998
+GLICEROL,E7,Glicerol 0.5% rep 2,11,0.423,F5,0.256,0.16699999999999998
+GLICEROL,E7,Glicerol 0.5% rep 2,12,0.362,F5,0.252,0.10999999999999999
+GLICEROL,E7,Glicerol 0.5% rep 2,13,0.424,F5,0.256,0.16799999999999998
+GLICEROL,E7,Glicerol 0.5% rep 2,14,0.389,F5,0.271,0.118
+GLICEROL,E7,Glicerol 0.5% rep 2,15,0.382,F5,0.287,0.09500000000000003
+GLICEROL,E7,Glicerol 0.5% rep 2,16,0.413,F5,0.267,0.14599999999999996
+GLICEROL,E7,Glicerol 0.5% rep 2,17,0.39,F5,0.264,0.126
+GLICEROL,E7,Glicerol 0.5% rep 2,18,0.413,F5,0.275,0.13799999999999996
+GLICEROL,E7,Glicerol 0.5% rep 2,19,0.421,F5,0.282,0.139
+GLICEROL,E7,Glicerol 0.5% rep 2,20,0.413,F5,0.261,0.15199999999999997
+GLICEROL,E7,Glicerol 0.5% rep 2,21,0.419,F5,0.268,0.15099999999999997
+GLICEROL,E7,Glicerol 0.5% rep 2,22,0.418,F5,0.267,0.15099999999999997
+GLICEROL,E7,Glicerol 0.5% rep 2,23,0.411,F5,0.279,0.13199999999999995
+GLICEROL,E7,Glicerol 0.5% rep 2,24,0.399,F5,0.276,0.123
+GLICEROL,E7,Glicerol 0.5% rep 2,25,0.391,F5,0.291,0.10000000000000003
+GLICEROL,E7,Glicerol 0.5% rep 2,26,0.4,F5,0.287,0.11300000000000004
+GLICEROL,E7,Glicerol 0.5% rep 2,27,0.381,F5,0.28,0.10099999999999998
+GLICEROL,E7,Glicerol 0.5% rep 2,28,0.384,F5,0.28,0.10399999999999998
+GLICEROL,E7,Glicerol 0.5% rep 2,29,0.422,F5,0.271,0.15099999999999997
+GLICEROL,E7,Glicerol 0.5% rep 2,30,0.395,F5,0.274,0.121
+GLICEROL,E7,Glicerol 0.5% rep 2,31,0.376,F5,0.261,0.11499999999999999
+GLICEROL,E7,Glicerol 0.5% rep 2,32,0.408,F5,0.259,0.14899999999999997
+GLICEROL,E7,Glicerol 0.5% rep 2,33,0.411,F5,0.269,0.14199999999999996
+GLICEROL,E7,Glicerol 0.5% rep 2,34,0.39,F5,0.275,0.11499999999999999
+GLICEROL,E7,Glicerol 0.5% rep 2,35,0.365,F5,0.252,0.11299999999999999
+GLICEROL,E7,Glicerol 0.5% rep 2,36,0.38,F5,0.272,0.10799999999999998
+GLICEROL,E7,Glicerol 0.5% rep 2,37,0.375,F5,0.263,0.11199999999999999
+GLICEROL,E7,Glicerol 0.5% rep 2,38,0.369,F5,0.251,0.118
+GLICEROL,E7,Glicerol 0.5% rep 2,39,0.384,F5,0.252,0.132
+GLICEROL,E7,Glicerol 0.5% rep 2,40,0.39,F5,0.28,0.10999999999999999
+GLICEROL,E7,Glicerol 0.5% rep 2,41,0.392,F5,0.275,0.11699999999999999
+GLICEROL,E7,Glicerol 0.5% rep 2,42,0.362,F5,0.265,0.09699999999999998
+GLICEROL,E7,Glicerol 0.5% rep 2,43,0.37,F5,0.273,0.09699999999999998
+GLICEROL,E7,Glicerol 0.5% rep 2,44,0.369,F5,0.267,0.10199999999999998
+GLICEROL,E7,Glicerol 0.5% rep 2,45,0.386,F5,0.274,0.11199999999999999
+GLICEROL,E7,Glicerol 0.5% rep 2,46,0.376,F5,0.263,0.11299999999999999
+GLICEROL,E7,Glicerol 0.5% rep 2,47,0.381,F5,0.27,0.11099999999999999
+GLICEROL,E7,Glicerol 0.5% rep 2,48,0.38,F5,0.256,0.124
+GLICEROL,E7,Glicerol 0.5% rep 2,49,0.39,F5,0.277,0.11299999999999999
+GLICEROL,E7,Glicerol 0.5% rep 2,50,0.391,F5,0.274,0.11699999999999999
+GLICEROL,E7,Glicerol 0.5% rep 2,51,0.413,F5,0.26,0.15299999999999997
+GLICEROL,E7,Glicerol 0.5% rep 2,52,0.388,F5,0.272,0.11599999999999999
+GLICEROL,E7,Glicerol 0.5% rep 2,53,0.396,F5,0.255,0.14100000000000001
+GLICEROL,E7,Glicerol 0.5% rep 2,54,0.4,F5,0.247,0.15300000000000002
+GLICEROL,E7,Glicerol 0.5% rep 2,55,0.382,F5,0.263,0.119
+GLICEROL,E7,Glicerol 0.5% rep 2,56,0.365,F5,0.266,0.09899999999999998
+GLICEROL,E7,Glicerol 0.5% rep 2,57,0.388,F5,0.247,0.14100000000000001
+GLICEROL,E7,Glicerol 0.5% rep 2,58,0.405,F5,0.253,0.15200000000000002
+GLICEROL,E7,Glicerol 0.5% rep 2,59,0.433,F5,0.249,0.184
+GLICEROL,E7,Glicerol 0.5% rep 2,60,0.384,F5,0.268,0.11599999999999999
+GLICEROL,E7,Glicerol 0.5% rep 2,61,0.399,F5,0.264,0.135
+GLICEROL,E7,Glicerol 0.5% rep 2,62,0.404,F5,0.265,0.139
+GLICEROL,E7,Glicerol 0.5% rep 2,63,0.401,F5,0.26,0.14100000000000001
+GLICEROL,E7,Glicerol 0.5% rep 2,64,0.382,F5,0.248,0.134
+GLICEROL,E7,Glicerol 0.5% rep 2,65,0.402,F5,0.256,0.14600000000000002
+GLICEROL,E7,Glicerol 0.5% rep 2,66,0.42,F5,0.252,0.16799999999999998
+GLICEROL,E7,Glicerol 0.5% rep 2,67,0.401,F5,0.273,0.128
+GLICEROL,E7,Glicerol 0.5% rep 2,68,0.4,F5,0.261,0.139
+GLICEROL,E7,Glicerol 0.5% rep 2,69,0.369,F5,0.264,0.10499999999999998
+GLICEROL,E7,Glicerol 0.5% rep 2,70,0.418,F5,0.265,0.15299999999999997
+GLICEROL,E7,Glicerol 0.5% rep 2,71,0.388,F5,0.265,0.123
+GLICEROL,E7,Glicerol 0.5% rep 2,72,0.387,F5,0.265,0.122
+GLICEROL,E8,Glicerol 0.5% rep 3,0,0.35,F5,0.205,0.145
+GLICEROL,E8,Glicerol 0.5% rep 3,1,0.446,F5,0.244,0.202
+GLICEROL,E8,Glicerol 0.5% rep 3,2,0.451,F5,0.26,0.191
+GLICEROL,E8,Glicerol 0.5% rep 3,3,0.494,F5,0.286,0.20800000000000002
+GLICEROL,E8,Glicerol 0.5% rep 3,4,0.527,F5,0.266,0.261
+GLICEROL,E8,Glicerol 0.5% rep 3,5,0.533,F5,0.272,0.261
+GLICEROL,E8,Glicerol 0.5% rep 3,6,0.49,F5,0.265,0.22499999999999998
+GLICEROL,E8,Glicerol 0.5% rep 3,7,0.505,F5,0.248,0.257
+GLICEROL,E8,Glicerol 0.5% rep 3,8,0.495,F5,0.254,0.241
+GLICEROL,E8,Glicerol 0.5% rep 3,9,0.535,F5,0.254,0.281
+GLICEROL,E8,Glicerol 0.5% rep 3,10,0.481,F5,0.26,0.22099999999999997
+GLICEROL,E8,Glicerol 0.5% rep 3,11,0.512,F5,0.256,0.256
+GLICEROL,E8,Glicerol 0.5% rep 3,12,0.553,F5,0.252,0.30100000000000005
+GLICEROL,E8,Glicerol 0.5% rep 3,13,0.588,F5,0.256,0.33199999999999996
+GLICEROL,E8,Glicerol 0.5% rep 3,14,0.565,F5,0.271,0.29399999999999993
+GLICEROL,E8,Glicerol 0.5% rep 3,15,0.571,F5,0.287,0.284
+GLICEROL,E8,Glicerol 0.5% rep 3,16,0.541,F5,0.267,0.274
+GLICEROL,E8,Glicerol 0.5% rep 3,17,0.533,F5,0.264,0.269
+GLICEROL,E8,Glicerol 0.5% rep 3,18,0.514,F5,0.275,0.239
+GLICEROL,E8,Glicerol 0.5% rep 3,19,0.497,F5,0.282,0.21500000000000002
+GLICEROL,E8,Glicerol 0.5% rep 3,20,0.482,F5,0.261,0.22099999999999997
+GLICEROL,E8,Glicerol 0.5% rep 3,21,0.488,F5,0.268,0.21999999999999997
+GLICEROL,E8,Glicerol 0.5% rep 3,22,0.496,F5,0.267,0.22899999999999998
+GLICEROL,E8,Glicerol 0.5% rep 3,23,0.474,F5,0.279,0.19499999999999995
+GLICEROL,E8,Glicerol 0.5% rep 3,24,0.495,F5,0.276,0.21899999999999997
+GLICEROL,E8,Glicerol 0.5% rep 3,25,0.498,F5,0.291,0.20700000000000002
+GLICEROL,E8,Glicerol 0.5% rep 3,26,0.506,F5,0.287,0.21900000000000003
+GLICEROL,E8,Glicerol 0.5% rep 3,27,0.461,F5,0.28,0.181
+GLICEROL,E8,Glicerol 0.5% rep 3,28,0.461,F5,0.28,0.181
+GLICEROL,E8,Glicerol 0.5% rep 3,29,0.479,F5,0.271,0.20799999999999996
+GLICEROL,E8,Glicerol 0.5% rep 3,30,0.488,F5,0.274,0.21399999999999997
+GLICEROL,E8,Glicerol 0.5% rep 3,31,0.464,F5,0.261,0.203
+GLICEROL,E8,Glicerol 0.5% rep 3,32,0.494,F5,0.259,0.235
+GLICEROL,E8,Glicerol 0.5% rep 3,33,0.464,F5,0.269,0.195
+GLICEROL,E8,Glicerol 0.5% rep 3,34,0.487,F5,0.275,0.21199999999999997
+GLICEROL,E8,Glicerol 0.5% rep 3,35,0.49,F5,0.252,0.238
+GLICEROL,E8,Glicerol 0.5% rep 3,36,0.458,F5,0.272,0.186
+GLICEROL,E8,Glicerol 0.5% rep 3,37,0.499,F5,0.263,0.236
+GLICEROL,E8,Glicerol 0.5% rep 3,38,0.468,F5,0.251,0.21700000000000003
+GLICEROL,E8,Glicerol 0.5% rep 3,39,0.471,F5,0.252,0.21899999999999997
+GLICEROL,E8,Glicerol 0.5% rep 3,40,0.463,F5,0.28,0.183
+GLICEROL,E8,Glicerol 0.5% rep 3,41,0.463,F5,0.275,0.188
+GLICEROL,E8,Glicerol 0.5% rep 3,42,0.493,F5,0.265,0.22799999999999998
+GLICEROL,E8,Glicerol 0.5% rep 3,43,0.473,F5,0.273,0.19999999999999996
+GLICEROL,E8,Glicerol 0.5% rep 3,44,0.481,F5,0.267,0.21399999999999997
+GLICEROL,E8,Glicerol 0.5% rep 3,45,0.51,F5,0.274,0.236
+GLICEROL,E8,Glicerol 0.5% rep 3,46,0.47,F5,0.263,0.20699999999999996
+GLICEROL,E8,Glicerol 0.5% rep 3,47,0.471,F5,0.27,0.20099999999999996
+GLICEROL,E8,Glicerol 0.5% rep 3,48,0.478,F5,0.256,0.22199999999999998
+GLICEROL,E8,Glicerol 0.5% rep 3,49,0.471,F5,0.277,0.19399999999999995
+GLICEROL,E8,Glicerol 0.5% rep 3,50,0.473,F5,0.274,0.19899999999999995
+GLICEROL,E8,Glicerol 0.5% rep 3,51,0.482,F5,0.26,0.22199999999999998
+GLICEROL,E8,Glicerol 0.5% rep 3,52,0.463,F5,0.272,0.191
+GLICEROL,E8,Glicerol 0.5% rep 3,53,0.47,F5,0.255,0.21499999999999997
+GLICEROL,E8,Glicerol 0.5% rep 3,54,0.476,F5,0.247,0.22899999999999998
+GLICEROL,E8,Glicerol 0.5% rep 3,55,0.469,F5,0.263,0.20599999999999996
+GLICEROL,E8,Glicerol 0.5% rep 3,56,0.468,F5,0.266,0.202
+GLICEROL,E8,Glicerol 0.5% rep 3,57,0.475,F5,0.247,0.22799999999999998
+GLICEROL,E8,Glicerol 0.5% rep 3,58,0.486,F5,0.253,0.23299999999999998
+GLICEROL,E8,Glicerol 0.5% rep 3,59,0.474,F5,0.249,0.22499999999999998
+GLICEROL,E8,Glicerol 0.5% rep 3,60,0.473,F5,0.268,0.20499999999999996
+GLICEROL,E8,Glicerol 0.5% rep 3,61,0.473,F5,0.264,0.20899999999999996
+GLICEROL,E8,Glicerol 0.5% rep 3,62,0.47,F5,0.265,0.20499999999999996
+GLICEROL,E8,Glicerol 0.5% rep 3,63,0.468,F5,0.26,0.20800000000000002
+GLICEROL,E8,Glicerol 0.5% rep 3,64,0.474,F5,0.248,0.22599999999999998
+GLICEROL,E8,Glicerol 0.5% rep 3,65,0.475,F5,0.256,0.21899999999999997
+GLICEROL,E8,Glicerol 0.5% rep 3,66,0.47,F5,0.252,0.21799999999999997
+GLICEROL,E8,Glicerol 0.5% rep 3,67,0.468,F5,0.273,0.195
+GLICEROL,E8,Glicerol 0.5% rep 3,68,0.473,F5,0.261,0.21199999999999997
+GLICEROL,E8,Glicerol 0.5% rep 3,69,0.463,F5,0.264,0.199
+GLICEROL,E8,Glicerol 0.5% rep 3,70,0.465,F5,0.265,0.2
+GLICEROL,E8,Glicerol 0.5% rep 3,71,0.468,F5,0.265,0.203
+GLICEROL,E8,Glicerol 0.5% rep 3,72,0.458,F5,0.265,0.193
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,0,0.216,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,1,0.259,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,2,0.275,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,3,0.294,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,4,0.278,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,5,0.278,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,6,0.314,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,7,0.321,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,8,0.32,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,9,0.333,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,10,0.327,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,11,0.316,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,12,0.319,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,13,0.331,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,14,0.311,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,15,0.318,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,16,0.318,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,17,0.321,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,18,0.32,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,19,0.322,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,20,0.339,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,21,0.363,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,22,0.37,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,23,0.355,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,24,0.37,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,25,0.345,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,26,0.327,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,27,0.332,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,28,0.337,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,29,0.341,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,30,0.344,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,31,0.337,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,32,0.347,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,33,0.348,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,34,0.365,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,35,0.346,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,36,0.352,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,37,0.345,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,38,0.34,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,39,0.333,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,40,0.356,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,41,0.349,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,42,0.328,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,43,0.327,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,44,0.325,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,45,0.325,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,46,0.322,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,47,0.322,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,48,0.326,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,49,0.325,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,50,0.328,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,51,0.329,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,52,0.326,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,53,0.329,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,54,0.332,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,55,0.33,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,56,0.332,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,57,0.332,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,58,0.333,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,59,0.331,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,60,0.339,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,61,0.334,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,62,0.333,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,63,0.333,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,64,0.336,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,65,0.334,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,66,0.337,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,67,0.336,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,68,0.337,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,69,0.336,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,70,0.34,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,71,0.34,,,
+GLICEROL,F6,blanco: Glicerol 1% sin inocular,72,0.337,,,
+GLICEROL,F1,Glicerol 1% rep 1,0,0.338,F6,0.216,0.12200000000000003
+GLICEROL,F1,Glicerol 1% rep 1,1,0.387,F6,0.259,0.128
+GLICEROL,F1,Glicerol 1% rep 1,2,0.381,F6,0.275,0.10599999999999998
+GLICEROL,F1,Glicerol 1% rep 1,3,0.408,F6,0.294,0.11399999999999999
+GLICEROL,F1,Glicerol 1% rep 1,4,0.375,F6,0.278,0.09699999999999998
+GLICEROL,F1,Glicerol 1% rep 1,5,0.37,F6,0.278,0.09199999999999997
+GLICEROL,F1,Glicerol 1% rep 1,6,0.368,F6,0.314,0.05399999999999999
+GLICEROL,F1,Glicerol 1% rep 1,7,0.367,F6,0.321,0.045999999999999985
+GLICEROL,F1,Glicerol 1% rep 1,8,0.369,F6,0.32,0.04899999999999999
+GLICEROL,F1,Glicerol 1% rep 1,9,0.369,F6,0.333,0.035999999999999976
+GLICEROL,F1,Glicerol 1% rep 1,10,0.375,F6,0.327,0.04799999999999999
+GLICEROL,F1,Glicerol 1% rep 1,11,0.377,F6,0.316,0.061
+GLICEROL,F1,Glicerol 1% rep 1,12,0.37,F6,0.319,0.05099999999999999
+GLICEROL,F1,Glicerol 1% rep 1,13,0.37,F6,0.331,0.03899999999999998
+GLICEROL,F1,Glicerol 1% rep 1,14,0.373,F6,0.311,0.062
+GLICEROL,F1,Glicerol 1% rep 1,15,0.371,F6,0.318,0.05299999999999999
+GLICEROL,F1,Glicerol 1% rep 1,16,0.37,F6,0.318,0.05199999999999999
+GLICEROL,F1,Glicerol 1% rep 1,17,0.368,F6,0.321,0.046999999999999986
+GLICEROL,F1,Glicerol 1% rep 1,18,0.367,F6,0.32,0.046999999999999986
+GLICEROL,F1,Glicerol 1% rep 1,19,0.364,F6,0.322,0.04199999999999998
+GLICEROL,F1,Glicerol 1% rep 1,20,0.367,F6,0.339,0.02799999999999997
+GLICEROL,F1,Glicerol 1% rep 1,21,0.362,F6,0.363,-0.0010000000000000009
+GLICEROL,F1,Glicerol 1% rep 1,22,0.363,F6,0.37,-0.007000000000000006
+GLICEROL,F1,Glicerol 1% rep 1,23,0.363,F6,0.355,0.008000000000000007
+GLICEROL,F1,Glicerol 1% rep 1,24,0.363,F6,0.37,-0.007000000000000006
+GLICEROL,F1,Glicerol 1% rep 1,25,0.362,F6,0.345,0.017000000000000015
+GLICEROL,F1,Glicerol 1% rep 1,26,0.361,F6,0.327,0.033999999999999975
+GLICEROL,F1,Glicerol 1% rep 1,27,0.361,F6,0.332,0.02899999999999997
+GLICEROL,F1,Glicerol 1% rep 1,28,0.364,F6,0.337,0.02699999999999997
+GLICEROL,F1,Glicerol 1% rep 1,29,0.361,F6,0.341,0.019999999999999962
+GLICEROL,F1,Glicerol 1% rep 1,30,0.364,F6,0.344,0.020000000000000018
+GLICEROL,F1,Glicerol 1% rep 1,31,0.361,F6,0.337,0.023999999999999966
+GLICEROL,F1,Glicerol 1% rep 1,32,0.362,F6,0.347,0.015000000000000013
+GLICEROL,F1,Glicerol 1% rep 1,33,0.361,F6,0.348,0.013000000000000012
+GLICEROL,F1,Glicerol 1% rep 1,34,0.363,F6,0.365,-0.0020000000000000018
+GLICEROL,F1,Glicerol 1% rep 1,35,0.361,F6,0.346,0.015000000000000013
+GLICEROL,F1,Glicerol 1% rep 1,36,0.368,F6,0.352,0.016000000000000014
+GLICEROL,F1,Glicerol 1% rep 1,37,0.364,F6,0.345,0.019000000000000017
+GLICEROL,F1,Glicerol 1% rep 1,38,0.361,F6,0.34,0.020999999999999963
+GLICEROL,F1,Glicerol 1% rep 1,39,0.366,F6,0.333,0.032999999999999974
+GLICEROL,F1,Glicerol 1% rep 1,40,0.382,F6,0.356,0.026000000000000023
+GLICEROL,F1,Glicerol 1% rep 1,41,0.389,F6,0.349,0.040000000000000036
+GLICEROL,F1,Glicerol 1% rep 1,42,0.401,F6,0.328,0.07300000000000001
+GLICEROL,F1,Glicerol 1% rep 1,43,0.403,F6,0.327,0.07600000000000001
+GLICEROL,F1,Glicerol 1% rep 1,44,0.369,F6,0.325,0.043999999999999984
+GLICEROL,F1,Glicerol 1% rep 1,45,0.372,F6,0.325,0.046999999999999986
+GLICEROL,F1,Glicerol 1% rep 1,46,0.387,F6,0.322,0.065
+GLICEROL,F1,Glicerol 1% rep 1,47,0.395,F6,0.322,0.07300000000000001
+GLICEROL,F1,Glicerol 1% rep 1,48,0.388,F6,0.326,0.062
+GLICEROL,F1,Glicerol 1% rep 1,49,0.382,F6,0.325,0.056999999999999995
+GLICEROL,F1,Glicerol 1% rep 1,50,0.391,F6,0.328,0.063
+GLICEROL,F1,Glicerol 1% rep 1,51,0.389,F6,0.329,0.06
+GLICEROL,F1,Glicerol 1% rep 1,52,0.389,F6,0.326,0.063
+GLICEROL,F1,Glicerol 1% rep 1,53,0.4,F6,0.329,0.07100000000000001
+GLICEROL,F1,Glicerol 1% rep 1,54,0.385,F6,0.332,0.05299999999999999
+GLICEROL,F1,Glicerol 1% rep 1,55,0.387,F6,0.33,0.056999999999999995
+GLICEROL,F1,Glicerol 1% rep 1,56,0.37,F6,0.332,0.03799999999999998
+GLICEROL,F1,Glicerol 1% rep 1,57,0.361,F6,0.332,0.02899999999999997
+GLICEROL,F1,Glicerol 1% rep 1,58,0.357,F6,0.333,0.023999999999999966
+GLICEROL,F1,Glicerol 1% rep 1,59,0.357,F6,0.331,0.025999999999999968
+GLICEROL,F1,Glicerol 1% rep 1,60,0.358,F6,0.339,0.01899999999999996
+GLICEROL,F1,Glicerol 1% rep 1,61,0.358,F6,0.334,0.023999999999999966
+GLICEROL,F1,Glicerol 1% rep 1,62,0.364,F6,0.333,0.030999999999999972
+GLICEROL,F1,Glicerol 1% rep 1,63,0.359,F6,0.333,0.025999999999999968
+GLICEROL,F1,Glicerol 1% rep 1,64,0.379,F6,0.336,0.04299999999999998
+GLICEROL,F1,Glicerol 1% rep 1,65,0.401,F6,0.334,0.067
+GLICEROL,F1,Glicerol 1% rep 1,66,0.403,F6,0.337,0.066
+GLICEROL,F1,Glicerol 1% rep 1,67,0.355,F6,0.336,0.01899999999999996
+GLICEROL,F1,Glicerol 1% rep 1,68,0.353,F6,0.337,0.01599999999999996
+GLICEROL,F1,Glicerol 1% rep 1,69,0.382,F6,0.336,0.045999999999999985
+GLICEROL,F1,Glicerol 1% rep 1,70,0.359,F6,0.34,0.01899999999999996
+GLICEROL,F1,Glicerol 1% rep 1,71,0.356,F6,0.34,0.01599999999999996
+GLICEROL,F1,Glicerol 1% rep 1,72,0.357,F6,0.337,0.019999999999999962
+GLICEROL,F2,Glicerol 1% rep 2,0,0.235,F6,0.216,0.01899999999999999
+GLICEROL,F2,Glicerol 1% rep 2,1,0.399,F6,0.259,0.14
+GLICEROL,F2,Glicerol 1% rep 2,2,0.375,F6,0.275,0.09999999999999998
+GLICEROL,F2,Glicerol 1% rep 2,3,0.402,F6,0.294,0.10800000000000004
+GLICEROL,F2,Glicerol 1% rep 2,4,0.389,F6,0.278,0.11099999999999999
+GLICEROL,F2,Glicerol 1% rep 2,5,0.386,F6,0.278,0.10799999999999998
+GLICEROL,F2,Glicerol 1% rep 2,6,0.371,F6,0.314,0.056999999999999995
+GLICEROL,F2,Glicerol 1% rep 2,7,0.369,F6,0.321,0.04799999999999999
+GLICEROL,F2,Glicerol 1% rep 2,8,0.377,F6,0.32,0.056999999999999995
+GLICEROL,F2,Glicerol 1% rep 2,9,0.367,F6,0.333,0.033999999999999975
+GLICEROL,F2,Glicerol 1% rep 2,10,0.374,F6,0.327,0.046999999999999986
+GLICEROL,F2,Glicerol 1% rep 2,11,0.379,F6,0.316,0.063
+GLICEROL,F2,Glicerol 1% rep 2,12,0.373,F6,0.319,0.05399999999999999
+GLICEROL,F2,Glicerol 1% rep 2,13,0.374,F6,0.331,0.04299999999999998
+GLICEROL,F2,Glicerol 1% rep 2,14,0.373,F6,0.311,0.062
+GLICEROL,F2,Glicerol 1% rep 2,15,0.371,F6,0.318,0.05299999999999999
+GLICEROL,F2,Glicerol 1% rep 2,16,0.375,F6,0.318,0.056999999999999995
+GLICEROL,F2,Glicerol 1% rep 2,17,0.373,F6,0.321,0.05199999999999999
+GLICEROL,F2,Glicerol 1% rep 2,18,0.376,F6,0.32,0.055999999999999994
+GLICEROL,F2,Glicerol 1% rep 2,19,0.379,F6,0.322,0.056999999999999995
+GLICEROL,F2,Glicerol 1% rep 2,20,0.375,F6,0.339,0.035999999999999976
+GLICEROL,F2,Glicerol 1% rep 2,21,0.386,F6,0.363,0.02300000000000002
+GLICEROL,F2,Glicerol 1% rep 2,22,0.378,F6,0.37,0.008000000000000007
+GLICEROL,F2,Glicerol 1% rep 2,23,0.374,F6,0.355,0.019000000000000017
+GLICEROL,F2,Glicerol 1% rep 2,24,0.374,F6,0.37,0.0040000000000000036
+GLICEROL,F2,Glicerol 1% rep 2,25,0.374,F6,0.345,0.029000000000000026
+GLICEROL,F2,Glicerol 1% rep 2,26,0.378,F6,0.327,0.05099999999999999
+GLICEROL,F2,Glicerol 1% rep 2,27,0.392,F6,0.332,0.06
+GLICEROL,F2,Glicerol 1% rep 2,28,0.385,F6,0.337,0.04799999999999999
+GLICEROL,F2,Glicerol 1% rep 2,29,0.376,F6,0.341,0.034999999999999976
+GLICEROL,F2,Glicerol 1% rep 2,30,0.382,F6,0.344,0.038000000000000034
+GLICEROL,F2,Glicerol 1% rep 2,31,0.383,F6,0.337,0.045999999999999985
+GLICEROL,F2,Glicerol 1% rep 2,32,0.376,F6,0.347,0.029000000000000026
+GLICEROL,F2,Glicerol 1% rep 2,33,0.378,F6,0.348,0.030000000000000027
+GLICEROL,F2,Glicerol 1% rep 2,34,0.37,F6,0.365,0.0050000000000000044
+GLICEROL,F2,Glicerol 1% rep 2,35,0.369,F6,0.346,0.02300000000000002
+GLICEROL,F2,Glicerol 1% rep 2,36,0.377,F6,0.352,0.025000000000000022
+GLICEROL,F2,Glicerol 1% rep 2,37,0.37,F6,0.345,0.025000000000000022
+GLICEROL,F2,Glicerol 1% rep 2,38,0.379,F6,0.34,0.03899999999999998
+GLICEROL,F2,Glicerol 1% rep 2,39,0.367,F6,0.333,0.033999999999999975
+GLICEROL,F2,Glicerol 1% rep 2,40,0.384,F6,0.356,0.028000000000000025
+GLICEROL,F2,Glicerol 1% rep 2,41,0.382,F6,0.349,0.03300000000000003
+GLICEROL,F2,Glicerol 1% rep 2,42,0.37,F6,0.328,0.04199999999999998
+GLICEROL,F2,Glicerol 1% rep 2,43,0.369,F6,0.327,0.04199999999999998
+GLICEROL,F2,Glicerol 1% rep 2,44,0.368,F6,0.325,0.04299999999999998
+GLICEROL,F2,Glicerol 1% rep 2,45,0.368,F6,0.325,0.04299999999999998
+GLICEROL,F2,Glicerol 1% rep 2,46,0.37,F6,0.322,0.04799999999999999
+GLICEROL,F2,Glicerol 1% rep 2,47,0.373,F6,0.322,0.05099999999999999
+GLICEROL,F2,Glicerol 1% rep 2,48,0.372,F6,0.326,0.045999999999999985
+GLICEROL,F2,Glicerol 1% rep 2,49,0.37,F6,0.325,0.044999999999999984
+GLICEROL,F2,Glicerol 1% rep 2,50,0.374,F6,0.328,0.045999999999999985
+GLICEROL,F2,Glicerol 1% rep 2,51,0.372,F6,0.329,0.04299999999999998
+GLICEROL,F2,Glicerol 1% rep 2,52,0.383,F6,0.326,0.056999999999999995
+GLICEROL,F2,Glicerol 1% rep 2,53,0.375,F6,0.329,0.045999999999999985
+GLICEROL,F2,Glicerol 1% rep 2,54,0.379,F6,0.332,0.046999999999999986
+GLICEROL,F2,Glicerol 1% rep 2,55,0.373,F6,0.33,0.04299999999999998
+GLICEROL,F2,Glicerol 1% rep 2,56,0.386,F6,0.332,0.05399999999999999
+GLICEROL,F2,Glicerol 1% rep 2,57,0.376,F6,0.332,0.043999999999999984
+GLICEROL,F2,Glicerol 1% rep 2,58,0.375,F6,0.333,0.04199999999999998
+GLICEROL,F2,Glicerol 1% rep 2,59,0.383,F6,0.331,0.05199999999999999
+GLICEROL,F2,Glicerol 1% rep 2,60,0.383,F6,0.339,0.043999999999999984
+GLICEROL,F2,Glicerol 1% rep 2,61,0.38,F6,0.334,0.045999999999999985
+GLICEROL,F2,Glicerol 1% rep 2,62,0.384,F6,0.333,0.05099999999999999
+GLICEROL,F2,Glicerol 1% rep 2,63,0.38,F6,0.333,0.046999999999999986
+GLICEROL,F2,Glicerol 1% rep 2,64,0.365,F6,0.336,0.02899999999999997
+GLICEROL,F2,Glicerol 1% rep 2,65,0.37,F6,0.334,0.035999999999999976
+GLICEROL,F2,Glicerol 1% rep 2,66,0.373,F6,0.337,0.035999999999999976
+GLICEROL,F2,Glicerol 1% rep 2,67,0.369,F6,0.336,0.032999999999999974
+GLICEROL,F2,Glicerol 1% rep 2,68,0.372,F6,0.337,0.034999999999999976
+GLICEROL,F2,Glicerol 1% rep 2,69,0.386,F6,0.336,0.04999999999999999
+GLICEROL,F2,Glicerol 1% rep 2,70,0.379,F6,0.34,0.03899999999999998
+GLICEROL,F2,Glicerol 1% rep 2,71,0.374,F6,0.34,0.033999999999999975
+GLICEROL,F2,Glicerol 1% rep 2,72,0.382,F6,0.337,0.044999999999999984
+GLICEROL,F3,Glicerol 1% rep 3,0,0.248,F6,0.216,0.032
+GLICEROL,F3,Glicerol 1% rep 3,1,0.393,F6,0.259,0.134
+GLICEROL,F3,Glicerol 1% rep 3,2,0.402,F6,0.275,0.127
+GLICEROL,F3,Glicerol 1% rep 3,3,0.42,F6,0.294,0.126
+GLICEROL,F3,Glicerol 1% rep 3,4,0.412,F6,0.278,0.13399999999999995
+GLICEROL,F3,Glicerol 1% rep 3,5,0.406,F6,0.278,0.128
+GLICEROL,F3,Glicerol 1% rep 3,6,0.42,F6,0.314,0.10599999999999998
+GLICEROL,F3,Glicerol 1% rep 3,7,0.365,F6,0.321,0.043999999999999984
+GLICEROL,F3,Glicerol 1% rep 3,8,0.369,F6,0.32,0.04899999999999999
+GLICEROL,F3,Glicerol 1% rep 3,9,0.354,F6,0.333,0.020999999999999963
+GLICEROL,F3,Glicerol 1% rep 3,10,0.362,F6,0.327,0.034999999999999976
+GLICEROL,F3,Glicerol 1% rep 3,11,0.373,F6,0.316,0.056999999999999995
+GLICEROL,F3,Glicerol 1% rep 3,12,0.361,F6,0.319,0.04199999999999998
+GLICEROL,F3,Glicerol 1% rep 3,13,0.38,F6,0.331,0.04899999999999999
+GLICEROL,F3,Glicerol 1% rep 3,14,0.364,F6,0.311,0.05299999999999999
+GLICEROL,F3,Glicerol 1% rep 3,15,0.366,F6,0.318,0.04799999999999999
+GLICEROL,F3,Glicerol 1% rep 3,16,0.382,F6,0.318,0.064
+GLICEROL,F3,Glicerol 1% rep 3,17,0.359,F6,0.321,0.03799999999999998
+GLICEROL,F3,Glicerol 1% rep 3,18,0.391,F6,0.32,0.07100000000000001
+GLICEROL,F3,Glicerol 1% rep 3,19,0.388,F6,0.322,0.066
+GLICEROL,F3,Glicerol 1% rep 3,20,0.382,F6,0.339,0.04299999999999998
+GLICEROL,F3,Glicerol 1% rep 3,21,0.396,F6,0.363,0.03300000000000003
+GLICEROL,F3,Glicerol 1% rep 3,22,0.383,F6,0.37,0.013000000000000012
+GLICEROL,F3,Glicerol 1% rep 3,23,0.363,F6,0.355,0.008000000000000007
+GLICEROL,F3,Glicerol 1% rep 3,24,0.37,F6,0.37,0.0
+GLICEROL,F3,Glicerol 1% rep 3,25,0.378,F6,0.345,0.03300000000000003
+GLICEROL,F3,Glicerol 1% rep 3,26,0.374,F6,0.327,0.046999999999999986
+GLICEROL,F3,Glicerol 1% rep 3,27,0.392,F6,0.332,0.06
+GLICEROL,F3,Glicerol 1% rep 3,28,0.384,F6,0.337,0.046999999999999986
+GLICEROL,F3,Glicerol 1% rep 3,29,0.36,F6,0.341,0.01899999999999996
+GLICEROL,F3,Glicerol 1% rep 3,30,0.378,F6,0.344,0.03400000000000003
+GLICEROL,F3,Glicerol 1% rep 3,31,0.371,F6,0.337,0.033999999999999975
+GLICEROL,F3,Glicerol 1% rep 3,32,0.364,F6,0.347,0.017000000000000015
+GLICEROL,F3,Glicerol 1% rep 3,33,0.386,F6,0.348,0.038000000000000034
+GLICEROL,F3,Glicerol 1% rep 3,34,0.378,F6,0.365,0.013000000000000012
+GLICEROL,F3,Glicerol 1% rep 3,35,0.373,F6,0.346,0.027000000000000024
+GLICEROL,F3,Glicerol 1% rep 3,36,0.394,F6,0.352,0.04200000000000004
+GLICEROL,F3,Glicerol 1% rep 3,37,0.389,F6,0.345,0.04400000000000004
+GLICEROL,F3,Glicerol 1% rep 3,38,0.398,F6,0.34,0.057999999999999996
+GLICEROL,F3,Glicerol 1% rep 3,39,0.383,F6,0.333,0.04999999999999999
+GLICEROL,F3,Glicerol 1% rep 3,40,0.403,F6,0.356,0.04700000000000004
+GLICEROL,F3,Glicerol 1% rep 3,41,0.404,F6,0.349,0.05500000000000005
+GLICEROL,F3,Glicerol 1% rep 3,42,0.383,F6,0.328,0.05499999999999999
+GLICEROL,F3,Glicerol 1% rep 3,43,0.377,F6,0.327,0.04999999999999999
+GLICEROL,F3,Glicerol 1% rep 3,44,0.378,F6,0.325,0.05299999999999999
+GLICEROL,F3,Glicerol 1% rep 3,45,0.381,F6,0.325,0.055999999999999994
+GLICEROL,F3,Glicerol 1% rep 3,46,0.375,F6,0.322,0.05299999999999999
+GLICEROL,F3,Glicerol 1% rep 3,47,0.387,F6,0.322,0.065
+GLICEROL,F3,Glicerol 1% rep 3,48,0.388,F6,0.326,0.062
+GLICEROL,F3,Glicerol 1% rep 3,49,0.384,F6,0.325,0.059
+GLICEROL,F3,Glicerol 1% rep 3,50,0.382,F6,0.328,0.05399999999999999
+GLICEROL,F3,Glicerol 1% rep 3,51,0.387,F6,0.329,0.057999999999999996
+GLICEROL,F3,Glicerol 1% rep 3,52,0.4,F6,0.326,0.07400000000000001
+GLICEROL,F3,Glicerol 1% rep 3,53,0.389,F6,0.329,0.06
+GLICEROL,F3,Glicerol 1% rep 3,54,0.381,F6,0.332,0.04899999999999999
+GLICEROL,F3,Glicerol 1% rep 3,55,0.385,F6,0.33,0.05499999999999999
+GLICEROL,F3,Glicerol 1% rep 3,56,0.392,F6,0.332,0.06
+GLICEROL,F3,Glicerol 1% rep 3,57,0.389,F6,0.332,0.056999999999999995
+GLICEROL,F3,Glicerol 1% rep 3,58,0.393,F6,0.333,0.06
+GLICEROL,F3,Glicerol 1% rep 3,59,0.395,F6,0.331,0.064
+GLICEROL,F3,Glicerol 1% rep 3,60,0.393,F6,0.339,0.05399999999999999
+GLICEROL,F3,Glicerol 1% rep 3,61,0.383,F6,0.334,0.04899999999999999
+GLICEROL,F3,Glicerol 1% rep 3,62,0.406,F6,0.333,0.07300000000000001
+GLICEROL,F3,Glicerol 1% rep 3,63,0.402,F6,0.333,0.069
+GLICEROL,F3,Glicerol 1% rep 3,64,0.384,F6,0.336,0.04799999999999999
+GLICEROL,F3,Glicerol 1% rep 3,65,0.387,F6,0.334,0.05299999999999999
+GLICEROL,F3,Glicerol 1% rep 3,66,0.4,F6,0.337,0.063
+GLICEROL,F3,Glicerol 1% rep 3,67,0.398,F6,0.336,0.062
+GLICEROL,F3,Glicerol 1% rep 3,68,0.39,F6,0.337,0.05299999999999999
+GLICEROL,F3,Glicerol 1% rep 3,69,0.401,F6,0.336,0.065
+GLICEROL,F3,Glicerol 1% rep 3,70,0.395,F6,0.34,0.05499999999999999
+GLICEROL,F3,Glicerol 1% rep 3,71,0.389,F6,0.34,0.04899999999999999
+GLICEROL,F3,Glicerol 1% rep 3,72,0.399,F6,0.337,0.062
