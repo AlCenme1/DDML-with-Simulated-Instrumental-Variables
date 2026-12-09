@@ -6,8 +6,9 @@ Code, data, model and manuscript sources for the paper (target: *Mathematical Bi
 causal-inference problem: the predicted rate is a generated regressor and a drifting assay confounder makes
 OLS / within-culture regressions biased. The paper derives a two-block instrument design from complementary
 slackness, proposes DDML-SIV (orthogonal PLIV score, culture-level cross-fitting) with Anderson–Rubin sets, and
-uses a microplate calibration of *S. ruber* to size the experiment (~60 cultures). It reports **no empirical θ
-estimate**; it designs the experiment.
+uses a microplate calibration of *S. ruber* to size the experiment (~60 cultures). It designs that experiment and,
+on the calibration plate itself, reports an empirical estimate of the transmission coefficient β₁ within the
+limiting regime (Section `sec:empirical`, notebook `notebooks/empirical_beta1.ipynb`).
 
 ## Layout
 ```
@@ -18,7 +19,7 @@ code/            estimators and simulations
   run_montecarlo.sh        full Monte Carlo grid + penalty study
   run_plasmode.sh          calibrated grid (empirical drift vs AR(1))
   scripts/                 tables, figures, dFBA, model curation
-data/
+data/                      (now committed)
   plate/                   calibration plate (YE 2 and 7 g/L + blanks, 16-23 Oct) and the older 8-14 Oct plate,
                            drift_empirical_plate_16-23oct.csv (used for Table 8 / plasmode)
   raw/                     carbon-source pilot and raw reader exports
@@ -57,6 +58,20 @@ Run everything from the repository root.
 6. **Variante sobreidentificada (DDML-F)**: `bash code/run_extra.sh` agrega, con `--extra`, los estimadores
    DDML-F5 (5 instrumentos construidos + Fuller(1)) y DDML-F+ (mas las perturbaciones crudas). Resultados del piloto
    (N=40, 100 replicas) en `results/extra_estimators/`. Es una evaluacion preliminar, no la grilla completa.
+
+7. **Empirical estimate of β₁ on the calibration plate (Section `sec:empirical`)**: open
+   `notebooks/empirical_beta1.ipynb` in Jupyter (from `notebooks/` or from the repository root) and run all cells.
+   Inputs: `model/iSRU780_fixed.xml` (iSRU780; also on Zenodo, 10.5281/zenodo.24095846), `results/dfba/calibration.csv` and
+   `data/plate/placa_YE_16-23oct_formato_largo.csv` (columns `time_h`, `well`, `od_raw`, `condition` =
+   `2 g/L` / `7 g/L` / `blank`). It checks the regime of the plate (shadow prices of glycerol and pyruvate),
+   builds the simulated instrument (S = 200 draws of η), replays the dFBA along each well's measured trajectory,
+   and fits OLS, within-well, 2SLS and DDML-SIV (clustered by well) with the exact Anderson–Rubin set.
+   Outputs in `results/empirical/`: `tab_empirical.tex`, `pending_values.csv`, `exclusion_diagnostic.csv`,
+   `empirical_panel.csv` (~3 min). The committed notebook contains the outputs on the 16-23 Oct plate.
+   Result: first stage strong (F ≈ 57), Anderson-Rubin set [-0.34, -0.07]; the exclusion diagnostic shows that
+   yeast-extract concentration changes the raw OD of the medium between 21 and 60 h independently of growth,
+   so the instrument is invalid on this plate (blanks are not matched to concentration).
+   `python code/scripts/build_empirical_nb.py` (from the root) regenerates the notebook.
 
 ## Notes
 - Scripts were written with relative paths from the original working folder; if a script cannot find an input,
