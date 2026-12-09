@@ -6,8 +6,9 @@ Code, data, model and manuscript sources for the paper (target: *Mathematical Bi
 causal-inference problem: the predicted rate is a generated regressor and a drifting assay confounder makes
 OLS / within-culture regressions biased. The paper derives a two-block instrument design from complementary
 slackness, proposes DDML-SIV (orthogonal PLIV score, culture-level cross-fitting) with Anderson–Rubin sets, and
-uses a microplate calibration of *S. ruber* to size the experiment (~60 cultures). It reports **no empirical θ
-estimate**; it designs the experiment.
+uses a microplate calibration of *S. ruber* to size the experiment (~60 cultures). It designs that experiment and,
+on the calibration plate itself, reports an empirical estimate of the transmission coefficient β₁ within the
+limiting regime (Section `sec:empirical`, notebook `notebooks/empirical_beta1.ipynb`).
 
 ## Layout
 ```
@@ -57,6 +58,16 @@ Run everything from the repository root.
 6. **Variante sobreidentificada (DDML-F)**: `bash code/run_extra.sh` agrega, con `--extra`, los estimadores
    DDML-F5 (5 instrumentos construidos + Fuller(1)) y DDML-F+ (mas las perturbaciones crudas). Resultados del piloto
    (N=40, 100 replicas) en `results/extra_estimators/`. Es una evaluacion preliminar, no la grilla completa.
+
+7. **Empirical estimate of β₁ on the calibration plate (Section `sec:empirical`)**: open
+   `notebooks/empirical_beta1.ipynb` in Jupyter (from `notebooks/` or from the repository root) and run all cells.
+   Inputs: `model/Sruber_CarveMe_SMIM_curated_v2.xml`, `results/dfba/calibration.csv` and
+   `data/plate/placa_YE_16-23oct_formato_largo.csv` (columns `time_h`, `well`, `od_raw`, `condition` =
+   `2 g/L` / `7 g/L` / `blank`). It checks the regime of the plate (shadow prices of glycerol and pyruvate),
+   builds the simulated instrument (S = 200 draws of η), replays the dFBA along each well's measured trajectory,
+   and fits OLS, within-well, 2SLS and DDML-SIV (clustered by well) with the exact Anderson–Rubin set.
+   Outputs in `results/empirical/`: `tab_empirical.tex`, `pending_values.csv`, `empirical_panel.csv` (~3 min).
+   `python code/scripts/build_empirical_nb.py` (from the root) regenerates the notebook.
 
 ## Notes
 - Scripts were written with relative paths from the original working folder; if a script cannot find an input,
