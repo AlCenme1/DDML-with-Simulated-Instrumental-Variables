@@ -19,7 +19,7 @@ code/            estimators and simulations
   run_montecarlo.sh        full Monte Carlo grid + penalty study
   run_plasmode.sh          calibrated grid (empirical drift vs AR(1))
   scripts/                 tables, figures, dFBA, model curation
-data/
+data/                      (now committed)
   plate/                   calibration plate (YE 2 and 7 g/L + blanks, 16-23 Oct) and the older 8-14 Oct plate,
                            drift_empirical_plate_16-23oct.csv (used for Table 8 / plasmode)
   raw/                     carbon-source pilot and raw reader exports
@@ -61,12 +61,16 @@ Run everything from the repository root.
 
 7. **Empirical estimate of β₁ on the calibration plate (Section `sec:empirical`)**: open
    `notebooks/empirical_beta1.ipynb` in Jupyter (from `notebooks/` or from the repository root) and run all cells.
-   Inputs: `model/Sruber_CarveMe_SMIM_curated_v2.xml`, `results/dfba/calibration.csv` and
+   Inputs: `model/iSRU780_fixed.xml` (iSRU780; also on Zenodo, 10.5281/zenodo.24095846), `results/dfba/calibration.csv` and
    `data/plate/placa_YE_16-23oct_formato_largo.csv` (columns `time_h`, `well`, `od_raw`, `condition` =
    `2 g/L` / `7 g/L` / `blank`). It checks the regime of the plate (shadow prices of glycerol and pyruvate),
    builds the simulated instrument (S = 200 draws of η), replays the dFBA along each well's measured trajectory,
    and fits OLS, within-well, 2SLS and DDML-SIV (clustered by well) with the exact Anderson–Rubin set.
-   Outputs in `results/empirical/`: `tab_empirical.tex`, `pending_values.csv`, `empirical_panel.csv` (~3 min).
+   Outputs in `results/empirical/`: `tab_empirical.tex`, `pending_values.csv`, `exclusion_diagnostic.csv`,
+   `empirical_panel.csv` (~3 min). The committed notebook contains the outputs on the 16-23 Oct plate.
+   Result: first stage strong (F ≈ 57), Anderson-Rubin set [-0.34, -0.07]; the exclusion diagnostic shows that
+   yeast-extract concentration changes the raw OD of the medium between 21 and 60 h independently of growth,
+   so the instrument is invalid on this plate (blanks are not matched to concentration).
    `python code/scripts/build_empirical_nb.py` (from the root) regenerates the notebook.
 
 ## Notes

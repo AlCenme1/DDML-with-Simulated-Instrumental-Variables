@@ -16,6 +16,7 @@ Sección `sec:empirical` del manuscrito. Ejecutar desde la raíz del repositorio
 4. Lectura de la placa, $B_{it}$, $Y_{it}$ y controles.
 5. Regresor generado $X_{it}$, con la dFBA reproducida sobre la trayectoria medida de cada pozo.
 6. Estimadores OLS, within, 2SLS y DDML-SIV, más el conjunto Anderson–Rubin exacto.
+6b. Diagnóstico de exclusión por tramos de tiempo.
 7. Tabla LaTeX y valores para reemplazar los `\pending{}`.
 """)
 
@@ -36,7 +37,7 @@ import dfba_isru as D                       # misma dFBA que la Figura 1
 from Major_v2 import ETA_ALPHA, ETA_XI, ETA_OMEGA
 
 # ---------------- rutas ----------------
-MODEL = 'model/Sruber_CarveMe_SMIM_curated_v2.xml'       # o iSRU780_fixed.xml
+MODEL = 'model/iSRU780_fixed.xml'     # iSRU780 (Zenodo 10.5281/zenodo.24095846)
 PLATE = 'data/plate/placa_YE_16-23oct_formato_largo.csv' # time_h, well, od_raw, condition
 CALIB = 'results/dfba/calibration.csv'
 OUT   = 'results/empirical'
@@ -52,6 +53,7 @@ N_ETA_GRID = 25              # dFBA exacta en una grilla de eta; los S draws se 
 K_FOLDS   = 5
 N_SPLITS  = 10               # particiones de cross-fitting (se reporta la mediana)
 NET_FLOOR = 1e-3             # piso para log(OD neta)
+Y_BASIS   = 'raw'            # 'raw': Y sobre OD cruda, como la Ec. (Yemp) y el análisis de deriva; 'net': OD menos blancos
 SEED      = 20261209
 LEVEL     = 0.95
 rng = np.random.default_rng(SEED)
@@ -128,8 +130,10 @@ def Zfun(c, t):
 md(r"""
 ## 4. Placa: $B_{it}$, $Y_{it}$ y controles
 
-$B_{it}=c_B\,(O_{it}-\bar O^{\mathrm{blank}}_t)$. $Y_{it}$ es la tasa observada en diferencias de log
-entre lecturas consecutivas (cada `STEP_H` h), $Y_{it}=[\log B_{i,t+\Delta}-\log B_{it}]/\Delta$, asignada a $t$.
+$B_{it}=c_B\,(O_{it}-\bar O^{\mathrm{blank}}_t)$ alimenta la dFBA del regresor generado. $Y_{it}$ es la tasa observada
+en diferencias de log entre lecturas consecutivas (cada `STEP_H` h), asignada a $t$. Con `Y_BASIS='raw'` se calcula
+sobre $O_{it}$ crudo, como en la Ec. (Yemp) del manuscrito; con `'net'`, sobre la OD menos los blancos (inestable
+cuando la OD neta se acerca a cero).
 """)
 
 code(r"""
@@ -155,7 +159,8 @@ for t in times:
 grid_t = np.array(grid_t)
 S = S[S.time_h.isin(grid_t)].sort_values(['well', 'time_h'])
 
-S['logB'] = np.log(np.clip(S.B / OD_TO_GDW, NET_FLOOR, None))
+S['logB'] = (np.log(S.od_raw) if Y_BASIS == 'raw'
+             else np.log(np.clip(S.B / OD_TO_GDW, NET_FLOOR, None)))
 S['dt'] = S.groupby('well').time_h.shift(-1) - S.time_h
 S['Y'] = (S.groupby('well').logB.shift(-1) - S.logB) / S.dt
 # pozos externos del bloque de cultivo (filas B y F, columnas 2 y 11 en la placa del manuscrito)
@@ -326,6 +331,65 @@ print('Conjunto AR 95%%: %s  -> %s' % (ar_kind, fmt_ar(ar_kind, ar_val)))
 """)
 
 md(r"""
+## 6b. Diagnóstico de exclusión
+
+AR es válido con instrumentos débiles, no con instrumentos inválidos. Si la concentración mueve la OD por otra vía
+que el crecimiento (turbidez propia del medio, evaporación distinta por concentración), la forma reducida lo recoge.
+Se estima, por tramos de tiempo, la diferencia 7 − 2 g/L en $\Delta\log O_{it}$ por hora (lecturas horarias), con
+efectos fijos de tiempo, fila y columna y errores agrupados por pozo, junto con la diferencia que predice el modelo.
+El tramo 5–21 h (fase lag) es un placebo, porque ahí el modelo no predice crecimiento.
+""")
+
+code(r"""
+H = L[~L.blank].sort_values(['well', 'time_h']).copy()
+H['lo'] = np.log(H.od_raw)
+H['dt'] = H.groupby('well').time_h.shift(-1) - H.time_h
+H['Yh'] = (H.groupby('well').lo.shift(-1) - H.lo) / H.dt
+H['c7'] = (H.conc == 7.0).astype(float)
+H = H.dropna(subset=['Yh'])
+
+def seg_diff(lo, hi):
+    g = H[(H.time_h >= lo) & (H.time_h < hi)]
+    Wd = pd.get_dummies(g[['time_h', 'row', 'col']].astype(str), drop_first=True, dtype=float)
+    Wd.insert(0, 'c', 1.0)
+    Wd = Wd.values
+    y, z = resid(g.Yh.values, Wd), resid(g.c7.values, Wd)
+    gg = pd.factorize(g.well)[0]
+    b = (z @ y) / (z @ z)
+    sc = np.bincount(gg, weights=z * (y - b * z))
+    G = len(sc)
+    se = np.sqrt(sc @ sc * G / (G - 1)) / (z @ z)
+    tt = np.linspace(max(lo, T_START), hi, 50)
+    pred = np.mean(Zfun(7.0, tt) - Zfun(2.0, tt)) if hi > T_START else 0.0
+    return b, se, pred
+
+rows = []
+for lo, hi in [(5, T_START), (T_START, 60), (60, 110), (110, T_STOP)]:
+    b, se, pred = seg_diff(lo, hi)
+    rows.append(dict(tramo='%.0f-%.0f h' % (lo, hi), obs=b, se=se, t=b / se, pred=pred))
+diag = pd.DataFrame(rows)
+print(diag.round(5).to_string(index=False))
+med = L.groupby(['condition', 'time_h']).od_raw.median().unstack(0)
+for t in [5, 21, 60]:
+    tt = med.index[np.argmin(np.abs(med.index - t))]
+    print('OD cruda mediana a %3.0f h  ' % tt + '  '.join('%s %.3f' % (k, v) for k, v in med.loc[tt].items()))
+diag.to_csv(os.path.join(OUT, 'exclusion_diagnostic.csv'), index=False)
+
+# Sensibilidad post hoc: misma estimación sin el tramo 21-60 h (no es una prueba, sólo muestra la fragilidad)
+T_SENS = 60.0
+ds = d[d.time_h >= T_SENS].reset_index(drop=True)
+gs = pd.factorize(ds.well)[0]
+Ws = np.column_stack([np.ones(len(ds)),
+                      pd.get_dummies(ds.time_h.astype(str), drop_first=True, dtype=float),
+                      pd.get_dummies(ds.row, drop_first=True, dtype=float),
+                      pd.get_dummies(ds.col.astype(str), drop_first=True, dtype=float), ds.edge.values])
+ys, xs, zs = resid(ds.Y.values, Ws), resid(ds.X.values, Ws), resid(ds.Z.values, Ws)
+sens_2sls = cl_iv(ys, xs, zs, gs)
+sens_ar = ar_set(ys, xs, zs, gs, stats.f.ppf(LEVEL, 1, gs.max()))
+print('Sin 21-60 h (t >= %.0f h): 2SLS %.3f (SE %.3f); AR %s' % (T_SENS, *sens_2sls, fmt_ar(*sens_ar)))
+""")
+
+md(r"""
 ## 7. Tabla LaTeX y valores para los `\pending{}`
 """)
 
@@ -361,6 +425,10 @@ pend = {
     'razón señal/ruido': round(dmu / sdY, 3),
     'F primera etapa 2SLS / DDML-SIV': (round(float(F_2sls), 2), round(float(F_dd), 2)),
     'forma reducida (pi, t)': (round(float(rf[0]), 3), round(float(rf[0] / rf[1]), 2)),
+    'diferencia 7-2 obs. 21-60 h (h^-1, t)': (round(float(diag.obs[1]), 4), round(float(diag.t[1]), 1)),
+    'diferencia 7-2 pred. 21-60 h (h^-1)': round(float(diag.pred[1]), 4),
+    'placebo 5-21 h (h^-1, t)': (round(float(diag.obs[0]), 4), round(float(diag.t[0]), 2)),
+    'sensibilidad t>=60 h: 2SLS, AR': (round(float(sens_2sls[0]), 2), fmt_ar(*sens_ar)),
     'OD cruda media (línea 2433)': round(L[~L.blank].od_raw.mean(), 3),
 }
 for k, v in pend.items():

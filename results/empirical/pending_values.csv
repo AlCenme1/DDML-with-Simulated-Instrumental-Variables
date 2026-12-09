@@ -1,0 +1,14 @@
+,0
+N (pozos),50
+ventana (h),22.0-151.8
+"t*_2, t*_7","(inf, inf)"
+Delta mu predicha media (h^-1),0.0082
+sd de Y observada (h^-1),0.0103
+razón señal/ruido,0.796
+F primera etapa 2SLS / DDML-SIV,"(57.25, 52.77)"
+"forma reducida (pi, t)","(-0.079, -3.12)"
+"diferencia 7-2 obs. 21-60 h (h^-1, t)","(-0.0083, -16.4)"
+diferencia 7-2 pred. 21-60 h (h^-1),0.0114
+"placebo 5-21 h (h^-1, t)","(-0.0014, -1.83)"
+"sensibilidad t>=60 h: 2SLS, AR","(1.42, '[0.99,\\ 2.47]')"
+OD cruda media (línea 2433),0.997
