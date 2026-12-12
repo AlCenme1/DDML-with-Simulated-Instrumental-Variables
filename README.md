@@ -90,6 +90,10 @@ Run everything from the repository root.
     of paired cultures and signal multiplier, with noise resampled from the paired plate) and a joint diagnostic table
     (~10 s).
 
+11. **Figure 1, `notebooks/figure1_regime_map.ipynb`**: regime map of iSRU780 from the dFBA outputs in `results/dfba/`
+    (medium depletion, shadow prices over time, shadow price of each substrate before and after the switch with its
+    perturbation block, dFBA vs logistic proxy). Writes `results/figures/fig_regime_map.pdf` (~5 s).
+
 ## Notes
 - Scripts were written with relative paths from the original working folder; if a script cannot find an input,
   pass the path explicitly (all take CLI arguments).
