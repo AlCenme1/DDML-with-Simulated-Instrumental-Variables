@@ -73,6 +73,17 @@ Run everything from the repository root.
    so the instrument is invalid on this plate (blanks are not matched to concentration).
    `python code/scripts/build_empirical_nb.py` (from the root) regenerates the notebook.
 
+8. **Paired-blank plate (08-14 Oct), `notebooks/empirical_beta1_paired.ipynb`**: 15 inoculated wells, each with an
+   adjacent uninoculated control of the same medium, yeast extract at 5-15 (column `ye_pct`, treated as g/L).
+   Works with the absolute net growth rate, Δ(O_inoc - O_blank)/Δt, so the optical effect of each concentration
+   cancels by design. Reports OLS, within-pair, 2SLS, DDML-SIV, the sign-restricted unbiased estimator and the
+   exact Anderson-Rubin set, plus an exclusion diagnostic by time window (~6 min). Outputs in
+   `results/empirical_paired/`.
+9. **Sign-restricted unbiased IV estimator, `notebooks/sign_restricted_iv_sim.ipynb`**: Andrews & Armstrong (2017)
+   estimator with the first-stage sign fixed by construction (Cov(X, E[X|J]) >= 0). Exact-normal check and a
+   calibrated design (assignment by culture, empirical or AR(1) drift, N = 15/30/60, strong and weak instruments,
+   R = 2000). Shared functions in `code/empirical_tools.py`. Outputs in `results/sign_restricted/` (~1 min).
+
 ## Notes
 - Scripts were written with relative paths from the original working folder; if a script cannot find an input,
   pass the path explicitly (all take CLI arguments).
