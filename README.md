@@ -84,6 +84,12 @@ Run everything from the repository root.
    calibrated design (assignment by culture, empirical or AR(1) drift, N = 15/30/60, strong and weak instruments,
    R = 2000). Shared functions in `code/empirical_tools.py`. Outputs in `results/sign_restricted/` (~1 min).
 
+10. **Empirical figure and table, `notebooks/empirical_figure.ipynb`** (after steps 7 and 8): four-panel figure
+    `results/empirical_figure/fig_empirical.pdf` (raw OD of the calibration plate; window-by-window reduced form against
+    the model's prediction; net trajectories of the paired-blank plate; detectability of the predicted signal by number
+    of paired cultures and signal multiplier, with noise resampled from the paired plate) and a joint diagnostic table
+    (~10 s).
+
 ## Notes
 - Scripts were written with relative paths from the original working folder; if a script cannot find an input,
   pass the path explicitly (all take CLI arguments).
