@@ -33,24 +33,24 @@ Cat\'olica del Maule,\\ Av. San Miguel 3605, Talca, Chile}
 
 \begin{abstract}
 Genome-scale metabolic models are usually validated by comparing computed with observed
-growth. When the aim is to estimate how observed growth
+growth. When the question is how observed growth
 responds to the model's signal, the
 comparison is a causal inference problem with endogenous metabolic regimes. The computed rate is the optimum of a linear program whose uptake bounds,
 like the active regime, depend on the state of the culture, making it a
-generated regressor. Least squares is then biased, and so are
-within-culture regressions whenever that state drifts. The dual of the same
+generated regressor. Least squares is then biased, as are
+within-culture regressions when that state drifts. The dual of the same
 program governs identification. A non-limiting substrate can switch the
-regime but cannot change growth within it, so a second block of randomized
-perturbations must shift growth directly, and the model's shadow prices
+regime but cannot change growth within it, so a second randomized block
+must shift growth directly, and the model's shadow prices
 assign substrates to blocks. We propose double/debiased machine learning
 with simulated instrumental variables, cross-fitted by culture, in which
 simulations of randomized media give the instruments. When growth has an
 interior optimum, these instruments stay strong while two-stage least
 squares loses relevance. Anderson--Rubin
 confidence sets remain valid under weak identification. Because the
-first-stage sign is known by construction, an unbiased estimator reduces
-the median absolute error of two-stage least squares by 16--35 per cent
-when instruments are weak. In \textit{Salinibacter ruber}, optical drift on
+simulated first stage has a known sign, a sign-restricted unbiased
+estimator within one regime reduces the median absolute error of
+two-stage least squares by 16--35 per cent under weak instruments. In \textit{Salinibacter ruber}, optical drift on
 microplates exceeded predicted growth, a window-by-window check revealed a
 violation of exclusion, and forty to sixty paired cultures are needed to
 detect a threefold signal.
@@ -903,7 +903,8 @@ one regime, the situation of a plate experiment: each culture receives
 $H_i\in\{-1,0,1\}$ at random, the instrument is the oracle projection, and
 $N\in\{15,30,60\}$ with 2000 replications per cell. The ratio of the median
 absolute errors of the unbiased estimator and 2SLS is $0.98$--$1.01$ under
-strong instruments and $0.65$--$0.84$ under weak ones (Table~\ref{t:sign}). It does not restore identification: with
+strong instruments and $0.65$--$0.84$ under weak ones (Table~\ref{t:sign}
+and Web Table~11). It does not restore identification: with
 $\rho=0.9$ its median bias is about ten times the coefficient, against
 twelve for 2SLS, and the Anderson--Rubin set covers in $94$--$95\%$ of
 replications and is unbounded in about $90\%$.
@@ -936,9 +937,8 @@ Weak, $\rho=0$ & 15 & 0.8 & 1.67 & 1.17 & 0.70 & 0.99 & 0.95 (0.89) \\
 \subsection{Where the simulated instrument pays off}
 \label{ss:payoff}
 
-In the designs above the map from the medium to the predicted rate is
-monotone, so a linear first stage is already a good instrument. Two
-designs, with assignment by culture, $\rho=0.9$
+Above, the medium acts monotonically on the predicted rate, so a linear
+first stage suffices. Two designs, with assignment by culture, $\rho=0.9$
 and the instrument simulated from the model with $S=200$ draws of the
 latent state (Web Appendix~I, Web Tables~12 and~13), isolate what the mechanism
 adds. When growth has an interior optimum in the perturbation index, as
