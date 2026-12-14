@@ -1,6 +1,6 @@
-# Validating genome-scale metabolic models against growth data: DDML-SIV and *Salinibacter ruber*
+# Double/Debiased Machine Learning with Simulated Instrumental Variables for Endogenous Metabolic Regimes
 
-Code, data, model and manuscript sources for the paper (target: *Mathematical Biosciences*).
+Code, data, model and manuscript sources for the paper.
 
 **Idea.** Comparing the growth a genome-scale metabolic model (GSMM) predicts with observed growth is a
 causal-inference problem: the predicted rate is a generated regressor and a drifting assay confounder makes
