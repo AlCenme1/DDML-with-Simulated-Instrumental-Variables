@@ -1,6 +1,6 @@
 # Validating genome-scale metabolic models against growth data: DDML-SIV and *Salinibacter ruber*
 
-Code, data, model and manuscript sources for the paper (target: *Mathematical Biosciences*).
+Code, data, model and manuscript sources for the paper (target: *Biometrics*, Biometric Methodology section).
 
 **Idea.** Comparing the growth a genome-scale metabolic model (GSMM) predicts with observed growth is a
 causal-inference problem: the predicted rate is a generated regressor and a drifting assay confounder makes
@@ -93,6 +93,36 @@ Run everything from the repository root.
 11. **Figure 1, `notebooks/figure1_regime_map.ipynb`**: regime map of iSRU780 from the dFBA outputs in `results/dfba/`
     (medium depletion, shadow prices over time, shadow price of each substrate before and after the switch with its
     perturbation block, dFBA vs logistic proxy). Writes `results/figures/fig_regime_map.pdf` (~5 s).
+
+12. **Designs where the simulated instrument pays off (Web Appendix I, Web Tables 12-13),
+    `notebooks/payoff_scenarios.ipynb`** (or `code/scenarios_extra.py` from the command line): perturbations assigned
+    by culture, rho = 0.9, with (a) an interior optimum, X ∝ η exp(-z²), K = 12, N = 20/40/80, and (b) many
+    perturbations, X ∝ η exp(z), K = 12/24/48, N = 20/40. Compares OLS, FE-OLS, 2SLS on the raw perturbations,
+    DDML-SIV with a learned first stage, and DDML-SIV with the instrument simulated from the model (S = 200),
+    correctly specified and misspecified (30% coefficient error). R = 100 per cell. Results in `results/scenarios/`
+    (`summary.csv` from `code/scripts/summarize_scenarios.py`). Main finding: with an interior optimum the linear
+    first stage of 2SLS loses relevance (median F 3-4) and 2SLS is more biased than OLS, while the simulated
+    instrument is strong (median F 61-168), centred and covers 0.90-0.93; with K close to N, 2SLS drifts toward
+    and beyond OLS while the simulated instrument stays centred. The gain comes from simulating the instrument,
+    not from the network.
+
+## Manuscript for Biometrics
+`manuscript/biometrics/` holds the manuscript and the Supplementary Materials (sources and compiled PDFs). They
+compile with the Biometrics template (`biom.cls`, `biom.bst`, `endrotfloat.sty`, from the journal's author
+instructions), placed in the same folder, with TeX Live 2023; newer TeX Live versions break `biom.cls`.
+
+## Known differences between the code and the manuscript
+Documented in Web Appendix A ("Implementation of the first stage"):
+- `Major_v2.py` and `plasmode_ddml_siv.py` train the first-stage network on the observed `X` (the limit S → ∞ of
+  the simulated instrument); `scenarios_extra.py` evaluates the simulated instrument itself.
+- Weak instruments are scaled by (N T)^(-1/2) (`strength_scale` receives the number of readings).
+- The penalty level uses the width M and the number of training readings, with c = 1.1; with q = 14M + 1 parameters
+  this equals the theoretical level with an effective constant of 0.90-0.92.
+- The penalty is sum_j (lambda_n/n) omega_j theta_j^2 with omega_j = gamma_j/Gamma_j truncated at 50, i.e.
+  Upsilon = diag(omega_j^(1/2)) in the manuscript's notation.
+- The pilot fit for gamma_j uses 30% of the training readings, not a subsample of cultures.
+- In the many-perturbation design the Anderson-Rubin grid of +/-20 Wald standard errors is too narrow; only
+  coverage is reported there.
 
 ## Notes
 - Scripts were written with relative paths from the original working folder; if a script cannot find an input,
