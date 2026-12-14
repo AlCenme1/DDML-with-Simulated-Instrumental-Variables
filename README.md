@@ -99,11 +99,11 @@ Run everything from the repository root.
     by culture, rho = 0.9, with (a) an interior optimum, X ∝ η exp(-z²), K = 12, N = 20/40/80, and (b) many
     perturbations, X ∝ η exp(z), K = 12/24/48, N = 20/40. Compares OLS, FE-OLS, 2SLS on the raw perturbations,
     DDML-SIV with a learned first stage, and DDML-SIV with the instrument simulated from the model (S = 200),
-    correctly specified and misspecified (30% coefficient error). R = 100 per cell. Results in `results/scenarios/`
+    correctly specified and misspecified (30% coefficient error). R = 500 per cell for N = 40 and 80, R = 100 for N = 20. Results in `results/scenarios/`
     (`summary.csv` from `code/scripts/summarize_scenarios.py`). Main finding: with an interior optimum the linear
     first stage of 2SLS loses relevance (median F 3-4) and 2SLS is more biased than OLS, while the simulated
-    instrument is strong (median F 61-168), centred and covers 0.90-0.93; with K close to N, 2SLS drifts toward
-    and beyond OLS while the simulated instrument stays centred. The gain comes from simulating the instrument,
+    instrument is strong (median F 62-163), centred and covers 0.94-0.95; with K close to N, 2SLS drifts toward
+    and beyond OLS (median bias 0.26 -> 0.80 at N = 40) while the simulated instrument stays within 0.02 of the truth. The gain comes from simulating the instrument,
     not from the network.
 
 ## Manuscript for Biometrics
