@@ -119,6 +119,20 @@ Run everything from the repository root.
     `results/table1/` (`tab_main.tex` is Table 1) and `results/blocks/`. Check: replication 0 of the strong linear
     design at N = 40 reproduces OLS, FE-OLS and 2SLS of `Major_v2.py` exactly.
 
+14. **Table 1, Table 2 and Web Appendix J with the first stage of Section 3.2 (current manuscript)**:
+    `JOBS=2 bash code/run_table1_net.sh`, `JOBS=2 bash code/run_plasmode_net.sh` and
+    `JOBS=2 bash code/run_block_designs_net.sh` (all resume from the CSVs), then
+    `python code/scripts/summarize_table1_net.py` and `python code/scripts/make_table1_net.py`.
+    DDML-SIV fits the ReLU network of Equation (6) (adaptive ridge, early stopping, linear fallback) to the
+    *simulated* instrument X^cond (average over S draws of the latent state, never X or Y), with inputs
+    J = (H*, t/T), inside each cross-fitting fold. Each replication also reports the simulated instrument without
+    the network ("raw"), S = 1 and S = 200, the out-of-fold L2 error of the first stage against the exact f0, 2SLS
+    with the simulated instrument without cross-fitting, and LIML / Fuller(1) with the twelve raw perturbations.
+    `code/fast_net.py` computes the same network fit as `Major_v2.fit_first_stage` with matrix products
+    (identical numbers to rounding, about 8 times faster). Outputs in `results/table1_net/`,
+    `results/plasmode_net/` and `results/blocks_net/`. Linear growth: 500 replications; nonlinear: 200;
+    calibrated design: 200 (N = 15) and 100 (N = 30, 60).
+
 ## Manuscript for Biometrics
 `manuscript/biometrics/` holds the manuscript and the Supplementary Materials (sources and compiled PDFs). They
 compile with the Biometrics template (`biom.cls`, `biom.bst`, `endrotfloat.sty`, from the journal's author
@@ -126,8 +140,14 @@ instructions), placed in the same folder, with TeX Live 2023; newer TeX Live ver
 
 ## Known differences between the code and the manuscript
 Documented in Web Appendix A ("Implementation of the first stage"):
-- `Major_v2.py` and `plasmode_ddml_siv.py` train the first-stage network on the observed `X` (the limit S → ∞ of
-  the simulated instrument); `scenarios_extra.py` evaluates the simulated instrument itself.
+- `Major_v2.py` and `plasmode_ddml_siv.py` train the first-stage network on the observed `X`; these runs are kept
+  for Web Tables 5-9 only. Tables 1 and 2 and Web Appendix J use `table1_net.py` and `plasmode_net.py`, which fit
+  the network to the simulated instrument as in Section 3.2. `scenarios_extra.py` uses the simulated instrument
+  without the network.
+- The calibrated design uses the drift of the 50-well calibration plate
+  (`data/plate/drift_empirical_plate_16-23oct.csv`), as stated in the manuscript. An earlier version of Table 2
+  was computed with `drift_empirical_plate.csv` (30 wells of the 08-14 Oct plate); its empirical-drift rows are
+  superseded.
 - Weak instruments are scaled by (N T)^(-1/2) (`strength_scale` receives the number of readings).
 - The penalty level uses the width M and the number of training readings, with c = 1.1; with q = 14M + 1 parameters
   this equals the theoretical level with an effective constant of 0.90-0.92.

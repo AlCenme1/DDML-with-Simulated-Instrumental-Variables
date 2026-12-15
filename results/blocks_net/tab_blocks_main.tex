@@ -1,0 +1,18 @@
+\Hline
+ & \multicolumn{4}{c}{$N=20$} & \multicolumn{4}{c}{$N=40$} & \multicolumn{4}{c}{$N=80$} \\
+\hline
+Estimator & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length \\
+\hline
+\multicolumn{13}{l}{\textit{Regime-shifting block only}} \\
+2SLS & 13.3 & 13.4 & 0.51 & 28.0 & 13.6 & 13.6 & 0.52 & 29.3 & 13.3 & 13.3 & 0.54 & 28.9 \\
+DDML-SIV & 1.21 & 11.3 & 1.00 & 381 & $-$0.87 & 8.08 & 1.00 & 230 & $-$0.50 & 5.62 & 1.00 & 150 \\
+\quad AR &  &  & 1.00 & $\infty$ &  &  & 1.00 & $\infty$ &  &  & 1.00 & $\infty$ \\
+\quad AR unbounded & \multicolumn{4}{c}{1.00} & \multicolumn{4}{c}{1.00} & \multicolumn{4}{c}{1.00} \\
+\quad $F_X$ & \multicolumn{4}{c}{0.0} & \multicolumn{4}{c}{0.1} & \multicolumn{4}{c}{0.1} \\
+\multicolumn{13}{l}{\textit{Growth-shifting block only}} \\
+2SLS & 0.02 & 0.16 & 0.95 & 0.92 & 0.01 & 0.12 & 0.95 & 0.70 & 0.00 & 0.08 & 0.95 & 0.49 \\
+DDML-SIV & 0.00 & 0.20 & 0.99 & 1.33 & 0.01 & 0.14 & 0.98 & 0.93 & $-$0.01 & 0.10 & 0.98 & 0.67 \\
+\quad AR &  &  & 0.99 & $\infty$ &  &  & 0.99 & $\infty$ &  &  & 0.99 & $\infty$ \\
+\quad AR unbounded & \multicolumn{4}{c}{0.78} & \multicolumn{4}{c}{0.82} & \multicolumn{4}{c}{0.81} \\
+\quad $F_R$ & \multicolumn{4}{c}{1.0} & \multicolumn{4}{c}{1.0} & \multicolumn{4}{c}{0.8} \\
+\hline
