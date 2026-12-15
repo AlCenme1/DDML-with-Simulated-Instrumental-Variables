@@ -119,6 +119,31 @@ Run everything from the repository root.
     `results/table1/` (`tab_main.tex` is Table 1) and `results/blocks/`. Check: replication 0 of the strong linear
     design at N = 40 reproduces OLS, FE-OLS and 2SLS of `Major_v2.py` exactly.
 
+14. **Table 1, Table 2 and Web Appendix J with the first stage of Section 3.2 (current manuscript)**:
+    `JOBS=2 bash code/run_table1_net.sh`, `JOBS=2 bash code/run_plasmode_net.sh` and
+    `JOBS=2 bash code/run_block_designs_net.sh` (all resume from the CSVs), then
+    `python code/scripts/summarize_table1_net.py` and `python code/scripts/make_table1_net.py`.
+    DDML-SIV fits the ReLU network of Equation (6) (adaptive ridge, early stopping, linear fallback) to the
+    *simulated* instrument X^cond (average over S draws of the latent state, never X or Y), with inputs
+    J = (H*, t/T), inside each cross-fitting fold. Each replication also reports the simulated instrument without
+    the network ("raw"), S = 1 and S = 200, the out-of-fold L2 error of the first stage against the exact f0, 2SLS
+    with the simulated instrument without cross-fitting, and LIML / Fuller(1) with the twelve raw perturbations.
+    `code/fast_net.py` computes the same network fit as `Major_v2.fit_first_stage` with matrix products
+    (identical numbers to rounding, about 8 times faster). Outputs in `results/table1_net/`,
+    `results/plasmode_net/` and `results/blocks_net/`. Linear growth: 500 replications; nonlinear: 200;
+    calibrated design: 200 (N = 15) and 100 (N = 30, 60).
+
+15. **Tables 1-3 of the submitted manuscript (upgraded runs)**: `python code/run_upgraded_all.py MODE REPS JOBS`
+    with MODE in `table1_lin` (linear first stage), `table1` (linear and nonlinear), `plasmode` or `scenarios` (defaults REPS = 500, JOBS = 8). Adds Fuller(1) on the
+    twelve raw perturbations (Fuller-raw), the unsmoothed simulated instrument with S = 200 (DDML-SIV raw-sim),
+    the simulated instrument smoothed by Equation (6) (DDML-SIV smoothed, column `DDML-SIV (Eq6)`), a simulator
+    with 30% parameter error and a normal latent law (`mis-Eq6`, `misspecified`), and, in the interior-optimum and
+    many-perturbation designs, the ReLU surrogate trained on N_emu = 1000 synthetic media with S = 20
+    (`surrogate`). The calibrated design uses the 50-well drift with R = 500. Outputs, one CSV per cell plus
+    `summary.csv`, in `results/table1_upgraded/`, `results/plasmode_upgraded/` and `results/scenarios_upgraded/`.
+    These summaries are the source of Tables 1-3 of the manuscript in `manuscript/biometrics/`; Panel E of Table 1
+    comes from `results/blocks/`.
+
 ## Manuscript for Biometrics
 `manuscript/biometrics/` holds the manuscript and the Supplementary Materials (sources and compiled PDFs). They
 compile with the Biometrics template (`biom.cls`, `biom.bst`, `endrotfloat.sty`, from the journal's author
@@ -126,8 +151,14 @@ instructions), placed in the same folder, with TeX Live 2023; newer TeX Live ver
 
 ## Known differences between the code and the manuscript
 Documented in Web Appendix A ("Implementation of the first stage"):
-- `Major_v2.py` and `plasmode_ddml_siv.py` train the first-stage network on the observed `X` (the limit S → ∞ of
-  the simulated instrument); `scenarios_extra.py` evaluates the simulated instrument itself.
+- `Major_v2.py` and `plasmode_ddml_siv.py` train the first-stage network on the observed `X`; these runs are kept
+  for Web Tables 5-9 only. Tables 1-3 of the submitted manuscript come from `run_upgraded_all.py` (step 15),
+  which fits the network to the simulated instrument as in Section 3.2. The runs of `table1_net.py` and
+  `plasmode_net.py` (step 14) are kept for Web Appendix J and Web Table 17.
+- The calibrated design uses the drift of the 50-well calibration plate
+  (`data/plate/drift_empirical_plate_16-23oct.csv`), as stated in the manuscript. An earlier version of Table 2
+  was computed with `drift_empirical_plate.csv` (30 wells of the 08-14 Oct plate); its empirical-drift rows are
+  superseded.
 - Weak instruments are scaled by (N T)^(-1/2) (`strength_scale` receives the number of readings).
 - The penalty level uses the width M and the number of training readings, with c = 1.1; with q = 14M + 1 parameters
   this equals the theoretical level with an effective constant of 0.90-0.92.

@@ -109,6 +109,21 @@ def one_rep(args):
         row = dict(rep=r, estimator="DDML-SIV (simulated)", beta1=np.nan,
                    se=np.nan, cov_wald=np.nan, len_wald=np.nan)
     rows.append(row)
+    if a.learned:
+        import table1_net as TN
+        try:
+            o = TN.ddml(d, f, True, seed=seed)
+            th, se_ = o["theta"], o["se"]
+            row = dict(rep=r, estimator="DDML-SIV, learned", beta1=th[1],
+                       se=se_[1],
+                       cov_wald=float(abs(th[1] - BETA1) <= 1.96 * se_[1]),
+                       len_wald=3.92 * se_[1], F_X=o["F_X"], F_R=o["F_R"],
+                       used_net=o["used_net"])
+            row.update(T.ar_sets(o["Zt"], o["Dt"], o["Yt"], unit, th, se_))
+        except np.linalg.LinAlgError:
+            row = dict(rep=r, estimator="DDML-SIV, learned", beta1=np.nan,
+                       se=np.nan, cov_wald=np.nan, len_wald=np.nan)
+        rows.append(row)
     for x in rows:
         x.update(design=a.design, first_stage=a.first_stage, N=a.n_units,
                  rho=a.rho)
@@ -128,6 +143,8 @@ def parse(argv=None):
     p.add_argument("--reps", type=int, default=500)
     p.add_argument("--seed0", type=int, default=0)
     p.add_argument("--jobs", type=int, default=1)
+    p.add_argument("--learned", action="store_true",
+                   help="anade DDML-SIV con la red de la Seccion 3.2")
     p.add_argument("--out", required=True)
     return p.parse_args(argv)
 
