@@ -1,0 +1,49 @@
+\Hline
+ & \multicolumn{4}{c}{$N=20$} & \multicolumn{4}{c}{$N=40$} & \multicolumn{4}{c}{$N=80$} \\
+\hline
+Estimator & Bias & RMSE & Cov. & Length & Bias & RMSE & Cov. & Length & Bias & RMSE & Cov. & Length \\
+\hline
+\multicolumn{13}{l}{\textbf{Panel A. Strong instruments}} \\
+OLS & 0.49 & 0.55 & 0.16 & 0.67 & 0.51 & 0.54 & 0.02 & 0.50 & 0.51 & 0.53 & 0.01 & 0.37 \\
+FE-OLS & 0.12 & 0.16 & 0.68 & 0.34 & 0.12 & 0.14 & 0.51 & 0.25 & 0.12 & 0.13 & 0.26 & 0.18 \\
+2SLS & 0.00 & 0.24 & 0.94 & 0.87 & 0.01 & 0.17 & 0.95 & 0.65 & 0.00 & 0.12 & 0.95 & 0.46 \\
+DDML-SIV & $-$0.01 & 0.20 & 0.95 & 0.73 & 0.00 & 0.15 & 0.95 & 0.53 & 0.01 & 0.09 & 0.95 & 0.38 \\
+DDML-F & $-$0.01 & 0.20 & 0.95 & 0.72 & 0.00 & 0.15 & 0.94 & 0.53 & 0.01 & 0.09 & 0.95 & 0.38 \\
+\quad AR &  &  & 0.97 & 0.93 &  &  & 0.95 & 0.60 &  &  & 0.96 & 0.40 \\
+\hline
+Estimator & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length \\
+\hline
+\multicolumn{13}{l}{\textbf{Panel B. Weak instruments, $F_X\approx10$}} \\
+OLS & 9.87 & 9.87 & 0.00 & 5.42 & 11.77 & 11.77 & 0.00 & 4.24 & 12.74 & 12.74 & 0.00 & 3.13 \\
+FE-OLS & 3.08 & 3.08 & 0.00 & 2.44 & 3.63 & 3.63 & 0.00 & 2.05 & 4.01 & 4.01 & 0.00 & 1.60 \\
+2SLS & 0.73 & 1.34 & 0.91 & 7.38 & 0.88 & 1.53 & 0.92 & 7.76 & 0.94 & 1.60 & 0.90 & 7.75 \\
+DDML-SIV & $-$0.12 & 1.35 & 0.98 & 10.5 & 0.04 & 1.68 & 0.99 & 12.6 & 0.20 & 1.77 & 0.99 & 15.2 \\
+DDML-F & 0.03 & 1.33 & 0.98 & 10.3 & 0.19 & 1.67 & 0.98 & 12.3 & 0.13 & 1.90 & 1.00 & 13.9 \\
+\quad AR &  &  & 0.99 & 12.3 &  &  & 1.00 & 14.0 &  &  & 0.99 & 16.8 \\
+\quad AR unbounded & \multicolumn{4}{c}{0.00} & \multicolumn{4}{c}{0.00} & \multicolumn{4}{c}{0.00} \\
+\quad $F_X$ & \multicolumn{4}{c}{11.1} & \multicolumn{4}{c}{10.0} & \multicolumn{4}{c}{7.8} \\
+\hline
+Estimator & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length \\
+\hline
+\multicolumn{13}{l}{\textbf{Panel C. Weak instruments, $F_X\approx4$}} \\
+OLS & 11.15 & 11.15 & 0.00 & 5.68 & 12.54 & 12.54 & 0.00 & 4.32 & 13.18 & 13.18 & 0.00 & 3.16 \\
+FE-OLS & 3.58 & 3.58 & 0.00 & 2.73 & 3.93 & 3.93 & 0.00 & 2.20 & 4.20 & 4.20 & 0.00 & 1.67 \\
+2SLS & 1.23 & 1.90 & 0.89 & 9.60 & 1.48 & 2.16 & 0.90 & 9.99 & 1.53 & 2.18 & 0.89 & 10.0 \\
+DDML-SIV & $-$0.10 & 1.90 & 0.99 & 16.2 & 0.16 & 2.48 & 1.00 & 19.7 & 0.28 & 2.69 & 1.00 & 23.9 \\
+DDML-F & 0.10 & 1.92 & 0.99 & 15.6 & 0.40 & 2.43 & 0.98 & 18.2 & 0.05 & 2.68 & 0.99 & 19.4 \\
+\quad AR &  &  & 0.99 & 20.0 &  &  & 1.00 & 24.0 &  &  & 0.99 & 30.1 \\
+\quad AR unbounded & \multicolumn{4}{c}{0.00} & \multicolumn{4}{c}{0.00} & \multicolumn{4}{c}{0.00} \\
+\quad $F_X$ & \multicolumn{4}{c}{5.6} & \multicolumn{4}{c}{4.5} & \multicolumn{4}{c}{3.4} \\
+\hline
+Estimator & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length \\
+\hline
+\multicolumn{13}{l}{\textbf{Panel D. Nearly unidentified, $F_X<1$}} \\
+OLS & 13.14 & 13.14 & 0.00 & 5.92 & 13.56 & 13.56 & 0.00 & 4.37 & 13.80 & 13.80 & 0.00 & 3.19 \\
+FE-OLS & 4.43 & 4.43 & 0.00 & 3.27 & 4.43 & 4.43 & 0.00 & 2.45 & 4.45 & 4.45 & 0.00 & 1.78 \\
+2SLS & 8.46 & 8.53 & 0.64 & 22.2 & 8.53 & 8.71 & 0.65 & 22.9 & 8.66 & 8.78 & 0.64 & 23.3 \\
+DDML-SIV & 0.93 & 12.00 & 1.00 & 143.3 & 3.60 & 12.06 & 1.00 & 130.8 & 1.42 & 11.63 & 1.00 & 116.4 \\
+DDML-F & 5.75 & 7.68 & 0.94 & 44.3 & 2.16 & 5.69 & 0.93 & 36.7 & 0.88 & 4.82 & 0.96 & 28.5 \\
+\quad AR &  &  & 1.00 & $\infty$ &  &  & 1.00 & $\infty$ &  &  & 1.00 & $\infty$ \\
+\quad AR unbounded & \multicolumn{4}{c}{1.00} & \multicolumn{4}{c}{1.00} & \multicolumn{4}{c}{0.99} \\
+\quad $F_X$ & \multicolumn{4}{c}{0.1} & \multicolumn{4}{c}{0.1} & \multicolumn{4}{c}{0.2} \\
+\hline
