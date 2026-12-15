@@ -99,12 +99,25 @@ Run everything from the repository root.
     by culture, rho = 0.9, with (a) an interior optimum, X ∝ η exp(-z²), K = 12, N = 20/40/80, and (b) many
     perturbations, X ∝ η exp(z), K = 12/24/48, N = 20/40. Compares OLS, FE-OLS, 2SLS on the raw perturbations,
     DDML-SIV with a learned first stage, and DDML-SIV with the instrument simulated from the model (S = 200),
-    correctly specified and misspecified (30% coefficient error). R = 100 per cell. Results in `results/scenarios/`
+    correctly specified and misspecified (30% coefficient error). R = 500 per cell for N = 40 and 80, R = 100 for N = 20. Results in `results/scenarios/`
     (`summary.csv` from `code/scripts/summarize_scenarios.py`). Main finding: with an interior optimum the linear
     first stage of 2SLS loses relevance (median F 3-4) and 2SLS is more biased than OLS, while the simulated
-    instrument is strong (median F 61-168), centred and covers 0.90-0.93; with K close to N, 2SLS drifts toward
-    and beyond OLS while the simulated instrument stays centred. The gain comes from simulating the instrument,
+    instrument is strong (median F 62-163), centred and covers 0.94-0.95; with K close to N, 2SLS drifts toward
+    and beyond OLS (median bias 0.26 -> 0.80 at N = 40) while the simulated instrument stays within 0.02 of the truth. The gain comes from simulating the instrument,
     not from the network.
+
+13. **Table 1 of the manuscript and Web Appendix J (Web Tables 14-16)**: `JOBS=8 REPS=500 bash
+    code/run_table1_redesign.sh` and `JOBS=8 REPS=500 bash code/run_block_designs.sh` (both resume from the CSVs),
+    then `python code/scripts/summarize_table1.py`, `python code/scripts/summarize_blocks.py` and
+    `python code/scripts/make_table1_redesign.py`. Two-block design (6 growth-shifting + 6 regime-shifting
+    perturbations), rho = 0.9, T = 50, N = 20/40/80, DDML-SIV with the instrument simulated from the model (S = 200).
+    Weak instruments use s_N = C / sqrt(N), with C calibrated for a median F_X near 4 and 10 at N = 40
+    (linear 0.55/0.73, nonlinear 0.92/1.23) and C = 0.1414, the original (N T)^(-1/2), as the nearly unidentified
+    case. Anderson-Rubin sets are computed from culture sums (Hotelling T^2): projection and subvector
+    (Guggenberger et al. 2012), with unboundedness decided exactly from the limit |b1| -> inf. DDML-F (Fuller(1)) is
+    reported as an extra row. `code/block_designs.py` removes one block (regime-only, growth-only). Outputs:
+    `results/table1/` (`tab_main.tex` is Table 1) and `results/blocks/`. Check: replication 0 of the strong linear
+    design at N = 40 reproduces OLS, FE-OLS and 2SLS of `Major_v2.py` exactly.
 
 ## Manuscript for Biometrics
 `manuscript/biometrics/` holds the manuscript and the Supplementary Materials (sources and compiled PDFs). They
@@ -123,6 +136,8 @@ Documented in Web Appendix A ("Implementation of the first stage"):
 - The pilot fit for gamma_j uses 30% of the training readings, not a subsample of cultures.
 - In the many-perturbation design the Anderson-Rubin grid of +/-20 Wald standard errors is too narrow; only
   coverage is reported there.
+- `Major_v2.py` decides unboundedness of the Anderson-Rubin set on a grid of +/-20 Wald standard errors, which
+  counts wide bounded sets as unbounded (Web Tables 5-7). `table1_redesign.py` decides it exactly (Web Appendix J).
 
 ## Notes
 - Scripts were written with relative paths from the original working folder; if a script cannot find an input,
