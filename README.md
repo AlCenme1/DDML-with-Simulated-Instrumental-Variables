@@ -133,6 +133,17 @@ Run everything from the repository root.
     `results/plasmode_net/` and `results/blocks_net/`. Linear growth: 500 replications; nonlinear: 200;
     calibrated design: 200 (N = 15) and 100 (N = 30, 60).
 
+15. **Tables 1-3 of the submitted manuscript (upgraded runs)**: `python code/run_upgraded_all.py MODE REPS JOBS`
+    with MODE in `table1_lin` (linear first stage), `table1` (linear and nonlinear), `plasmode` or `scenarios` (defaults REPS = 500, JOBS = 8). Adds Fuller(1) on the
+    twelve raw perturbations (Fuller-raw), the unsmoothed simulated instrument with S = 200 (DDML-SIV raw-sim),
+    the simulated instrument smoothed by Equation (6) (DDML-SIV smoothed, column `DDML-SIV (Eq6)`), a simulator
+    with 30% parameter error and a normal latent law (`mis-Eq6`, `misspecified`), and, in the interior-optimum and
+    many-perturbation designs, the ReLU surrogate trained on N_emu = 1000 synthetic media with S = 20
+    (`surrogate`). The calibrated design uses the 50-well drift with R = 500. Outputs, one CSV per cell plus
+    `summary.csv`, in `results/table1_upgraded/`, `results/plasmode_upgraded/` and `results/scenarios_upgraded/`.
+    These summaries are the source of Tables 1-3 of the manuscript in `manuscript/biometrics/`; Panel E of Table 1
+    comes from `results/blocks/`.
+
 ## Manuscript for Biometrics
 `manuscript/biometrics/` holds the manuscript and the Supplementary Materials (sources and compiled PDFs). They
 compile with the Biometrics template (`biom.cls`, `biom.bst`, `endrotfloat.sty`, from the journal's author
@@ -141,9 +152,9 @@ instructions), placed in the same folder, with TeX Live 2023; newer TeX Live ver
 ## Known differences between the code and the manuscript
 Documented in Web Appendix A ("Implementation of the first stage"):
 - `Major_v2.py` and `plasmode_ddml_siv.py` train the first-stage network on the observed `X`; these runs are kept
-  for Web Tables 5-9 only. Tables 1 and 2 and Web Appendix J use `table1_net.py` and `plasmode_net.py`, which fit
-  the network to the simulated instrument as in Section 3.2. `scenarios_extra.py` uses the simulated instrument
-  without the network.
+  for Web Tables 5-9 only. Tables 1-3 of the submitted manuscript come from `run_upgraded_all.py` (step 15),
+  which fits the network to the simulated instrument as in Section 3.2. The runs of `table1_net.py` and
+  `plasmode_net.py` (step 14) are kept for Web Appendix J and Web Table 17.
 - The calibrated design uses the drift of the 50-well calibration plate
   (`data/plate/drift_empirical_plate_16-23oct.csv`), as stated in the manuscript. An earlier version of Table 2
   was computed with `drift_empirical_plate.csv` (30 wells of the 08-14 Oct plate); its empirical-drift rows are

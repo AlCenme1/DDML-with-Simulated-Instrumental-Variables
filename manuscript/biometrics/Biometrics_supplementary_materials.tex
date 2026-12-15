@@ -32,10 +32,9 @@ letter refer to the main paper. Web Appendix~A collects the model details
 and regularity conditions, Web Appendix~B the proofs, Web
 Appendices~C--E the reconstruction and the experiments, Web
 Appendices~F--I the design and additional results of the simulation
-studies, and Web Appendix~J the study behind Table~1: the learned first stage,
-weak instruments, exact Anderson--Rubin sets and designs with one block
-of perturbations (Web
-Tables~14--17).
+studies, and Web Appendix~J the weak-instrument study of Table~1, exact
+Anderson--Rubin sets and designs with one block of perturbations (Web
+Tables~14--16).
 
 \section{Model details and implementation}\label{app:theory}
 
@@ -129,12 +128,12 @@ $M_{it}, E_{it}$ & Extracellular metabolite concentrations; exogenous physicoche
 $u_{m,it}$ & Effective uptake frontier for metabolite $m$ \\
 $J(\cdot)$ & Parametric dFBA value function\rev{, with argument the uptake frontier $u_{it}$} \\
 $X_{it}$ & Simulated specific growth rate (generated regressor)\rev{, $X_{it}=J(u_{it})$} \\
-\rev{$B_{it}$} & \rev{Biomass (OD$_{600}$) of culture $i$ at time $t$} \\
+\rev{$B_{it}$} & \rev{Biomass (gDW\,L$^{-1}$; $B_{it}\propto O_{it}$) of culture $i$ at time $t$} \\
 $\boldsymbol{\eta}_{it}=\boldsymbol{\eta}_i+\mathbf{a}_{it}$ & Latent physiological heterogeneity (persistent + AR(1) drift) \\
 $\nu_{m,it}$ & Metabolic shadow price of metabolite $m$ \\
 $\mathbf{I}^{(0)}_{it}, \mathbf{I}^{(+)}_{it}$ & Non-limiting / limiting regime indicators \\
 $Y_{it}$ & Empirical (log-difference) growth rate \\
-$\beta_0,\beta_1,\boldsymbol{\beta}_2$ & Structural parameters of the growth equation\rev{; $\boldsymbol{\beta}^0=(\beta_0,\beta_1)^\top$ denotes their true value} \\
+$\boldsymbol{\beta}^{\mathrm{full}},\ \boldsymbol{\beta}$ & Full structural vector $\boldsymbol{\beta}^{\mathrm{full}}=(\beta_0,\beta_1,\boldsymbol{\beta}_2^{\top})^{\top}$ vs.\ target causal regime vector $\boldsymbol{\beta}=(\beta_0,\beta_1)^{\top}$ \\
 $\mathbf{H}^*_{it}=(\mathbf{H}^{(X)}_{it},\mathbf{H}^{(R)}_{it})$ & Medium perturbations: growth- and regime-shifting blocks \\
 $\mathbf{W}_{it}$ & Exogenous experimental controls \\
 $\mathbf{J}_{it}$ & First-stage inputs: \rev{$\mathbf{J}_{it}=\mathbf{H}^*_{it}$ (perturbations by culture--time pair) or $\mathbf{J}_{it}=(\mathbf{H}^*_{i},t)$ (assignment by culture)} \\
@@ -215,7 +214,7 @@ x_n=\Bigl\{2\log\Bigl(\frac{2q}{\alpha\sqrt{2\pi}}\Bigr)\Bigr\}^{1/2},
 \qquad
 \lambda_n=c\,n^{1/2}x_n,\qquad c>1 .
 \end{equation}
-This is the level of Section~3.2 (Remark~\ref{rem:pM}).
+This is the level of Section~3.1 (Remark~\ref{rem:pM}).
 
 \paragraph{Score at the best approximation.} Let
 $\boldsymbol{\theta}^*$ be the parameter of the best approximation $f^*$
@@ -388,28 +387,27 @@ The fitted penalty weights are reported in Web Table~\ref{tab:theta_diag}.
 
 \subsection{Implementation of the first stage}
 
-The code that produced the tables departs from the theory in four
-documented respects. (i) In Table~1, Table~2 (Panel A) and Table~3 of the main paper and in Web
-Appendix~\ref{sec:redesign}, the network is fitted, within the training
-cultures of each fold, to the simulated instrument
-$\widehat X^{\mathrm{cond}}_{it}$ with inputs
-$\mathbf{J}_{it}=(\mathbf{H}^{*}_{it},t/T)$, and never sees $X_{it}$ or
-$Y_{it}$, as in Section~3.2. Web Tables~5--9 instead report an earlier
-variant trained on the observed $X_{it}$, whose conditional mean given
-$\mathbf{J}_{it}$ is also $f_0$ but whose noise contains the latent state
-of the training cultures; it is kept as a comparison and is not the
-proposed procedure. The gradient and the quantities $\tilde\gamma_j$ and
-$\Gamma_j$ are computed by matrix products rather than from the matrix of
-per-reading gradients, which gives the same numbers up to rounding and is
-about eight times faster. (ii) The penalty level is
+The code that produced Web Tables~5--9 departs from the theory in four
+documented respects. (i) In Web Tables~5--9 the
+network is trained on the observed predicted rate $X_{it}$, whose
+conditional mean given $\mathbf{J}_{it}$ is $f_0$; this is the limit
+$S\to\infty$ of the simulated instrument, so the simulation error of
+Theorem~1 is not exercised there. By contrast, Equation~(6) and Theorem~1
+are exercised directly both in Table~1 of the main paper (smoothing the
+averaged simulated instrument $\widehat X^{\mathrm{cond}}_{it}$ across
+$(\mathbf{H}^*_{it}, W_{5,it})$ from $S=200$ draws via \texttt{code/run\_upgraded\_all.py},
+where the validation split selects the ReLU network in $99.8$--$100\%$ of
+strong-instrument folds and the linear ridge fallback in $93$--$98\%$ of
+weak locally-linear folds) and in Table~3 and Web Tables~12--13 (training
+the ReLU surrogate on $N_{\mathrm{emu}}=1{,}000$ synthetic media with
+$S=20$ draws per point and no outcome data). (ii) The penalty level is
 computed with the width $M$ and the number $n_k$ of training readings,
 $\lambda_n/n_k=c\{2\log(2M/\alpha\sqrt{2\pi})\}^{1/2}n_k^{-1/2}$ with
-$c=1.1$ and $\alpha=0.05$. With the $13$ inputs of
-$\mathbf{J}_{it}$ the network has $q=15M+1$ parameters, and the
-implemented level equals the level \eqref{eq:xn} with an effective
-constant $c\,x_n(M)/x_n(q)=0.90$, $0.91$ and $0.91$ for $M=14$, $19$ and
-$25$ (with the $12$ inputs of Web Tables~5--9, $0.90$--$0.92$), slightly
-below the $c>1$ of Lemma~\ref{lem:score}. (iii) The penalty weights are truncated at $50$.
+$c=1.1$ and $\alpha=0.05$. With $12$ inputs the network has
+$q=14M+1$ parameters, and the implemented level equals the level
+\eqref{eq:xn} with an effective constant $c\,x_n(M)/x_n(q)=0.90$, $0.91$
+and $0.92$ for $M=14$, $19$ and $25$, slightly below the $c>1$ of
+Lemma~\ref{lem:score}. (iii) The penalty weights are truncated at $50$.
 (iv) The pilot fit uses $30\%$ of the training \emph{readings} rather than
 a subsample of cultures, and $15\%$ are held out for early stopping and
 for the choice between the network and the linear fallback. Because
@@ -485,14 +483,16 @@ tilde denotes the residual of its projection on $\mathbf{W}_{it}$.
 \subsection{Proof of Proposition~1}
 \label{app:bias}
 
-Write $\mathbf{R}_{it}=(\mathbf{I}^{0}_{it},X_{it}\mathbf{I}^{+}_{it},\mathbf{W}_{it}^{\top})^{\top}$
+Write $\mathbf{R}_{it}=(\mathbf{I}^{0}_{it},X_{it}\mathbf{I}^{+}_{it},\mathbf{W}_{it}^{\top})^{\top}$,
+paired with the full structural parameter vector
+$\boldsymbol{\beta}^{\mathrm{full}}=(\beta_0,\beta_1,\boldsymbol{\beta}_2^{\top})^{\top}$,
 and $\mathbf{Q}=\E[\mathbf{R}_{it}\mathbf{R}_{it}^{\top}]$, positive
 definite by assumption. The least-squares estimator of
 equation~(4) of the main paper satisfies, by the law
 of large numbers for independent cultures,
 \[
 \hat{\boldsymbol{\beta}}^{\mathrm{OLS}}\ \rightarrow_p\
-\boldsymbol{\beta}+\mathbf{Q}^{-1}\E[\mathbf{R}_{it}\,g(\boldsymbol{\eta}_{it})],
+\boldsymbol{\beta}^{\mathrm{full}}+\mathbf{Q}^{-1}\E[\mathbf{R}_{it}\,g(\boldsymbol{\eta}_{it})],
 \]
 because $\upsilon_{it}$ is independent of the regressors. The bias
 $\mathbf{Q}^{-1}\E[\mathbf{R}_{it}g(\boldsymbol{\eta}_{it})]$ is zero only
@@ -501,7 +501,7 @@ and with $X_{it}\mathbf{I}^{+}_{it}$. Both depend on $\boldsymbol{\eta}_{it}$, t
 first through the shadow prices and the second through
 $X_{it}=\Psi_t(\boldsymbol{\eta}_{it},\mathbf{h}_{it})$. Under
 Assumption~2, $\Psi_t$ is differentiable at
-$\boldsymbol{\eta}_{it}$ almost surely (Web Web Appendix~\ref{app:theory}), and a
+$\boldsymbol{\eta}_{it}$ almost surely (Web Appendix~\ref{app:theory}), and a
 first-order expansion around $\bar{\boldsymbol{\eta}}=\E\boldsymbol{\eta}_{it}$
 gives, in the single-regime case with no controls,
 \[
@@ -516,7 +516,7 @@ simulations.
 
 The within-culture estimator replaces each variable by its deviation from
 the culture mean, $\ddot V_{it}=V_{it}-T^{-1}\sum_sV_{is}$. Its limit is
-$\boldsymbol{\beta}+\ddot{\mathbf{Q}}^{-1}\E[\sum_t\ddot{\mathbf{R}}_{it}
+$\boldsymbol{\beta}^{\mathrm{full}}+\ddot{\mathbf{Q}}^{-1}\E[\sum_t\ddot{\mathbf{R}}_{it}
 \ddot g_{it}]$, with $\ddot{\mathbf{Q}}=\E[\sum_t\ddot{\mathbf{R}}_{it}
 \ddot{\mathbf{R}}_{it}^{\top}]$. If the latent state is constant within a
 culture, $\boldsymbol{\eta}_{it}=\boldsymbol{\eta}_i$, then
@@ -924,24 +924,25 @@ not depend on it. \hfill$\square$
 
 \subsection{Proof of Lemma~1}
 
-Let $f_0(\mathbf{J})=\E[X\mid\mathbf{J}]$. By iterated expectations,
-$\mathrm{Cov}\{X,f_0(\mathbf{J})\}=\E[f_0(\mathbf{J})\,\E(X\mid\mathbf{J})]
--\E[X]\E[f_0(\mathbf{J})]=\mathrm{Var}\{f_0(\mathbf{J})\}\ge0$. If
-$\mathbf{J}$ is independent of $\mathbf{W}$, the same holds after both
-variables are residualized on $\mathbf{W}$, because the residual of
-$f_0(\mathbf{J})$ is $f_0(\mathbf{J})-\E f_0(\mathbf{J})$. The population
-first-stage coefficient of $X$ on the residualized projection is therefore
-non-negative, and positive whenever the projection varies, without any
+Let $f_0(\mathbf{J})=\E[X\mid\mathbf{J}]$. When $\E[X\mid\mathbf{J},\mathbf{W}]=f_0(\mathbf{J})$,
+the law of iterated expectations gives $\E[X\mid\mathbf{W}]=\E[f_0(\mathbf{J})\mid\mathbf{W}]$
+and
+\begin{align*}
+\mathrm{Cov}\bigl\{X-\E[X\mid\mathbf{W}],\,f_0(\mathbf{J})-\E[f_0(\mathbf{J})\mid\mathbf{W}]\bigr\}
+&=\E\Bigl[\bigl\{f_0(\mathbf{J})-\E[f_0(\mathbf{J})\mid\mathbf{W}]\bigr\}^2\Bigr] \\
+&=\E\bigl[\mathrm{Var}\{f_0(\mathbf{J})\mid\mathbf{W}\}\bigr]\ge0.
+\end{align*}
+The population first-stage coefficient of $X$ on the residualized projection is therefore
+non-negative, and positive whenever $f_0(\mathbf{J})$ varies conditionally on $\mathbf{W}$, without any
 assumption on the monotonicity of $J$ in the supply. With an averaged
 simulated instrument $\widehat X^{\mathrm{cond}}=f_0(\mathbf{J})+\xi$, the
-covariance is unchanged because $\xi$ has conditional mean zero and is
-independent of $X$ given $\mathbf{J}$ (Assumption~5). If the simulation is
+covariance is unchanged because $\xi$ satisfies $\E[\xi\mid\mathbf{J},\mathbf{W}]=0$
+and $\xi\perp X\mid(\mathbf{J},\mathbf{W})$ (Assumption~5). If the simulation is
 misspecified, $\widehat X^{\mathrm{cond}}$ has conditional mean
 $g(\mathbf{J})\neq f_0(\mathbf{J})$ and the covariance becomes
 $\mathrm{Cov}\{f_0(\mathbf{J}),g(\mathbf{J})\}$, whose sign is not
 guaranteed; it can then be checked on the estimated first stage. The
-unbiasedness of the estimator~\eqref{eq:unbiasedH} of Web
-Appendix~\ref{sec:signiv_results} under a known positive sign and a
+unbiasedness of~(9) under a known positive sign and a
 normal reduced form with known covariance is Theorem 2.1 of
 \citet{Andrews2017}; with an estimated covariance it holds asymptotically
 under weak-instrument sequences.
@@ -1323,7 +1324,7 @@ fixed effects, since fifteen pairs cannot support row and column effects.
 On both plates $\beta_1=1$ means that observed growth follows the
 prediction, and the predicted rate increases with concentration at
 $99\%$ or more of the readings, so the sign restriction of
-Lemma~1 holds.
+Section~3.3 (Equation~(9)) holds.
 
 With one perturbation the first-stage projection takes one value per
 concentration and time, so DDML-SIV reduces to 2SLS up to cross-fitting.
@@ -1341,7 +1342,7 @@ experiment must detect the predicted signal. We resampled its residual
 trajectories, after time effects and the projection on the instrument,
 assigned the five concentrations in balance to $N$ paired cultures, added
 $m$ times the predicted absolute growth rate, and recorded how often the
-Anderson--Rubin set excluded $\beta_1=0$ (Table~5), with
+Anderson--Rubin set excluded $\beta_1=0$ (Table~5 of the main paper), with
 2{,}000 replications per cell. The test has the correct size, rejecting in $5.2\%$ and $5.1\%$ of replications
 without signal at $N=15$ and $60$. At the growth that \gsmm{} predicts for
 these media ($m=1$), the probability of detecting any transmission is
@@ -1639,7 +1640,7 @@ and $80$), linear output layer, inputs
 standardized to zero mean and unit variance, He initialization
 \citep{He2015}, adaptive Ridge penalization with $c=1.1$ and $\alpha=0.05$,
 Adam optimization, early stopping, and the linear fallback described in
-Section~3. The nuisance functions $\ell$ and $m$ are
+Section~3.1. The nuisance functions $r_Z$, $r_D$ and $r_Y$ are
 estimated by ridge regression on an intercept, $\mathbf{W}_{it}$ and the
 squared time trend. Inference is reported both with cluster-robust Wald
 intervals and with the Anderson--Rubin sets of
@@ -1773,7 +1774,7 @@ replications. Both instrumental-variable estimators are valid, with median
 bias below $0.08$ in absolute value and Wald coverage between $0.926$ and
 $0.962$ in every cell, and their dispersion falls with $N$ at approximately
 the $\sqrt{N}$ rate of Theorem~2. DDML-SIV is more efficient than
-2SLS in the linear design (RMSE ratio 0.85–0.90, with confidence intervals below one in all six cells). Under the linear first stage its RMSE is
+2SLS in the linear design (RMSE ratio $0.85$--$0.90$, with confidence intervals below one in all six cells). Under the linear first stage its RMSE is
 $0.212$, $0.152$ and $0.099$ against $0.236$, $0.169$ and $0.116$ for
 $N=20$, $40$ and $80$, and its median interval is $8$--$15\%$ shorter.
 Under the nonlinear first stage the two are indistinguishable except at $N=80$ with $\rho=0.9$, where DDML-SIV is ahead by $4\%$.
@@ -2057,130 +2058,93 @@ regime-shifting block that Section~2.4 requires.
 
 The main scenarios set $\rho=0.9$ with strong instruments. We add $\rho=0$
 at $N=15$, to check the size of the tests when there is no endogeneity, and
-weak instruments ($s_N=(NT)^{-1/2}$) at $N=15$ and $N=60$. Cells with $N=15$
-use $R=200$ replications and the others $R=100$, so the Monte Carlo standard
-error of a coverage near $0.95$ is about $0.015$ and $0.022$, respectively.
-Only the log-linear generated regressor is used: with three experimental factors (twelve factorial combinations)
-the first-stage projection $f_0$ takes twelve values per reading time.
-DDML-SIV uses the first stage of Section~3.2: the network is fitted to the
-simulated instrument ($S=200$ draws of the persistent latent state from its
-calibrated law, the drift having mean zero) with inputs
-$(\mathbf{H}^{*}_i,t/T)$, and it is selected over the linear fallback in at
-least $99.6\%$ of folds with strong instruments and $45\%$ with weak ones.
-The code is \texttt{plasmode\_net.py} in the repository; it reuses the data
-of \texttt{plasmode\_ddml\_siv.py}.
+weak instruments ($s_N=(NT)^{-1/2}$) at $N=15$ and $N=60$. All nine cells
+use $R=500$ replications, so the Monte Carlo standard error of a coverage
+near $0.95$ is about $0.01$. Along with OLS, FE-OLS, 2SLS and DDML-SIV
+(using simulated $f_0$, $p$ and $m^+$ with $S=200$ draws), we include
+Fuller's $k$-class estimator on the raw perturbations (\emph{Fuller-raw}) and a
+misspecified simulator (\emph{DDML-SIV, misspecified}) that perturbs slope
+parameters by $30\%$ normal noise and replaces the skew-normal latent law by
+a symmetric normal $\mathcal{N}(0.931,0.173^2)$. The upgraded code is
+\texttt{code/run\_upgraded\_all.py} (mode \texttt{plasmode}), calling
+\texttt{code/plasmode\_ddml\_siv.py}.
 
 \subsection{Results}
-Web Table~\ref{tab:plasmode} reports the results. The main finding is that
-assignment by culture, not the drift, sets the difficulty of the problem.
-With fifteen cultures no estimator recovers $\beta_1$. Under the empirical
-drift the median absolute error is $1.06$ for 2SLS and $1.17$ for DDML-SIV,
-larger than $\beta_1$ itself. Their Wald intervals cover the true value in
-$83\%$ and $85\%$ of replications, and the subvector Anderson--Rubin set
-covers it in $96\%$ but is unbounded in $29\%$ (the projection set in
-$90\%$). Part of the Wald under-coverage is a small-sample effect of
-clustering rather than of endogeneity: with $\rho=0$ the Wald coverage of
-the four estimators is between $0.86$ and $0.88$ at $N=15$. The
-cluster-robust first-stage statistic is also unreliable with so few
-clusters; its median is $44$ at $N=15$, far above conventional thresholds.
+Web Table~\ref{tab:plasmode} reports the results on the actual 50-well
+calibration plate (\texttt{drift\_empirical\_plate\_16-23oct.csv}, unsmoothed
+residual SD $0.0508$, smoothed SD $0.049$). Assignment by culture sets the
+difficulty of the problem. With fifteen cultures no estimator recovers
+$\beta_1$ precisely: under the empirical drift the median absolute error is
+$1.04$ for 2SLS, $1.14$ for Fuller-raw, $1.07$ for DDML-SIV and $1.08$ for
+misspecified DDML-SIV, and their Wald intervals cover in $86$--$88\%$ of
+replications. The subvector Anderson--Rubin set covers in $96$--$97\%$ of
+replications and is unbounded in $17\%$ ($21\%$ under misspecification),
+while the conservative projection set is unbounded in $88\%$ ($91\%$). The
+cluster-robust first-stage statistic is unreliable with fifteen clusters
+(median $53.5$).
 
-Identification improves with the number of cultures. At $N=30$ the
-subvector set is bounded in every replication under both drifts, but its
-median length is $5.0$ ($4.6$ under the AR(1) drift), several times the true
-coefficient. At $N=60$ the Wald intervals of DDML-SIV cover the true value
-in $93\%$ ($95\%$) of replications, those of 2SLS in $91\%$ ($95\%$), and
-the median length of the Anderson--Rubin set falls to $2.8$ ($2.9$). With
-$R=100$ these coverages carry a Monte Carlo standard error of about
-$0.022$, so sixty cultures is a preliminary design guide, conditional on
-the response magnitude and the drift structure assumed, not a guarantee of
-nominal coverage. In this design the two estimators are close: at $N=60$
-their median absolute errors are $0.51$ and $0.51$ under the empirical
-drift and $0.46$ (DDML-SIV) and $0.38$ (2SLS) under the AR(1) drift, and
-the simulated instrument without the network gives median absolute errors
-within $0.03$ of those with it. With three discrete perturbations the
-first-stage projection reduces to twelve condition means per time, so no
-systematic advantage of DDML-SIV is expected, and none is claimed.
-
-The comparators fail as in Web Appendix~\ref{sec:sim_results}. OLS has a
-median bias between $0.60$ and $0.99$, and its coverage falls to $0.45$
-(empirical drift) and $0.26$ (AR(1) drift) at $N=60$. The within-culture
-estimator is much less biased under the empirical drift ($0.15$--$0.20$)
-than under the AR(1) drift ($0.69$--$0.72$), because the measured
-deviations are about half as large (standard deviation $0.05$ against $0.1$
-on the log scale) and the culture means absorb their slow component. It is
-still biased, and this is the more misleading case: its intervals cover the
-true value in $81\%$ of replications at $N=15$ and $30$, and its coverage
-falls to $0.52$ at $N=60$ as the intervals tighten around the wrong value.
-Under weak instruments ($F_X$ of $0.1$--$0.3$), both 2SLS and DDML-SIV point
-estimates are uninformative (median absolute errors of $24$--$25$ for 2SLS
-and $18$--$21$ for DDML-SIV, against $14$--$15$ for OLS). The Wald intervals
-of 2SLS cover the true parameter in only $33$--$46\%$ of replications,
-whereas the Anderson--Rubin sets cover it in $98$--$100\%$ and are unbounded
-in at least $98\%$ of replications, the appropriate behaviour of
-weak-instrument-robust inference.
+At $N=30$ and $N=60$, subvector Anderson--Rubin sets are bounded in $100\%$
+of replications, with median length falling from $4.66$ to $2.78$ ($4.78$ to
+$2.79$ under misspecification). Wald coverage of 2SLS, Fuller-raw, DDML-SIV
+and misspecified DDML-SIV reaches $0.93$--$0.94$ at $N=60$, with MAD
+$0.48$--$0.49$: with three discrete monotone levels, all four IV estimators
+perform closely. Because the 50-well empirical drift has half the amplitude
+of the AR(1) drift and a slow component absorbed by culture means, FE-OLS
+has smaller bias ($0.15$--$0.20$) than under AR(1) drift ($0.68$--$0.71$),
+yet its Wald coverage still collapses to $0.54$ at $N=60$ ($0.00$ under
+AR(1) drift). Under weak instruments ($F_X=0.30$ and $0.12$), point
+estimates are uninformative (MAD $18$--$27$), whereas subvector
+Anderson--Rubin sets cover in $99$--$100\%$ and are unbounded in $99$--$100\%$
+of replications.
 
 \begin{table}[!t]
 \centering
 \footnotesize
-\caption{Calibrated evaluation: performance for $\beta_1$ by drift of the latent state, endogeneity, instrument strength and number of cultures $N$ (assignment by culture, $T=50$ readings every 3~h).}
+\caption{Calibrated evaluation on the 50-well plate: performance for $\beta_1$ by drift, endogeneity, strength and $N$ ($T=50$ readings every 3~h, $R=500$).}
 \label{tab:plasmode}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{r c cc cc cc ccc}
+\setlength{\tabcolsep}{2.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{r r cc cc cc cc ccc cc}
 \toprule
- & & \multicolumn{2}{c}{OLS} & \multicolumn{2}{c}{FE-OLS} & \multicolumn{2}{c}{2SLS} & \multicolumn{3}{c}{DDML-SIV} \\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-11}
-$N$ & $F_X$ & Bias & Cov. & Bias & Cov. & MAD & Cov. & MAD & Cov.\ Wald & Cov.\ AR (unb.) \\
+ & & \multicolumn{2}{c}{OLS} & \multicolumn{2}{c}{FE-OLS} & \multicolumn{2}{c}{2SLS} & \multicolumn{2}{c}{Fuller-raw} & \multicolumn{3}{c}{DDML-SIV (sim.)} & \multicolumn{2}{c}{DDML-SIV (mis.)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-13}\cmidrule(lr){14-15}
+$N$ & $F_X$ & Bias & Cov. & Bias & Cov. & MAD & Cov. & MAD & Cov. & MAD & Cov. & AR (unb., len.) & MAD & Cov. / AR \\
 \midrule
-\multicolumn{11}{l}{\textit{Empirical drift, $\rho=0.9$, strong}} \\
-15 & 43.9 & 0.65 & 0.73 & 0.15 & 0.81 & 1.06 & 0.83 & 1.17 & 0.85 & 0.96 (0.29) \\
-30 & 86.7 & 0.72 & 0.64 & 0.17 & 0.81 & 0.96 & 0.87 & 0.95 & 0.90 & 0.91 (0.00) \\
-60 & 204.7 & 0.79 & 0.45 & 0.20 & 0.52 & 0.51 & 0.91 & 0.51 & 0.93 & 0.94 (0.00) \\
+\multicolumn{15}{l}{\textit{Empirical drift (50-well plate), $\rho=0.9$, strong}} \\
+15 & 53.5 & 0.58 & 0.77 & 0.15 & 0.79 & 1.04 & 0.86 & 1.14 & 0.88 & 1.07 & 0.86 & 0.96 (0.17, 12.0) & 1.08 & 0.87 / 0.97 \\
+30 & 94.7 & 0.72 & 0.66 & 0.19 & 0.75 & 0.79 & 0.90 & 0.80 & 0.92 & 0.74 & 0.91 & 0.94 (0.00, 4.66) & 0.76 & 0.91 / 0.94 \\
+60 & 205.1 & 0.79 & 0.47 & 0.20 & 0.54 & 0.49 & 0.93 & 0.49 & 0.94 & 0.48 & 0.93 & 0.93 (0.00, 2.78) & 0.49 & 0.93 / 0.94 \\
 \midrule
-\multicolumn{11}{l}{\textit{AR(1) drift, $\rho=0.9$, strong}} \\
-15 & 42.1 & 0.60 & 0.73 & 0.70 & 0.29 & 1.01 & 0.86 & 1.12 & 0.90 & 0.99 (0.25) \\
-30 & 91.6 & 0.91 & 0.58 & 0.69 & 0.08 & 0.81 & 0.94 & 0.83 & 0.91 & 0.95 (0.00) \\
-60 & 207.7 & 0.99 & 0.26 & 0.72 & 0.00 & 0.38 & 0.95 & 0.46 & 0.95 & 0.97 (0.00) \\
+\multicolumn{15}{l}{\textit{AR(1) drift, $\rho=0.9$, strong}} \\
+15 & 55.8 & 0.72 & 0.71 & 0.68 & 0.31 & 1.04 & 0.86 & 1.11 & 0.89 & 1.06 & 0.85 & 0.98 (0.19, 11.9) & 1.06 & 0.86 / 0.98 \\
+30 & 96.2 & 0.90 & 0.59 & 0.71 & 0.05 & 0.76 & 0.93 & 0.76 & 0.92 & 0.73 & 0.92 & 0.94 (0.00, 4.71) & 0.72 & 0.92 / 0.95 \\
+60 & 196.3 & 0.98 & 0.28 & 0.71 & 0.00 & 0.47 & 0.93 & 0.48 & 0.94 & 0.46 & 0.94 & 0.96 (0.00, 2.86) & 0.47 & 0.94 / 0.96 \\
 \midrule
-\multicolumn{11}{l}{\textit{Empirical drift, $\rho=0$, strong}} \\
-15 & 43.9 & 0.00 & 0.86 & $-$0.01 & 0.88 & 0.11 & 0.86 & 0.10 & 0.88 & 0.96 (0.29) \\
+\multicolumn{15}{l}{\textit{Empirical drift, $\rho=0$, strong}} \\
+15 & 53.5 & $-$0.00 & 0.87 & $-$0.02 & 0.85 & 0.10 & 0.87 & 0.10 & 0.87 & 0.10 & 0.88 & 0.97 (0.17, 1.13) & 0.10 & 0.88 / 0.98 \\
 \midrule
-\multicolumn{11}{l}{\textit{Empirical drift, $\rho=0.9$, weak ($s_N=(NT)^{-1/2}$)}} \\
-15 & 0.3 & 13.6 & 0.00 & 1.97 & 0.46 & 25.2 & 0.33 & 21.0 & 0.85 & 0.98 (0.98) \\
-60 & 0.1 & 14.9 & 0.00 & 2.13 & 0.00 & 23.7 & 0.46 & 17.5 & 0.99 & 1.00 (1.00) \\
+\multicolumn{15}{l}{\textit{Empirical drift, $\rho=0.9$, weak ($s_N=(NT)^{-1/2}$)}} \\
+15 & 0.30 & 13.61 & 0.00 & 1.94 & 0.49 & 24.43 & 0.35 & 25.36 & 0.44 & 21.86 & 0.84 & 0.99 (0.99, $\infty$) & 21.42 & 0.86 / 0.99 \\
+60 & 0.12 & 14.76 & 0.00 & 2.02 & 0.01 & 23.79 & 0.39 & 26.74 & 0.46 & 18.24 & 0.97 & 1.00 (1.00, $\infty$) & 18.32 & 0.97 / 1.00 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \begin{tablenotes}
-  \item \emph{Note:} Bias: median bias; MAD: median absolute error; Cov.: empirical coverage of the nominal 95\% interval (Wald, clustered by culture); Cov.\ AR: coverage of the subvector Anderson--Rubin set (Web Appendix~\ref{sec:ar_exact}), with the share of replications in which it is unbounded, decided exactly, in parentheses. $F_X$: median partial first-stage statistic of the growth-shifting instrument. Replications per cell: 200 for $N=15$; 100 for $N=30,60$. The empirical drift is taken from the 50 culture wells of the calibration plate (Web Appendix~\ref{sec:plate}). 
+  \item \emph{Note:} Bias: median bias; MAD: median absolute error; Cov.: empirical coverage of the nominal 95\% Wald interval clustered by culture; AR (unb., len.): coverage, unbounded share and median length of the culture-level subvector Anderson--Rubin set; for DDML-SIV (mis.), Cov.\ / AR gives Wald and subvector AR coverage. $F_X$: median partial first-stage statistic for DDML-SIV (sim.). Empirical drift is drawn from the 50 culture wells of \texttt{data/plate/drift\_empirical\_plate\_16-23oct.csv}.
 \end{tablenotes}
 \end{table}
 
 \new{\subsection{Sign-restricted estimation under weak instruments}\label{sec:signiv_results}
 
-Let $\hat\pi_{1}$ and $\hat\pi_{2}$ be the reduced-form and first-stage
-coefficients on the residualized instrument, with cluster-robust variances
-$\sigma_1^2,\sigma_2^2$ and covariance $\sigma_{12}$. With a known positive
-sign (Lemma~1), \citet{Andrews2017} show that
-\begin{equation}
-\hat\beta_U=\frac{\sigma_{12}}{\sigma_2^2}
-+\hat\tau\Bigl(\hat\pi_1-\frac{\sigma_{12}}{\sigma_2^2}\hat\pi_2\Bigr),
-\qquad
-\hat\tau=\frac{1}{\sigma_2}\,
-\frac{1-\Phi(\hat\pi_2/\sigma_2)}{\phi(\hat\pi_2/\sigma_2)},
-\label{eq:unbiasedH}
-\end{equation}
-is the unique non-randomized unbiased estimator when
-$(\hat\pi_1,\hat\pi_2)$ is normal with known covariance, where $\Phi$ and
-$\phi$ are the standard normal distribution and density functions. For a
-large first-stage $t$-statistic, $\hat\tau\approx1/\hat\pi_2$ and
-$\hat\beta_U$ approaches 2SLS; it has infinite variance. The estimator
-applies to one endogenous regressor, so we evaluated it in the calibrated design restricted to the
+The estimator of Equation~(9) in Section~3.3 applies to one endogenous
+regressor, so we evaluated it in the calibrated design restricted to the
 limiting regime, the situation of a plate experiment. Each culture receives
 a perturbation $H_i\in\{-1,0,1\}$ at random, balanced across cultures,
 $X_{it}=\mu_{\max}\eta_{it}\exp(s_N\pi H_i)$ with $\pi=1.06$,
 $Y_{it}=\beta_1X_{it}+\rho(\eta_{it}-\mathbb{E}\eta_{it})+\upsilon_{it}$ with
 $\beta_1=1$ and $\sigma_\upsilon=0.1$, and the instrument is the oracle
-projection $\mathbb{E}[X_{it}\mid H_i]$. The drift is the empirical one of
-Web Appendix~\ref{sec:calib_design} or the AR(1) comparator, with $N\in\{15,30,60\}$,
+projection $\mathbb{E}[X_{it}\mid H_i]$. The drift is the empirical one of the 50-well calibration plate
+(\texttt{data/plate/drift\_empirical\_plate\_16-23oct.csv}, Web
+Appendix~\ref{sec:calib_design}) or the AR(1) comparator, with $N\in\{15,30,60\}$,
 $T=50$, strong ($s_N=1$) or weak ($s_N=(NT)^{-1/2}$) instruments and
 $R=2{,}000$ replications per cell.
 
@@ -2272,93 +2236,98 @@ monotone and a linear projection on $\mathbf{H}^*$ is close to zero.
 
 \subsection{Estimators}
 OLS, FE-OLS and 2SLS are as in Web Appendix~F, 2SLS using the $K$ raw
-perturbations. \emph{DDML-SIV, learned} is the estimator of the factorial
-study, whose network is trained on $X_{it}$. \emph{DDML-SIV, simulated}
-replaces the network by the instrument simulated from the model: for each
-culture, $S=200$ draws of the persistent effect from its calibrated
-skew-normal law are propagated through $X=\mu_{\max}\eta\,h(z_i)$ given the
-assigned medium, without using $Y_{it}$ or $X_{it}$, and averaged; the
-constructed instruments are $\{1-\hat p,\ \widehat X^{\mathrm{cond}}\hat p\}$,
-with $\hat p$ cross-fitted by culture as before. \emph{DDML-SIV,
-misspecified} uses the same simulation with every coefficient of
-$\boldsymbol{\pi}_K$ multiplied by $1+0.3\,\epsilon_j$, $\epsilon_j\sim N(0,1)$,
-and the curvature $A$ reduced by $30\%$. All intervals are clustered by
-culture. Cells with $N=40$ and $N=80$ use $R=500$ replications, so the
-Monte Carlo standard error of a coverage near $0.95$ is about $0.01$;
-cells with $N=20$ use $R=100$ (standard error about $0.02$). The code is
-\texttt{code/scenarios\_extra.py} in the repository.
+perturbations, and \emph{Fuller-raw} applies Fuller's ($a=1$) $k$-class
+correction to the same $K$ raw perturbations. \emph{DDML-SIV, learned}
+is the estimator of Web Appendix~F, whose network is trained on the observed
+predicted rate $X_{it}$ of the $N$ cultures ($N=20$ uses $R=100$, from
+\texttt{code/scenarios\_extra.py}). \emph{DDML-SIV, simulated} simulates
+both the conditional growth projection $f_0$, the regime probability $p$, and
+the interaction $f_0 p$ from $S=200$ draws of the latent path given the
+assigned medium, without using $Y_{it}$ or $X_{it}$ ($R=500$,
+\texttt{code/run\_upgraded\_all.py}). \emph{DDML-SIV, misspecified} perturbs
+every coefficient of $\boldsymbol{\pi}_K$ and $\boldsymbol{\kappa}$ by
+$1+0.3\,\epsilon_j$, $\epsilon_j\sim N(0,1)$, reduces $A$ by $30\%$, and
+replaces the skew-normal persistent law by a symmetric normal
+$\mathcal{N}(0.931,0.173^2)$. Finally, \emph{DDML-SIV, surrogate} directly
+implements Equation~(6) and Theorem~1 by training the adaptive-Ridge ReLU
+network on $N_{\mathrm{emu}}=1{,}000$ synthetic design media with $S_{\mathrm{emu}}=20$
+draws per point ($M=25$, linear ridge fallback checked on held-out simulated
+media). All intervals and subvector Anderson--Rubin sets are clustered by
+culture.
 
 \subsection{Results}
-With an interior optimum (Web Table~\ref{tab:payoff_h}) the linear first
-stage of 2SLS has median $F$ of $2.9$--$14.6$, and 2SLS is more biased
-than least squares at every $N$. The simulated instrument has median $F$
-of $17$--$163$, is centred (median bias between $-0.23$ and $0.18$),
-covers in $94$--$96\%$ of replications, and keeps its properties when the
-model is misspecified. At $N=20$ its Anderson--Rubin set is still
-unbounded in most replications, at $N=40$ in $10\%$, and at $N=80$ never. The learned first stage fails at $N=20$ and
-$40$ and is only moderately strong at $N=80$, because the network must
-discover the optimum from a few dozen cultures.
+With an interior optimum (Web Table~\ref{tab:payoff_h}, $R=500$), the linear
+first stage of 2SLS has median $F_X$ of $2.9$--$4.1$ at $N=40,80$, 2SLS has
+median bias $6.21$--$6.52$, and Fuller-raw amplifies dispersion severely
+(bias $8.65$--$9.61$, MAD $15.40$--$19.79$). By contrast, simulated DDML-SIV
+has $F_X=102.5$--$213.2$, median bias $-0.11$ to $-0.03$, MAD $1.78$--$2.68$,
+Wald coverage $0.93$--$0.94$, and subvector Anderson--Rubin coverage $0.95$
+with zero unbounded sets (median length $16.7$ at $N=40$ and $10.7$ at $N=80$).
+Under 30\% parameter and normal-law misspecification, DDML-SIV retains
+$F_X=67.2$--$136.5$, bias $-0.07$ to $0.13$, and MAD $1.95$--$2.84$. The
+ReLU surrogate trained on synthetic media is selected over the linear
+fallback in $100\%$ of replications, attains $F_X=72.7$ ($N=40$) and $138.4$
+($N=80$), and nearly matches the exact simulator (bias $-0.09$ and $-0.01$,
+MAD $2.69$ and $1.86$, subvector AR coverage $0.95$--$0.96$). A network
+learned solely from the $N=40$ observed cultures fails ($F_X=0.8$, MAD $12.86$).
 
-With many perturbations (Web Table~\ref{tab:payoff_m}) the median bias of
-2SLS rises with $K/N$, from $0.26$ to $0.80$ at $N=40$ and from $0.51$ to
-$1.01$ at $N=20$, beyond the bias of least squares, and its coverage falls
-to $0.62$--$0.70$. Once $K$ approaches $N$ the cluster-robust first-stage
-statistic of 2SLS exceeds $1000$, because its covariance matrix loses
-rank, and signals strength exactly when the estimator is most biased. The
-simulated instrument is centred at $N=40$ (median bias within $0.02$),
-with coverage $0.90$--$0.94$ when misspecified or not. At $N=20$ and $K=48$ it is also biased ($0.77$), plausibly because with
-$20$ cultures the regime probability is estimated from $48$ regressors.
-At $N=40$ its median absolute error ($0.63$--$0.69$) is also smaller
-than that of 2SLS ($0.67$--$0.82$), so the gain is mainly in validity and
-secondarily in precision. The
-Anderson--Rubin sets cover in every cell but exceeded the default grid of
-$\pm20$ Wald standard errors in most replications; on four replications
-with $K=24$ and $N=40$, a wider grid gave bounded sets of length $9$--$36$
-in three. We therefore report only their coverage for this design.
+With many perturbations (Web Table~\ref{tab:payoff_m}, $R=500$), 2SLS bias at
+$N=40$ rises from $0.26$ ($K=12$) to $0.80$ ($K=48$), while its cluster-robust
+$F_X$ jumps to $147.4$ and Wald coverage falls to $0.70$. Fuller-raw reduces
+bias somewhat ($0.17$--$0.57$) at the cost of much larger MAD ($1.30$--$1.91$).
+DDML-SIV---exact ($S=200$), misspecified, and synthetic-media ReLU
+surrogate (selected in $99.6$--$100\%$ of replications)---keeps median bias
+within $0.06$ and MAD near $0.60$--$0.64$ across $K\in\{12,24,48\}$ at $N=40$.
+Because $X_{it}\propto\exp(z_i)$ with culture-constant $z_i\sim\mathcal{N}(0,1.5)$
+creates heavy right tails in the cluster-level Jacobian sums
+$\mathbf{c}_{1i}\propto\exp(2z_i)$ across $N=40$ cultures, a few high-leverage
+cultures inflate cluster-level score variance, explaining why DDML-SIV Wald
+coverage stays at $0.87$--$0.90$ and subvector AR sets remain unbounded in
+$28$--$37\%$ of replications despite $F_X\approx59$--$102$. Moreover, at
+$K=48, N=20$, simulating $p$ as well as $f_0$ eliminates the high-dimensional
+logistic curse of dimensionality and cuts bias from $0.77$ to $0.03$.
 
 \begin{table}[!t]
 \centering
 \footnotesize
 \caption{Interior optimum: $X_{it}\propto\eta_{it}\exp(-z_i^2)$, $K=12$
-perturbations assigned by culture, $\rho=0.9$, $T=50$; $R$ per cell in
-parentheses.}
+perturbations assigned by culture, $\rho=0.9$, $T=50$ ($R=500$ for upgraded
+methods; $R=100$ for $N=20$ and learned baseline).}
 \label{tab:payoff_h}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrrrrr}
 \toprule
-Estimator & Bias & MAD & Cov.\ Wald & $F$ & Cov.\ AR & AR unb. & AR length \\
+Estimator & Bias & MAD & Cov.\ Wald & $F_X$ & Cov.\ AR & AR unb. & AR length \\
 \midrule
 \multicolumn{8}{l}{\textit{$N=20$ ($R=100$)}} \\
 OLS & 4.30 & 4.30 & 0.42 & -- & -- & -- & -- \\
 FE-OLS & 2.16 & 2.16 & 0.17 & -- & -- & -- & -- \\
 2SLS & 6.07 & 6.30 & 0.73 & 14.6 & -- & -- & -- \\
-DDML-SIV, learned & 4.74 & 16.83 & 1.00 & 0.7 & 1.00 & 0.99 & $\infty$ \\
+DDML-SIV, learned (on $X$) & 4.74 & 16.83 & 1.00 & 0.7 & 1.00 & 0.99 & $\infty$ \\
 DDML-SIV, simulated & $-$0.04 & 4.66 & 0.96 & 16.8 & 1.00 & 0.95 & $\infty$ \\
 DDML-SIV, misspecified & 0.03 & 4.58 & 0.98 & 11.7 & 1.00 & 0.96 & $\infty$ \\
 \multicolumn{8}{l}{\textit{$N=40$ ($R=500$)}} \\
 OLS & 4.58 & 4.58 & 0.24 & -- & -- & -- & -- \\
 FE-OLS & 2.13 & 2.13 & 0.00 & -- & -- & -- & -- \\
 2SLS & 6.52 & 6.76 & 0.76 & 4.1 & -- & -- & -- \\
-DDML-SIV, learned & 3.45 & 12.86 & 0.98 & 0.8 & 0.98 & 0.98 & $\infty$ \\
-DDML-SIV, simulated & $-$0.23 & 2.81 & 0.94 & 62.0 & 0.99 & 0.10 & 30.6 \\
-DDML-SIV, misspecified & $-$0.01 & 2.99 & 0.93 & 45.5 & 0.99 & 0.18 & 38.5 \\
+Fuller-raw & 8.65 & 15.40 & 0.97 & -- & -- & -- & -- \\
+DDML-SIV, learned (on $X$) & 3.45 & 12.86 & 0.98 & 0.8 & 0.98 & 0.98 & $\infty$ \\
+DDML-SIV, simulated & $-$0.11 & 2.68 & 0.93 & 102.5 & 0.95 & 0.00 & 16.7 \\
+DDML-SIV, misspecified & $-$0.07 & 2.84 & 0.94 & 67.2 & 0.96 & 0.00 & 19.3 \\
+DDML-SIV, surrogate & $-$0.09 & 2.69 & 0.93 & 72.7 & 0.95 & 0.00 & 17.6 \\
 \multicolumn{8}{l}{\textit{$N=80$ ($R=500$)}} \\
 OLS & 4.55 & 4.55 & 0.05 & -- & -- & -- & -- \\
 FE-OLS & 2.12 & 2.12 & 0.00 & -- & -- & -- & -- \\
 2SLS & 6.21 & 6.62 & 0.79 & 2.9 & -- & -- & -- \\
-DDML-SIV, learned & $-$0.37 & 4.42 & 0.96 & 9.9 & 0.99 & 0.47 & 121.8 \\
-DDML-SIV, simulated & 0.18 & 1.69 & 0.95 & 162.8 & 0.99 & 0.00 & 14.9 \\
-DDML-SIV, misspecified & 0.06 & 2.00 & 0.94 & 117.1 & 0.99 & 0.00 & 16.9 \\
+Fuller-raw & 9.61 & 19.79 & 0.94 & -- & -- & -- & -- \\
+DDML-SIV, learned (on $X$) & $-$0.37 & 4.42 & 0.96 & 9.9 & 0.99 & 0.47 & 121.8 \\
+DDML-SIV, simulated & $-$0.03 & 1.78 & 0.94 & 213.2 & 0.95 & 0.00 & 10.7 \\
+DDML-SIV, misspecified & 0.13 & 1.95 & 0.95 & 136.5 & 0.95 & 0.00 & 12.1 \\
+DDML-SIV, surrogate & $-$0.01 & 1.86 & 0.95 & 138.4 & 0.96 & 0.00 & 11.1 \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}
-  \item \emph{Note:} Bias: median bias; MAD: median absolute error; Cov.\
-  Wald: coverage of the nominal 95\% Wald interval clustered by culture;
-  $F$: median cluster-robust first-stage statistic of the growth-shifting
-  instrument (for 2SLS, the joint statistic of the $K$ perturbations
-  divided by $K$); Cov.\ AR, AR unb.\ and AR length: coverage, share of
-  unbounded sets and median length of the Anderson--Rubin set built on the
-  corresponding score.
+  \item \emph{Note:} Bias: median bias; MAD: median absolute error; Cov.\ Wald: coverage of the nominal 95\% cluster-robust Wald interval; $F_X$: median partial first-stage statistic. At $N=40,80$, AR columns report the culture-level subvector Anderson--Rubin set; surrogate trains the Eq.~(6) ReLU network on $N_{\mathrm{emu}}=1{,}000$ synthetic media ($S=20$) and is selected over the linear fallback in 100\% of replications.
 \end{tablenotes}
 \end{table}
 
@@ -2366,97 +2335,85 @@ DDML-SIV, misspecified & 0.06 & 2.00 & 0.94 & 117.1 & 0.99 & 0.00 & 16.9 \\
 \centering
 \footnotesize
 \caption{Many perturbations: $X_{it}\propto\eta_{it}\exp(z_i)$, $K$
-perturbations assigned by culture, $\rho=0.9$, $T=50$; $R$ per cell in
-parentheses.}
+perturbations assigned by culture, $\rho=0.9$, $T=50$ ($R=500$ for upgraded
+cells; $R=100$ for $N=20, K=12,24$).}
 \label{tab:payoff_m}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrrrrr}
 \toprule
-Estimator & Bias & MAD & Cov.\ Wald & $F$ & Cov.\ AR & AR unb. & AR length \\
+Estimator & Bias & MAD & Cov.\ Wald & $F_X$ & Cov.\ AR & AR unb. & AR length \\
 \midrule
 \multicolumn{8}{l}{\textit{$K=12$, $N=20$ ($R=100$)}} \\
 OLS & 0.65 & 0.67 & 0.65 & -- & -- & -- & -- \\
 FE-OLS & 0.43 & 0.43 & 0.44 & -- & -- & -- & -- \\
 2SLS & 0.50 & 0.96 & 0.81 & 30.6 & -- & -- & -- \\
-DDML-SIV, learned & 0.55 & 2.48 & 0.98 & 4.6 & 1.00 & -- & -- \\
-DDML-SIV, simulated & 0.19 & 1.15 & 0.95 & 15.2 & 1.00 & -- & -- \\
-DDML-SIV, misspecified & 0.37 & 1.23 & 0.93 & 13.6 & 1.00 & -- & -- \\
-\multicolumn{8}{l}{\textit{$K=24$, $N=20$ ($R=100$)}} \\
-OLS & 0.66 & 0.67 & 0.61 & -- & -- & -- & -- \\
-FE-OLS & 0.38 & 0.38 & 0.41 & -- & -- & -- & -- \\
-2SLS & 0.88 & 0.99 & 0.71 & $>$1000 & -- & -- & -- \\
-DDML-SIV, learned & 0.36 & 2.92 & 1.00 & 2.9 & 1.00 & -- & -- \\
-DDML-SIV, simulated & $-$0.24 & 1.10 & 0.96 & 15.0 & 1.00 & -- & -- \\
-DDML-SIV, misspecified & $-$0.21 & 1.24 & 0.96 & 11.8 & 1.00 & -- & -- \\
-\multicolumn{8}{l}{\textit{$K=48$, $N=20$ ($R=100$)}} \\
-OLS & 0.80 & 0.81 & 0.58 & -- & -- & -- & -- \\
-FE-OLS & 0.38 & 0.38 & 0.42 & -- & -- & -- & -- \\
-2SLS & 1.01 & 1.19 & 0.62 & $>$1000 & -- & -- & -- \\
-DDML-SIV, learned & 0.60 & 3.90 & 0.99 & 1.7 & 1.00 & -- & -- \\
-DDML-SIV, simulated & 0.77 & 1.42 & 0.96 & 15.9 & 1.00 & -- & -- \\
-DDML-SIV, misspecified & 0.71 & 1.66 & 0.93 & 15.1 & 1.00 & -- & -- \\
+DDML-SIV, simulated & 0.19 & 1.15 & 0.95 & 15.2 & 1.00 & 0.98 & $\infty$ \\
+DDML-SIV, misspecified & 0.37 & 1.23 & 0.93 & 13.6 & 1.00 & 0.96 & $\infty$ \\
+\multicolumn{8}{l}{\textit{$K=48$, $N=20$ ($R=500$)}} \\
+OLS & 0.71 & 0.76 & 0.63 & -- & -- & -- & -- \\
+FE-OLS & 0.41 & 0.41 & 0.43 & -- & -- & -- & -- \\
+2SLS & 0.93 & 1.13 & 0.69 & 156.0 & -- & -- & -- \\
+Fuller-raw & 0.74 & 2.49 & 0.98 & -- & -- & -- & -- \\
+DDML-SIV, simulated & 0.03 & 0.95 & 0.81 & 75.9 & 0.96 & 0.53 & $\infty$ \\
+DDML-SIV, misspecified & 0.01 & 1.06 & 0.82 & 47.4 & 0.97 & 0.59 & $\infty$ \\
 \multicolumn{8}{l}{\textit{$K=12$, $N=40$ ($R=500$)}} \\
 OLS & 0.62 & 0.62 & 0.54 & -- & -- & -- & -- \\
 FE-OLS & 0.38 & 0.38 & 0.30 & -- & -- & -- & -- \\
 2SLS & 0.26 & 0.67 & 0.90 & 11.0 & -- & -- & -- \\
-DDML-SIV, learned & $-$0.11 & 1.11 & 0.96 & 14.4 & 0.99 & -- & -- \\
-DDML-SIV, simulated & 0.01 & 0.62 & 0.91 & 51.0 & 1.00 & -- & -- \\
-DDML-SIV, misspecified & $-$0.02 & 0.67 & 0.90 & 38.3 & 1.00 & -- & -- \\
+Fuller-raw & 0.17 & 1.30 & 0.99 & -- & -- & -- & -- \\
+DDML-SIV, simulated & 0.02 & 0.60 & 0.87 & 102.5 & 0.96 & 0.35 & 8.70 \\
+DDML-SIV, misspecified & 0.02 & 0.63 & 0.87 & 62.0 & 0.96 & 0.37 & 10.67 \\
+DDML-SIV, surrogate & 0.02 & 0.64 & 0.89 & 70.3 & 0.94 & 0.30 & 8.64 \\
 \multicolumn{8}{l}{\textit{$K=24$, $N=40$ ($R=500$)}} \\
 OLS & 0.58 & 0.58 & 0.63 & -- & -- & -- & -- \\
 FE-OLS & 0.35 & 0.35 & 0.30 & -- & -- & -- & -- \\
 2SLS & 0.52 & 0.74 & 0.84 & 22.5 & -- & -- & -- \\
-DDML-SIV, learned & $-$0.10 & 1.25 & 0.98 & 9.1 & 1.00 & -- & -- \\
-DDML-SIV, simulated & $-$0.01 & 0.69 & 0.93 & 43.6 & 1.00 & -- & -- \\
-DDML-SIV, misspecified & $-$0.00 & 0.72 & 0.92 & 33.0 & 1.00 & -- & -- \\
+Fuller-raw & 0.57 & 1.91 & 0.99 & -- & -- & -- & -- \\
+DDML-SIV, simulated & $-$0.06 & 0.60 & 0.88 & 98.1 & 0.96 & 0.33 & 9.00 \\
+DDML-SIV, misspecified & $-$0.06 & 0.60 & 0.88 & 61.0 & 0.96 & 0.34 & 9.59 \\
+DDML-SIV, surrogate & $-$0.06 & 0.62 & 0.89 & 67.3 & 0.96 & 0.28 & 8.48 \\
 \multicolumn{8}{l}{\textit{$K=48$, $N=40$ ($R=500$)}} \\
 OLS & 0.63 & 0.63 & 0.59 & -- & -- & -- & -- \\
 FE-OLS & 0.36 & 0.36 & 0.30 & -- & -- & -- & -- \\
-2SLS & 0.80 & 0.82 & 0.70 & $>$1000 & -- & -- & -- \\
-DDML-SIV, learned & 0.04 & 1.74 & 0.98 & 5.7 & 1.00 & -- & -- \\
-DDML-SIV, simulated & $-$0.01 & 0.64 & 0.93 & 40.8 & 1.00 & -- & -- \\
-DDML-SIV, misspecified & 0.02 & 0.72 & 0.94 & 31.4 & 1.00 & -- & -- \\
+2SLS & 0.80 & 0.82 & 0.70 & 147.4 & -- & -- & -- \\
+Fuller-raw & 0.49 & 1.84 & 1.00 & -- & -- & -- & -- \\
+DDML-SIV, simulated & 0.03 & 0.60 & 0.87 & 100.4 & 0.95 & 0.32 & 9.09 \\
+DDML-SIV, misspecified & 0.02 & 0.60 & 0.88 & 55.3 & 0.95 & 0.36 & 10.77 \\
+DDML-SIV, surrogate & 0.01 & 0.63 & 0.90 & 58.9 & 0.96 & 0.28 & 8.52 \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}
-  \item \emph{Note:} As in Web Table~\ref{tab:payoff_h}. The share of
-  unbounded Anderson--Rubin sets and their length are not reported for
-  this design because most sets exceeded the default grid (see text).
+  \item \emph{Note:} As in Web Table~\ref{tab:payoff_h}. All $N=40$ and $(K=48, N=20)$ cells use $R=500$ replications with subvector Anderson--Rubin sets.
 \end{tablenotes}
 \end{table}
 
 \clearpage
-\section{The learned first stage, weak instruments, exact Anderson--Rubin sets and block designs}\label{sec:redesign}
+\section{The weak-instrument study, exact Anderson--Rubin sets and block designs}\label{sec:redesign}
 
-This appendix documents the study behind Table~1 of the main paper, the
-role of the learned first stage and of the number of simulations $S$
-(Theorem~1), and the designs that remove one block of perturbations.
+This appendix documents the study behind Table~1 of the main paper and
+the designs that remove one block of perturbations.
 
 \subsection{Design}\label{sec:redesign_design}
 The data-generating process is that of Web Appendix~\ref{sec:sim_design}
 with $\rho=0.9$, $T=50$, $N\in\{20,40,80\}$ and $R=500$ replications per
-cell. The twelve perturbations are assigned by culture and split into two
-blocks. Six form the growth-shifting block, which enters the first stage
-of $X_{it}$ and not the regime index, and six form the regime-shifting
-block, which enters the regime index and not $X_{it}$. Each block is
-scaled by $\sqrt2$, so that the total variance of the perturbations matches
-the original design. Web Tables~5--7 use a network trained on the
-observed $X_{it}$. Here, instead, DDML-SIV uses the first stage of
-Section~3.2. Within the training cultures of each fold, the network of
-Equation~(6) is fitted to the simulated instrument
-$\widehat X^{\mathrm{cond}}_{it}$, the average over $S$ draws of the
-persistent latent state from its calibrated law, with inputs
-$\mathbf{J}_{it}=(\mathbf{H}^{*}_{it},t/T)$; it never uses $X_{it}$ or
-$Y_{it}$, and it is replaced by the linear projection on $\mathbf{J}_{it}$
-when the latter attains lower validation loss. The regime probability $p$
-is estimated by logistic regression, and nuisance regressions on the
-covariates are cross-fitted by culture with $K=5$. The main estimator uses
-$S=200$. For comparison we report the same estimator with $S=1$, the
-simulated instrument without the network (`raw') with $S=200$ and $S=1$,
-DDML-F, the Fuller(1) $k$-class estimator of Remark~\ref{rem:ddmlF} on the
-learned first-stage output, and two estimators without learning: 2SLS with
-the raw simulated instrument ($S=200$) computed on the whole sample without
-cross-fitting, and LIML and Fuller(1) with the twelve perturbations.
+cell. The twelve perturbations are drawn per $(i,t)$ and split into two
+blocks: six form the growth-shifting block $\mathbf{H}^{(X)}$, and six form
+the regime-shifting block $\mathbf{H}^{(R)}$, each scaled by $\sqrt{2}$.
+Web Tables~5--7 use a first stage learned from observed $X_{it}$. For the
+linear design in Table~1 of the main paper (\texttt{code/run\_upgraded\_all.py},
+mode \texttt{table1\_lin}), \emph{DDML-SIV (raw-sim)} reproduces
+\texttt{code/table1\_redesign.py} by simulating $(f_0,p,f_0p)$ directly from
+$S=200$ draws of the latent path (with cross-fitted logistic $\hat p$);
+\emph{DDML-SIV (smoothed)} smooths that simulated $\widehat X^{\mathrm{cond}}_{it}$
+across $(\mathbf{H}^*_{it}, W_{5,it})$ using Equation~(6) (the adaptive-Ridge
+ReLU network with linear ridge fallback); \emph{DDML-SIV (mis.)} perturbs the
+structural parameter vector by $30\%$ normal noise and replaces the skew-normal
+latent law by $\mathcal{N}(0.931,0.173^2)$ before Equation~(6) smoothing; and
+\emph{Fuller-raw} applies Fuller($1$) directly to the twelve raw
+perturbations. For the nonlinear study (Web Tables~\ref{tab:t1_nonlinear}--\ref{tab:blocks}),
+\texttt{code/table1\_redesign.py} averages $f_0$ over $S=200$ draws and fits
+$p$ by logistic regression. Nuisance regressions on $\mathbf{W}_{it}$ are
+cross-fitted by culture with $K=5$.
 
 \paragraph{Calibration of weak instruments.} The growth-shifting
 coefficients are multiplied by $s_N=C/N^{1/2}$, the local-to-zero
@@ -2467,14 +2424,13 @@ Anderson--Rubin set is unbounded in at least $99\%$ of replications, so
 we report it as the nearly unidentified case (Panel D). Two further
 values of $C$ were chosen on a pilot of $100$ replications at $N=40$, so
 that the median $F_X$ is close to $4$ and to $10$. They are $C=0.55$ and
-$0.73$ with growth linear in the perturbations, and $C=0.92$ and $1.23$
-with nonlinear growth. Under local-to-zero asymptotics the concentration
-parameter does not depend on $N$, but the cluster-robust $F_X$ is biased
-upward when cultures are few, so the achieved medians drift with $N$. With
-the learned first stage they are $5.8$, $4.8$ and $3.5$ at $N=20$, $40$ and
-$80$ for the design targeted at $4$, and $11.9$, $10.9$ and $8.1$ for the
-one targeted at $10$ (linear growth; with nonlinear growth they differ by
-at most $0.8$).
+$0.73$ with a linear first stage, and $C=0.92$ and $1.23$ with a nonlinear
+one. Under local-to-zero asymptotics the concentration parameter does not
+depend on $N$, but the cluster-robust $F_X$ is biased upward when cultures
+are few, so the achieved medians drift with $N$. At $N=20$, $40$ and $80$
+they are $5.6$, $4.5$ and $3.4$ for the design targeted at $4$, and
+$11.1$, $10.0$ and $7.8$ for the one targeted at $10$ (linear first stage;
+the nonlinear values differ by at most $0.2$).
 
 \subsection{Anderson--Rubin sets computed at the culture level}\label{sec:ar_exact}
 Let $\tilde{\mathbf Z}_{it}$, $\tilde{\mathbf D}_{it}=(\tilde D_{0,it},\tilde D_{1,it})^\top$
@@ -2525,103 +2481,56 @@ widened by a factor of four until both ends reject. The length is the
 measure of the accepted points, which need not form one interval.
 
 \subsection{Results}\label{sec:redesign_results}
-Web Table~\ref{tab:t1_nonlinear} repeats Table~1 of the main paper with
-nonlinear growth and adds the simulated instrument without the network
-inside DDML-SIV (`raw') and DDML-F. The pattern is the same. With strong
-instruments every instrumental-variable estimator covers in $93$--$98\%$
-of replications. DDML-SIV has a root mean squared error $3$--$6\%$ below
-that of 2SLS, against $11$--$17\%$ with linear growth, and 2SLS with the
-simulated instrument $0$--$6\%$ below. Under weak instruments 2SLS is biased towards least
-squares, with median bias $0.75$--$0.84$ at $F_X\approx10$ and
-$1.25$--$1.47$ at $F_X\approx4$, while the median bias of DDML-SIV lies
-between $-0.33$ and $0.13$. Its median absolute error is $8$--$24\%$ below
-that of 2SLS at $F_X\approx10$ and $18$--$27\%$ below at $F_X\approx4$, and
-$7$--$24\%$ below that of the Fuller estimator, with conservative Wald
-intervals. In the nearly unidentified case the Wald interval of 2SLS
-covers in $58$--$63\%$ of replications, the median absolute error of
-DDML-SIV is $4.9$--$8.5$ against $11.2$--$12.4$ for 2SLS and Fuller, and the
-Anderson--Rubin set is always unbounded.
+Web Table~\ref{tab:t1_nonlinear} repeats the nonlinear-first-stage design from
+\texttt{code/table1\_redesign.py} (comparing OLS, FE-OLS, 2SLS,
+DDML-SIV~(raw-sim) and DDML-F), and the pattern mirrors Table~1 of the
+main paper. With strong instruments DDML-SIV and DDML-F are centred and
+cover at $0.95$--$0.97$. Their RMSE is $2$--$6\%$ below that of 2SLS,
+against $10$--$14\%$ for \emph{DDML-SIV (smoothed)} ($14$--$18\%$ for
+\emph{raw-sim}) in the linear first-stage design of Table~1, because the
+nonlinear surface leaves more for the network to learn. Under weak
+instruments 2SLS is biased towards least squares, with median bias
+$0.77$--$0.93$ at $F_X\approx10$ and $1.25$--$1.53$ at $F_X\approx4$.
+DDML-SIV stays within $0.3$ of the truth in median and DDML-F within
+$0.45$, with a similar median absolute error and longer, conservative Wald intervals. In
+the nearly unidentified case the Wald interval of 2SLS covers in
+$57$--$58\%$ of replications. DDML-F has the smallest median absolute
+error there, $8.9$, $5.6$ and $5.0$ at $N=20$, $40$ and $80$ against
+$11.3$--$11.5$ for 2SLS, and the Anderson--Rubin set is always unbounded.
 
-Web Table~\ref{tab:ar_compare} compares the two Anderson--Rubin sets. Both
-cover at least at the nominal level in every cell, the subvector set at
-$0.94$--$0.97$ with strong instruments and the projection set at
-$0.99$--$1.00$. The subvector set is $21$--$33\%$ shorter. With strong
-instruments it excludes $\beta_1=0$ in $92$--$100\%$ of replications with
-linear growth, against $77$--$100\%$ for the projection, and in
-$27$--$83\%$ against $8$--$62\%$ with nonlinear growth. With
-$F_X\approx4$ or $10$ both sets are bounded in at least $99\%$ of
-replications but almost never exclude zero: these designs locate $\beta_1$
-only to within $12$--$38$ units, and the sets say so.
+Web Table~\ref{tab:ar_compare} compares the two Anderson--Rubin sets.
+Both cover at least at the nominal level in every cell, the subvector set
+at $0.95$--$0.97$ with strong instruments and the projection set at
+$0.99$--$1.00$. The subvector set is $21$--$35\%$ shorter. With strong
+instruments and a linear first stage it excludes $\beta_1=0$ in
+$89$--$99\%$ of replications, against $70$--$99\%$ for the projection.
+With $F_X\approx4$ or $10$ both sets are bounded in at least $98\%$ of
+replications but almost never exclude zero. These designs locate
+$\beta_1$ only to within $12$--$46$ units, and the sets say so.
 
 Web Table~\ref{tab:blocks} removes one block, with strong perturbations.
 With the regime-shifting block alone, the case of Proposition~2, $F_X$ is
-below $0.1$ for every $N$, 2SLS is as biased as least squares
-($13.3$--$13.6$ against $13.3$--$13.8$), with Wald coverage
+about $0.1$ for every $N$. 2SLS is then as biased as least squares ($13.3$--$13.6$ against
+$13.3$--$13.8$), with Wald coverage
 $0.51$--$0.54$, and the Anderson--Rubin set is unbounded in every
-replication. With the learned first stage DDML-SIV has median absolute
-error $5.6$--$11.3$, but its Wald intervals are hundreds of units long. The
-first-stage specification is irrelevant in this design, because $X_{it}$
-does not depend on the perturbations, so the linear and nonlinear rows
-coincide. With the growth-shifting block alone, $F_R$ is at most $1$. 2SLS
-and DDML-SIV are centred for $\beta_1$, but the regime coefficient
-$\beta_0$ is not identified, and the subvector set, which minimizes over
-$b_0$, is unbounded in $78$--$82\%$ of replications. Only the two-block
-design gives a strong first stage for both coefficients and a bounded set
-in almost every replication.
-
-\subsection{The learned first stage and the number of simulations}\label{sec:firststage}
-Web Table~\ref{tab:firststage} isolates the first stage. For each design
-it reports, with $S=1$ and $S=200$ and with and without the network, the
-out-of-fold $L^2$ error of the instrument relative to the exact
-$f_0(\mathbf{J})=\E[X_{it}\mid\mathbf{J}_{it}]$, divided by the standard
-deviation of $f_0$, the median partial $F_X$, and the error of DDML-SIV.
-The behaviour is the one Theorem~1 describes. The error of the
-unsmoothed instrument is fixed by $S$ and does not fall with $N$: $0.02$
-and $0.25$ for $S=200$ and $S=1$ with strong linear growth, $0.03$ and
-$0.46$ with nonlinear growth, and above $1$ with $S=1$ under weak
-instruments, where it exceeds the designed variation. The error of the
-learned first stage falls with $N$ and barely depends on $S$: with $S=1$
-it is $0.35$, $0.31$ and $0.27$ at $N=20$, $40$ and $80$ with strong linear
-growth, $0.21$, $0.17$ and $0.13$ with nonlinear growth, and $0.20$--$0.36$
-under weak instruments.
-
-The consequences for the second stage follow. With strong instruments
-the root mean squared error of DDML-SIV with $S=1$ is within $2\%$ of that
-with $S=200$, while the unsmoothed instrument with $S=1$ raises it by
-$35$--$40\%$ with linear growth and by a factor of $2.6$--$2.8$ with
-nonlinear growth. Under weak instruments the unsmoothed instrument with
-$S=1$ is nearly irrelevant (median $F_X$ of $0.6$--$3.4$, median absolute
-error $8$--$22$), whereas the learned first stage with $S=1$ keeps $F_X$
-at its design value and a median absolute error at most $16\%$ (linear)
-and $27\%$ (nonlinear) above that with $S=200$, a gap that falls below
-$4\%$ by $N=80$. Even with $S=200$ the network lowers the median absolute error of
-DDML-SIV under weak instruments, by $2$--$37\%$, because the simulation
-error is common to all readings of a culture and is multiplied by the
-persistent part of the structural error. The learned error with strong
-linear growth exceeds that of the unsmoothed instrument with $S=1$ while
-giving a much better second stage: the approximation error of the network
-is a smooth function of $\mathbf{J}_{it}$ and costs little relevance,
-whereas simulation error varies from culture to culture. The network was
-preferred to the linear fallback in at least $99.7\%$ of folds with strong
-instruments, in $13$--$43\%$ under weak instruments, where the projection
-on $\mathbf{J}_{it}$ often validates better, and in at most $6\%$ when
-$F_X<1$.
+replication. The first-stage specification is irrelevant in this design,
+because $X_{it}$ does not depend on the perturbations, so the linear and
+nonlinear rows coincide. With the growth-shifting block alone, $F_R$ is at
+most $1$. 2SLS and DDML-SIV are centred for $\beta_1$, but the regime
+coefficient $\beta_0$ is not identified, and the subvector set, which
+minimizes over $b_0$, is unbounded in $79$--$82\%$ of replications. Only
+the two-block design gives a strong first stage for both coefficients and
+a bounded set in almost every replication.
 
 \begin{table}[!t]
 \centering
 \footnotesize
-\caption{Table~1 of the main paper with nonlinear growth ($\rho=0.9$,
-$T=50$, $R=200$, two-block design). Columns as in Table~1; Panels B, C and
-D use $C=1.23$, $0.92$ and $0.141$; FE-OLS is shown in Panel~A only.
-Fuller, Fuller(1) with the twelve
-perturbations; 2SLS, simulated, the simulated instrument ($S=200$) without
-the network or cross-fitting; DDML-SIV, network fitted to the simulated
-instrument with $S=200$ ($S=1$ in the next row); DDML-SIV, raw, the
-simulated instrument ($S=200$) without the network; DDML-F, Fuller(1)
-estimator on the learned first-stage output.}
+\caption{Table~1 of the main paper with a nonlinear first stage
+($\rho=0.9$, $T=50$, $R=500$, two-block design). Columns and estimators
+are as in Table~1; Panels B, C and D use $C=1.23$, $0.92$ and $0.141$.}
 \label{tab:t1_nonlinear}
 \setlength{\tabcolsep}{2.6pt}
-\renewcommand{\arraystretch}{0.76}\resizebox{\textwidth}{!}{%
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{l rrrr rrrr rrrr}
 \toprule
  & \multicolumn{4}{c}{$N=20$} & \multicolumn{4}{c}{$N=40$} & \multicolumn{4}{c}{$N=80$} \\
@@ -2629,61 +2538,48 @@ estimator on the learned first-stage output.}
 Estimator & Bias & RMSE & Cov. & Length & Bias & RMSE & Cov. & Length & Bias & RMSE & Cov. & Length \\
 \midrule
 \multicolumn{13}{l}{\textbf{Panel A. Strong instruments}} \\
-OLS & 3.08 & 3.23 & 0.00 & 2.52 & 3.30 & 3.39 & 0.00 & 2.01 & 3.30 & 3.34 & 0.00 & 1.47 \\
-FE-OLS & 0.90 & 0.93 & 0.17 & 1.07 & 0.85 & 0.88 & 0.01 & 0.78 & 0.85 & 0.85 & 0.00 & 0.55 \\
-2SLS & 0.08 & 0.67 & 0.94 & 2.39 & 0.04 & 0.48 & 0.94 & 1.79 & $-$0.01 & 0.33 & 0.95 & 1.30 \\
-Fuller & $-$0.01 & 0.69 & 0.94 & 2.53 & $-$0.01 & 0.49 & 0.94 & 1.83 & $-$0.03 & 0.33 & 0.95 & 1.31 \\
-2SLS, simulated & 0.01 & 0.63 & 0.95 & 2.47 & 0.01 & 0.48 & 0.94 & 1.77 & $-$0.03 & 0.32 & 0.97 & 1.29 \\
-DDML-SIV & $-$0.01 & 0.63 & 0.95 & 2.52 & 0.01 & 0.47 & 0.94 & 1.79 & $-$0.04 & 0.31 & 0.95 & 1.29 \\
-DDML-SIV, $S=1$ & $-$0.03 & 0.64 & 0.95 & 2.51 & 0.02 & 0.47 & 0.94 & 1.78 & $-$0.05 & 0.32 & 0.96 & 1.30 \\
-DDML-SIV, raw & $-$0.01 & 0.62 & 0.95 & 2.55 & $-$0.01 & 0.48 & 0.94 & 1.80 & $-$0.04 & 0.32 & 0.96 & 1.30 \\
-DDML-F & 0.00 & 0.63 & 0.95 & 2.47 & 0.02 & 0.47 & 0.94 & 1.79 & $-$0.03 & 0.31 & 0.96 & 1.29 \\
-\quad AR &  &  & 0.96 & 2.80 &  &  & 0.94 & 1.87 &  &  & 0.96 & 1.32 \\
+OLS & 3.12 & 3.27 & 0.00 & 2.60 & 3.32 & 3.38 & 0.00 & 2.00 & 3.37 & 3.38 & 0.00 & 1.47 \\
+FE-OLS & 0.85 & 0.91 & 0.17 & 1.08 & 0.85 & 0.88 & 0.01 & 0.78 & 0.85 & 0.85 & 0.00 & 0.55 \\
+2SLS & 0.06 & 0.67 & 0.93 & 2.45 & 0.05 & 0.48 & 0.94 & 1.84 & 0.02 & 0.33 & 0.95 & 1.31 \\
+DDML-SIV & $-$0.04 & 0.65 & 0.96 & 2.56 & $-$0.01 & 0.47 & 0.96 & 1.86 & $-$0.01 & 0.31 & 0.97 & 1.31 \\
+DDML-F & $-$0.02 & 0.65 & 0.95 & 2.54 & $-$0.01 & 0.47 & 0.96 & 1.86 & 0.00 & 0.31 & 0.97 & 1.31 \\
+\quad AR &  &  & 0.97 & 2.84 &  &  & 0.97 & 1.94 &  &  & 0.96 & 1.34 \\
 \midrule
 Estimator & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length \\
 \midrule
 \multicolumn{13}{l}{\textbf{Panel B. Weak instruments, $F_X\approx10$}} \\
-OLS & 9.91 & 9.91 & 0.00 & 5.37 & 11.7 & 11.7 & 0.00 & 4.29 & 12.6 & 12.6 & 0.00 & 3.19 \\
-2SLS & 0.77 & 1.45 & 0.92 & 7.21 & 0.75 & 1.56 & 0.91 & 7.54 & 0.84 & 1.58 & 0.93 & 7.76 \\
-Fuller & $-$0.01 & 1.43 & 0.95 & 8.13 & 0.07 & 1.53 & 0.95 & 8.24 & 0.06 & 1.55 & 0.97 & 8.45 \\
-2SLS, simulated & 0.08 & 1.39 & 0.97 & 10.2 & $-$0.16 & 1.90 & 0.99 & 12.4 & 0.30 & 1.62 & 0.99 & 15.1 \\
-DDML-SIV & $-$0.05 & 1.11 & 0.98 & 9.93 & 0.13 & 1.42 & 0.99 & 11.5 & $-$0.28 & 1.41 & 1.00 & 13.7 \\
-DDML-SIV, $S=1$ & $-$0.04 & 1.28 & 0.98 & 10.4 & 0.19 & 1.52 & 0.99 & 11.7 & $-$0.23 & 1.30 & 1.00 & 13.8 \\
-DDML-SIV, raw & $-$0.05 & 1.27 & 0.98 & 10.8 & $-$0.09 & 1.87 & 0.99 & 12.7 & 0.27 & 1.71 & 0.99 & 15.3 \\
-DDML-F & 0.03 & 1.16 & 0.98 & 9.89 & 0.24 & 1.43 & 0.99 & 11.3 & $-$0.02 & 1.52 & 0.99 & 12.9 \\
-\quad AR &  &  & 0.99 & 11.7 &  &  & 0.99 & 12.7 &  &  & 1.00 & 15.0 \\
+OLS & 9.98 & 9.98 & 0.00 & 5.44 & 11.79 & 11.79 & 0.00 & 4.24 & 12.74 & 12.74 & 0.00 & 3.14 \\
+FE-OLS & 3.12 & 3.12 & 0.00 & 2.47 & 3.64 & 3.64 & 0.00 & 2.05 & 4.01 & 4.01 & 0.00 & 1.60 \\
+2SLS & 0.77 & 1.37 & 0.91 & 7.49 & 0.88 & 1.54 & 0.92 & 7.76 & 0.93 & 1.59 & 0.90 & 7.72 \\
+DDML-SIV & $-$0.10 & 1.38 & 0.98 & 10.8 & 0.06 & 1.67 & 0.99 & 12.7 & 0.21 & 1.77 & 0.99 & 15.1 \\
+DDML-F & 0.02 & 1.34 & 0.98 & 10.6 & 0.20 & 1.66 & 0.98 & 12.4 & 0.15 & 1.89 & 1.00 & 13.9 \\
+\quad AR &  &  & 0.99 & 12.6 &  &  & 1.00 & 14.0 &  &  & 0.99 & 16.7 \\
 \quad AR unbounded & \multicolumn{4}{c}{0.00} & \multicolumn{4}{c}{0.00} & \multicolumn{4}{c}{0.00} \\
-\quad $F_X$ & \multicolumn{4}{c}{12.7} & \multicolumn{4}{c}{10.9} & \multicolumn{4}{c}{8.0} \\
+\quad $F_X$ & \multicolumn{4}{c}{11.1} & \multicolumn{4}{c}{10.1} & \multicolumn{4}{c}{8.0} \\
 \midrule
 Estimator & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length \\
 \midrule
 \multicolumn{13}{l}{\textbf{Panel C. Weak instruments, $F_X\approx4$}} \\
-OLS & 11.2 & 11.2 & 0.00 & 5.67 & 12.5 & 12.5 & 0.00 & 4.33 & 13.1 & 13.1 & 0.00 & 3.20 \\
-2SLS & 1.25 & 1.99 & 0.90 & 9.41 & 1.39 & 2.22 & 0.90 & 9.77 & 1.47 & 2.16 & 0.93 & 10.1 \\
-Fuller & 0.04 & 1.91 & 0.95 & 11.0 & 0.13 & 2.07 & 0.94 & 11.2 & 0.20 & 2.08 & 0.97 & 11.8 \\
-2SLS, simulated & $-$0.03 & 2.02 & 0.99 & 15.2 & $-$0.22 & 2.84 & 0.98 & 19.5 & 0.55 & 2.49 & 0.99 & 23.7 \\
-DDML-SIV & $-$0.06 & 1.44 & 0.99 & 15.4 & 0.02 & 1.82 & 1.00 & 18.0 & $-$0.33 & 1.74 & 1.00 & 21.6 \\
-DDML-SIV, $S=1$ & $-$0.04 & 1.84 & 0.99 & 15.7 & 0.01 & 2.17 & 0.99 & 18.3 & $-$0.08 & 1.70 & 1.00 & 21.7 \\
-DDML-SIV, raw & 0.03 & 1.72 & 0.99 & 16.5 & 0.03 & 2.64 & 0.99 & 20.0 & 0.57 & 2.62 & 1.00 & 24.2 \\
-DDML-F & 0.23 & 1.55 & 0.99 & 14.5 & 0.37 & 1.92 & 0.99 & 16.7 & 0.05 & 2.30 & 0.99 & 18.1 \\
-\quad AR &  &  & 1.00 & 19.1 &  &  & 1.00 & 21.5 &  &  & 1.00 & 26.2 \\
+OLS & 11.22 & 11.22 & 0.00 & 5.69 & 12.56 & 12.56 & 0.00 & 4.32 & 13.18 & 13.18 & 0.00 & 3.16 \\
+FE-OLS & 3.62 & 3.62 & 0.00 & 2.75 & 3.94 & 3.94 & 0.00 & 2.20 & 4.20 & 4.20 & 0.00 & 1.68 \\
+2SLS & 1.25 & 1.92 & 0.89 & 9.67 & 1.49 & 2.17 & 0.90 & 10.0 & 1.53 & 2.18 & 0.89 & 10.0 \\
+DDML-SIV & $-$0.11 & 1.95 & 0.99 & 16.5 & 0.17 & 2.49 & 1.00 & 19.9 & 0.28 & 2.66 & 1.00 & 24.0 \\
+DDML-F & 0.13 & 1.94 & 0.99 & 15.8 & 0.41 & 2.45 & 0.99 & 18.3 & 0.03 & 2.68 & 0.99 & 19.4 \\
+\quad AR &  &  & 0.99 & 20.6 &  &  & 1.00 & 24.2 &  &  & 0.99 & 30.2 \\
 \quad AR unbounded & \multicolumn{4}{c}{0.00} & \multicolumn{4}{c}{0.00} & \multicolumn{4}{c}{0.00} \\
-\quad $F_X$ & \multicolumn{4}{c}{6.1} & \multicolumn{4}{c}{4.9} & \multicolumn{4}{c}{3.4} \\
+\quad $F_X$ & \multicolumn{4}{c}{5.4} & \multicolumn{4}{c}{4.5} & \multicolumn{4}{c}{3.4} \\
 \midrule
 Estimator & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length \\
 \midrule
 \multicolumn{13}{l}{\textbf{Panel D. Nearly unidentified, $F_X<1$}} \\
-OLS & 13.3 & 13.3 & 0.00 & 5.98 & 13.5 & 13.5 & 0.00 & 4.41 & 13.6 & 13.6 & 0.00 & 3.23 \\
-2SLS & 11.3 & 11.4 & 0.59 & 26.0 & 11.0 & 11.3 & 0.62 & 26.0 & 11.7 & 11.7 & 0.58 & 27.1 \\
-Fuller & 7.62 & 12.4 & 0.91 & 64.8 & 6.04 & 11.2 & 0.91 & 78.2 & 8.65 & 12.3 & 0.90 & 65.9 \\
-2SLS, simulated & 4.53 & 16.8 & 1.00 & 210 & 4.61 & 15.7 & 0.99 & 176 & 4.18 & 12.6 & 1.00 & 139 \\
-DDML-SIV & $-$1.04 & 8.46 & 1.00 & 231 & $-$1.11 & 7.55 & 1.00 & 178 & $-$0.66 & 4.88 & 1.00 & 140 \\
-DDML-SIV, $S=1$ & $-$0.49 & 12.9 & 1.00 & 248 & 1.55 & 8.04 & 1.00 & 168 & $-$0.95 & 6.05 & 1.00 & 142 \\
-DDML-SIV, raw & 6.86 & 18.1 & 1.00 & 273 & 6.84 & 17.1 & 0.99 & 203 & 4.00 & 14.6 & 1.00 & 151 \\
-DDML-F & 6.62 & 8.40 & 0.89 & 40.7 & 1.60 & 5.14 & 0.94 & 36.0 & 0.59 & 5.03 & 0.96 & 28.6 \\
+OLS & 13.25 & 13.25 & 0.00 & 5.95 & 13.61 & 13.61 & 0.00 & 4.38 & 13.83 & 13.83 & 0.00 & 3.20 \\
+FE-OLS & 4.49 & 4.49 & 0.00 & 3.30 & 4.46 & 4.46 & 0.00 & 2.47 & 4.45 & 4.45 & 0.00 & 1.79 \\
+2SLS & 11.28 & 11.28 & 0.57 & 24.9 & 11.42 & 11.47 & 0.58 & 26.1 & 11.47 & 11.54 & 0.58 & 26.2 \\
+DDML-SIV & 6.15 & 18.10 & 1.00 & 259.7 & 6.52 & 15.75 & 1.00 & 191.6 & 3.07 & 13.87 & 1.00 & 147.9 \\
+DDML-F & 7.10 & 8.94 & 0.89 & 42.3 & 2.44 & 5.58 & 0.92 & 36.4 & 0.87 & 4.99 & 0.95 & 29.0 \\
 \quad AR &  &  & 1.00 & $\infty$ &  &  & 1.00 & $\infty$ &  &  & 1.00 & $\infty$ \\
 \quad AR unbounded & \multicolumn{4}{c}{1.00} & \multicolumn{4}{c}{1.00} & \multicolumn{4}{c}{1.00} \\
-\quad $F_X$ & \multicolumn{4}{c}{0.0} & \multicolumn{4}{c}{0.1} & \multicolumn{4}{c}{0.1} \\
+\quad $F_X$ & \multicolumn{4}{c}{0.1} & \multicolumn{4}{c}{0.1} & \multicolumn{4}{c}{0.1} \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -2691,10 +2587,9 @@ DDML-F & 6.62 & 8.40 & 0.89 & 40.7 & 1.60 & 5.14 & 0.94 & 36.0 & 0.59 & 5.03 & 0
 \begin{table}[!t]
 \centering
 \footnotesize
-\caption{Anderson--Rubin sets for $\beta_1$ built on the DDML-SIV score
-with the learned first stage, projection of the joint set against the
-subvector set ($\rho=0.9$, $T=50$, two-block design; $R=500$ with linear
-and $R=200$ with nonlinear growth). $F_X$, median partial first-stage
+\caption{Anderson--Rubin sets for $\beta_1$ built on the DDML-SIV score,
+projection of the joint set against the subvector set ($\rho=0.9$,
+$T=50$, $R=500$, two-block design). $F_X$, median partial first-stage
 statistic; Cov., coverage; Unb., share of unbounded sets, decided exactly;
 Length, median length; Rej.~0, share of replications in which the set
 excludes $\beta_1=0$.}
@@ -2706,35 +2601,35 @@ excludes $\beta_1=0$.}
 \cmidrule(lr){4-7}\cmidrule(lr){8-11}
 Design & $N$ & $F_X$ & Cov. & Unb. & Length & Rej.~0 & Cov. & Unb. & Length & Rej.~0 \\
 \midrule
-Linear, strong & 20 & 50.5 & 0.99 & 0.01 & 1.30 & 0.77 & 0.96 & 0.00 & 0.91 & 0.92 \\
-Linear, strong & 40 & 92.1 & 0.99 & 0.00 & 0.78 & 0.99 & 0.96 & 0.00 & 0.60 & 1.00 \\
-Linear, strong & 80 & 166.4 & 0.99 & 0.00 & 0.52 & 1.00 & 0.96 & 0.00 & 0.40 & 1.00 \\
+Linear, strong & 20 & 39.0 & 0.99 & 0.05 & 1.40 & 0.70 & 0.97 & 0.02 & 0.93 & 0.89 \\
+Linear, strong & 40 & 67.2 & 1.00 & 0.03 & 0.80 & 0.94 & 0.95 & 0.01 & 0.60 & 0.99 \\
+Linear, strong & 80 & 117.1 & 0.99 & 0.01 & 0.52 & 0.99 & 0.96 & 0.01 & 0.40 & 0.99 \\
 \addlinespace
-Linear, $F_X\approx10$ & 20 & 11.9 & 1.00 & 0.00 & 16.5 & 0.00 & 0.99 & 0.00 & 11.6 & 0.02 \\
-Linear, $F_X\approx10$ & 40 & 10.9 & 1.00 & 0.00 & 17.0 & 0.00 & 1.00 & 0.00 & 12.7 & 0.01 \\
-Linear, $F_X\approx10$ & 80 & 8.1 & 1.00 & 0.00 & 19.9 & 0.00 & 1.00 & 0.00 & 15.1 & 0.00 \\
+Linear, $F_X\approx10$ & 20 & 11.1 & 1.00 & 0.00 & 17.3 & 0.00 & 0.99 & 0.00 & 12.3 & 0.02 \\
+Linear, $F_X\approx10$ & 40 & 10.0 & 1.00 & 0.00 & 18.8 & 0.00 & 1.00 & 0.00 & 14.0 & 0.01 \\
+Linear, $F_X\approx10$ & 80 & 7.8 & 1.00 & 0.00 & 22.5 & 0.00 & 0.99 & 0.00 & 16.8 & 0.01 \\
 \addlinespace
-Linear, $F_X\approx4$ & 20 & 5.8 & 1.00 & 0.01 & 28.1 & 0.00 & 1.00 & 0.00 & 18.8 & 0.01 \\
-Linear, $F_X\approx4$ & 40 & 4.8 & 1.00 & 0.00 & 30.1 & 0.00 & 1.00 & 0.00 & 21.3 & 0.00 \\
-Linear, $F_X\approx4$ & 80 & 3.5 & 1.00 & 0.00 & 38.2 & 0.00 & 1.00 & 0.00 & 26.2 & 0.00 \\
+Linear, $F_X\approx4$ & 20 & 5.6 & 1.00 & 0.02 & 30.9 & 0.00 & 0.99 & 0.00 & 20.0 & 0.01 \\
+Linear, $F_X\approx4$ & 40 & 4.5 & 1.00 & 0.00 & 35.0 & 0.00 & 1.00 & 0.00 & 24.0 & 0.00 \\
+Linear, $F_X\approx4$ & 80 & 3.4 & 1.00 & 0.01 & 46.0 & 0.00 & 0.99 & 0.00 & 30.1 & 0.00 \\
 \addlinespace
-Linear, $F_X<1$ & 20 & 0.1 & 1.00 & 1.00 & $\infty$ & 0.00 & 1.00 & 0.99 & $\infty$ & 0.00 \\
+Linear, $F_X<1$ & 20 & 0.1 & 1.00 & 1.00 & $\infty$ & 0.00 & 1.00 & 1.00 & $\infty$ & 0.00 \\
 Linear, $F_X<1$ & 40 & 0.1 & 1.00 & 1.00 & $\infty$ & 0.00 & 1.00 & 1.00 & $\infty$ & 0.00 \\
-Linear, $F_X<1$ & 80 & 0.2 & 1.00 & 1.00 & $\infty$ & 0.00 & 1.00 & 1.00 & $\infty$ & 0.00 \\
+Linear, $F_X<1$ & 80 & 0.2 & 1.00 & 1.00 & $\infty$ & 0.00 & 1.00 & 0.99 & $\infty$ & 0.00 \\
 \addlinespace
-Nonlinear, strong & 20 & 72.7 & 0.99 & 0.00 & 3.72 & 0.09 & 0.96 & 0.00 & 2.80 & 0.27 \\
-Nonlinear, strong & 40 & 146.5 & 0.98 & 0.00 & 2.39 & 0.33 & 0.94 & 0.00 & 1.87 & 0.53 \\
-Nonlinear, strong & 80 & 290.7 & 0.99 & 0.00 & 1.67 & 0.61 & 0.96 & 0.00 & 1.32 & 0.83 \\
+Nonlinear, strong & 20 & 66.8 & 0.99 & 0.00 & 3.84 & 0.09 & 0.97 & 0.00 & 2.84 & 0.26 \\
+Nonlinear, strong & 40 & 136.5 & 0.99 & 0.00 & 2.50 & 0.30 & 0.97 & 0.00 & 1.94 & 0.49 \\
+Nonlinear, strong & 80 & 274.5 & 0.99 & 0.00 & 1.69 & 0.64 & 0.96 & 0.00 & 1.34 & 0.83 \\
 \addlinespace
-Nonlinear, $F_X\approx10$ & 20 & 12.7 & 1.00 & 0.00 & 16.7 & 0.00 & 0.99 & 0.00 & 11.7 & 0.02 \\
-Nonlinear, $F_X\approx10$ & 40 & 10.9 & 1.00 & 0.00 & 17.0 & 0.00 & 0.99 & 0.00 & 12.7 & 0.01 \\
-Nonlinear, $F_X\approx10$ & 80 & 8.0 & 1.00 & 0.00 & 19.8 & 0.00 & 1.00 & 0.00 & 15.0 & 0.00 \\
+Nonlinear, $F_X\approx10$ & 20 & 11.1 & 1.00 & 0.00 & 17.8 & 0.00 & 0.99 & 0.00 & 12.6 & 0.02 \\
+Nonlinear, $F_X\approx10$ & 40 & 10.1 & 1.00 & 0.00 & 18.8 & 0.00 & 1.00 & 0.00 & 14.0 & 0.01 \\
+Nonlinear, $F_X\approx10$ & 80 & 8.0 & 1.00 & 0.00 & 22.4 & 0.00 & 0.99 & 0.00 & 16.7 & 0.01 \\
 \addlinespace
-Nonlinear, $F_X\approx4$ & 20 & 6.1 & 1.00 & 0.01 & 28.1 & 0.00 & 1.00 & 0.00 & 19.1 & 0.01 \\
-Nonlinear, $F_X\approx4$ & 40 & 4.9 & 1.00 & 0.00 & 30.5 & 0.00 & 1.00 & 0.00 & 21.5 & 0.00 \\
-Nonlinear, $F_X\approx4$ & 80 & 3.4 & 1.00 & 0.00 & 38.2 & 0.00 & 1.00 & 0.00 & 26.2 & 0.00 \\
+Nonlinear, $F_X\approx4$ & 20 & 5.4 & 1.00 & 0.02 & 31.4 & 0.00 & 0.99 & 0.00 & 20.6 & 0.01 \\
+Nonlinear, $F_X\approx4$ & 40 & 4.5 & 1.00 & 0.00 & 35.4 & 0.00 & 1.00 & 0.00 & 24.2 & 0.00 \\
+Nonlinear, $F_X\approx4$ & 80 & 3.4 & 1.00 & 0.01 & 46.0 & 0.00 & 0.99 & 0.00 & 30.2 & 0.00 \\
 \addlinespace
-Nonlinear, $F_X<1$ & 20 & 0.0 & 1.00 & 1.00 & $\infty$ & 0.00 & 1.00 & 1.00 & $\infty$ & 0.00 \\
+Nonlinear, $F_X<1$ & 20 & 0.1 & 1.00 & 1.00 & $\infty$ & 0.00 & 1.00 & 1.00 & $\infty$ & 0.00 \\
 Nonlinear, $F_X<1$ & 40 & 0.1 & 1.00 & 1.00 & $\infty$ & 0.00 & 1.00 & 1.00 & $\infty$ & 0.00 \\
 Nonlinear, $F_X<1$ & 80 & 0.1 & 1.00 & 1.00 & $\infty$ & 0.00 & 1.00 & 1.00 & $\infty$ & 0.00 \\
 \bottomrule
@@ -2744,12 +2639,11 @@ Nonlinear, $F_X<1$ & 80 & 0.1 & 1.00 & 1.00 & $\infty$ & 0.00 & 1.00 & 1.00 & $\
 \begin{table}[!t]
 \centering
 \footnotesize
-\caption{Designs with only one block of perturbations, with strong
-perturbations ($\rho=0.9$, $T=50$, $R=500$); the two-block design is
-Panel~A of Table~1 and of Web Table~\ref{tab:t1_nonlinear}. $F_X$ and $F_R$, median partial
+\caption{Designs with both blocks or only one, with strong perturbations
+($\rho=0.9$, $T=50$, $R=500$). $F_X$ and $F_R$, median partial
 first-stage statistics of the growth-shifting and regime instruments;
 median bias and coverage of 2SLS; median bias and median absolute error
-(MAD) of DDML-SIV with the learned first stage ($S=200$); coverage, share unbounded
+(MAD) of DDML-SIV with the simulated instrument; coverage, share unbounded
 and median length of the subvector Anderson--Rubin set. In the
 regime-only design $X_{it}$ does not depend on the perturbations, so the
 linear and nonlinear rows coincide.}
@@ -2761,74 +2655,32 @@ linear and nonlinear rows coincide.}
 \cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-11}
 Design & $N$ & $F_X$ & $F_R$ & Bias & Cov. & Bias & MAD & Cov. & Unb. & Length \\
 \midrule
-Linear, regime-only & 20 & 0.0 & 7.0 & 13.3 & 0.51 & 1.21 & 11.3 & 1.00 & 1.00 & $\infty$ \\
-Linear, regime-only & 40 & 0.1 & 18.3 & 13.6 & 0.52 & $-$0.87 & 8.08 & 1.00 & 1.00 & $\infty$ \\
-Linear, regime-only & 80 & 0.1 & 40.3 & 13.3 & 0.54 & $-$0.50 & 5.62 & 1.00 & 1.00 & $\infty$ \\
+Linear, two-block & 20 & 39.0 & 45.7 & 0.00 & 0.94 & $-$0.01 & 0.12 & 0.97 & 0.02 & 0.93 \\
+Linear, two-block & 40 & 67.2 & 107.7 & 0.01 & 0.95 & 0.00 & 0.10 & 0.95 & 0.01 & 0.60 \\
+Linear, two-block & 80 & 117.1 & 238.6 & 0.00 & 0.95 & 0.01 & 0.06 & 0.96 & 0.01 & 0.40 \\
 \addlinespace
-Linear, growth-only & 20 & 45.8 & 1.0 & 0.02 & 0.95 & 0.00 & 0.20 & 0.99 & 0.78 & $\infty$ \\
-Linear, growth-only & 40 & 81.8 & 1.0 & 0.01 & 0.95 & 0.01 & 0.14 & 0.99 & 0.82 & $\infty$ \\
-Linear, growth-only & 80 & 147.5 & 0.8 & 0.00 & 0.95 & $-$0.01 & 0.10 & 0.99 & 0.81 & $\infty$ \\
+Linear, regime-only & 20 & 0.1 & 6.9 & 13.32 & 0.51 & 15.07 & 24.37 & 1.00 & 1.00 & $\infty$ \\
+Linear, regime-only & 40 & 0.1 & 18.4 & 13.59 & 0.52 & 10.10 & 20.02 & 1.00 & 1.00 & $\infty$ \\
+Linear, regime-only & 80 & 0.1 & 40.8 & 13.26 & 0.54 & 4.86 & 15.64 & 1.00 & 1.00 & $\infty$ \\
 \addlinespace
-Nonlinear, regime-only & 20 & 0.0 & 7.0 & 13.3 & 0.51 & 1.21 & 11.3 & 1.00 & 1.00 & $\infty$ \\
-Nonlinear, regime-only & 40 & 0.1 & 18.3 & 13.6 & 0.52 & $-$0.87 & 8.08 & 1.00 & 1.00 & $\infty$ \\
-Nonlinear, regime-only & 80 & 0.1 & 40.3 & 13.3 & 0.54 & $-$0.50 & 5.62 & 1.00 & 1.00 & $\infty$ \\
+Linear, growth-only & 20 & 33.3 & 1.0 & 0.02 & 0.95 & 0.00 & 0.19 & 1.00 & 0.79 & $\infty$ \\
+Linear, growth-only & 40 & 56.9 & 1.0 & 0.01 & 0.95 & 0.00 & 0.14 & 1.00 & 0.82 & $\infty$ \\
+Linear, growth-only & 80 & 100.9 & 0.8 & 0.00 & 0.95 & 0.00 & 0.09 & 0.99 & 0.80 & $\infty$ \\
 \addlinespace
-Nonlinear, growth-only & 20 & 64.5 & 1.0 & 0.11 & 0.95 & $-$0.04 & 0.61 & 1.00 & 0.78 & $\infty$ \\
-Nonlinear, growth-only & 40 & 126.6 & 1.0 & 0.06 & 0.95 & 0.03 & 0.43 & 0.99 & 0.82 & $\infty$ \\
-Nonlinear, growth-only & 80 & 251.9 & 0.9 & 0.01 & 0.96 & $-$0.02 & 0.31 & 0.99 & 0.79 & $\infty$ \\
+Nonlinear, two-block & 20 & 66.8 & 38.7 & 0.06 & 0.93 & $-$0.04 & 0.44 & 0.97 & 0.00 & 2.84 \\
+Nonlinear, two-block & 40 & 136.5 & 88.3 & 0.05 & 0.94 & $-$0.01 & 0.32 & 0.97 & 0.00 & 1.94 \\
+Nonlinear, two-block & 80 & 274.5 & 196.0 & 0.02 & 0.95 & $-$0.01 & 0.21 & 0.96 & 0.00 & 1.34 \\
+\addlinespace
+Nonlinear, regime-only & 20 & 0.1 & 6.9 & 13.32 & 0.51 & 15.07 & 24.37 & 1.00 & 1.00 & $\infty$ \\
+Nonlinear, regime-only & 40 & 0.1 & 18.4 & 13.59 & 0.52 & 10.10 & 20.02 & 1.00 & 1.00 & $\infty$ \\
+Nonlinear, regime-only & 80 & 0.1 & 40.8 & 13.26 & 0.54 & 4.86 & 15.64 & 1.00 & 1.00 & $\infty$ \\
+\addlinespace
+Nonlinear, growth-only & 20 & 60.6 & 1.0 & 0.11 & 0.95 & $-$0.05 & 0.62 & 1.00 & 0.79 & $\infty$ \\
+Nonlinear, growth-only & 40 & 122.1 & 1.0 & 0.06 & 0.95 & 0.00 & 0.46 & 0.99 & 0.82 & $\infty$ \\
+Nonlinear, growth-only & 80 & 243.2 & 0.9 & 0.01 & 0.96 & $-$0.02 & 0.32 & 0.99 & 0.79 & $\infty$ \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\begin{table}[!t]
-\centering
-\footnotesize
-\caption{The learned first stage and the number of simulations $S$
-($\rho=0.9$, $T=50$, two-block design; $R=500$ with linear and $R=200$
-with nonlinear growth). Err., median out-of-fold $L^2$ error of the
-instrument relative to the exact $f_0(\mathbf{J})$, divided by the
-standard deviation of $f_0$; $F_X$, median partial first-stage statistic;
-Error, root mean squared error of DDML-SIV with strong instruments and
-median absolute error with weak ones. Raw, simulated instrument without
-the network; learned, network of Section~3.2 fitted to it.}
-\label{tab:firststage}
-\setlength{\tabcolsep}{2.4pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lr rrr rrr rrr rrr}
-\toprule
- & & \multicolumn{6}{c}{$S=1$} & \multicolumn{6}{c}{$S=200$} \\
-\cmidrule(lr){3-8}\cmidrule(lr){9-14}
- & & \multicolumn{3}{c}{Raw} & \multicolumn{3}{c}{Learned} & \multicolumn{3}{c}{Raw} & \multicolumn{3}{c}{Learned} \\
-\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}\cmidrule(lr){12-14}
-Design & $N$ & Err. & $F_X$ & Error & Err. & $F_X$ & Error & Err. & $F_X$ & Error & Err. & $F_X$ & Error \\
-\midrule
-Linear, strong & 20 & 0.25 & 34.5 & 0.28 & 0.35 & 50.1 & 0.21 & 0.02 & 39.0 & 0.20 & 0.31 & 50.5 & 0.21 \\
-Linear, strong & 40 & 0.25 & 59.9 & 0.20 & 0.31 & 94.6 & 0.15 & 0.02 & 67.2 & 0.15 & 0.28 & 92.1 & 0.15 \\
-Linear, strong & 80 & 0.25 & 108.0 & 0.13 & 0.27 & 170.0 & 0.10 & 0.02 & 117.1 & 0.09 & 0.24 & 166.4 & 0.10 \\
-\addlinespace
-Linear, $F_X\approx10$ & 20 & 1.07 & 2.9 & 8.18 & 0.31 & 11.7 & 1.39 & 0.08 & 11.1 & 1.35 & 0.12 & 11.9 & 1.32 \\
-Linear, $F_X\approx10$ & 40 & 1.31 & 1.7 & 12.1 & 0.26 & 10.8 & 1.41 & 0.09 & 10.0 & 1.68 & 0.09 & 10.9 & 1.43 \\
-Linear, $F_X\approx10$ & 80 & 1.52 & 1.0 & 14.9 & 0.20 & 8.0 & 1.34 & 0.11 & 7.8 & 1.77 & 0.08 & 8.1 & 1.29 \\
-\addlinespace
-Linear, $F_X\approx4$ & 20 & 1.26 & 1.2 & 13.0 & 0.35 & 5.8 & 1.92 & 0.09 & 5.6 & 1.90 & 0.10 & 5.8 & 1.65 \\
-Linear, $F_X\approx4$ & 40 & 1.48 & 0.9 & 18.0 & 0.28 & 4.7 & 1.92 & 0.10 & 4.5 & 2.48 & 0.08 & 4.8 & 1.86 \\
-Linear, $F_X\approx4$ & 80 & 1.64 & 0.6 & 22.5 & 0.21 & 3.4 & 1.75 & 0.12 & 3.4 & 2.69 & 0.07 & 3.5 & 1.69 \\
-\addlinespace
-Nonlinear, strong & 20 & 0.46 & 49.2 & 1.72 & 0.21 & 75.0 & 0.64 & 0.03 & 70.6 & 0.62 & 0.13 & 72.7 & 0.63 \\
-Nonlinear, strong & 40 & 0.46 & 89.5 & 1.24 & 0.17 & 146.7 & 0.47 & 0.03 & 140.7 & 0.48 & 0.11 & 146.5 & 0.47 \\
-Nonlinear, strong & 80 & 0.46 & 172.3 & 0.83 & 0.13 & 293.2 & 0.32 & 0.03 & 279.7 & 0.32 & 0.09 & 290.7 & 0.31 \\
-\addlinespace
-Nonlinear, $F_X\approx10$ & 20 & 1.08 & 3.4 & 8.85 & 0.31 & 12.2 & 1.28 & 0.08 & 11.7 & 1.27 & 0.10 & 12.7 & 1.11 \\
-Nonlinear, $F_X\approx10$ & 40 & 1.32 & 1.5 & 13.2 & 0.26 & 10.9 & 1.52 & 0.09 & 10.2 & 1.87 & 0.09 & 10.9 & 1.42 \\
-Nonlinear, $F_X\approx10$ & 80 & 1.51 & 1.1 & 13.4 & 0.20 & 7.9 & 1.30 & 0.11 & 8.0 & 1.71 & 0.07 & 8.0 & 1.41 \\
-\addlinespace
-Nonlinear, $F_X\approx4$ & 20 & 1.28 & 1.3 & 13.8 & 0.36 & 5.7 & 1.84 & 0.09 & 5.9 & 1.72 & 0.09 & 6.1 & 1.44 \\
-Nonlinear, $F_X\approx4$ & 40 & 1.49 & 0.8 & 19.9 & 0.28 & 4.7 & 2.17 & 0.10 & 4.5 & 2.64 & 0.08 & 4.9 & 1.82 \\
-Nonlinear, $F_X\approx4$ & 80 & 1.63 & 0.7 & 20.9 & 0.21 & 3.4 & 1.70 & 0.12 & 3.3 & 2.62 & 0.06 & 3.4 & 1.74 \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
 
 \clearpage
 

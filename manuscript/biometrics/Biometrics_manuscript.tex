@@ -1,3 +1,6 @@
+% BLINDING NOTE: For double-blind peer review, set \blindtrue below or
+% remove the \author{...} block, grant numbers in Acknowledgements, and
+% identifying repository URLs before submission.
 \documentclass[useAMS,usenatbib,referee]{biom}
 
 \usepackage{amsmath,amssymb}
@@ -9,12 +12,9 @@
 \newcommand{\gsmm}{\textsc{iSRU780}}
 \newcommand{\E}{\mathbb{E}}
 
-\title[Simulated instruments for metabolic models]{Causal Validation of
-Genome-Scale Metabolic Models Under Endogenous Regimes via Simulated
-Instrumental Variables}
+\title[Simulated instruments for metabolic models]{Double/Debiased Machine Learning with Simulated
+Instrumental Variables for Endogenous Metabolic Regimes}
 
-% BLINDING NOTE: For Biometrics double-blind submission, remove/comment out
-% the author block, Acknowledgements, and identifying GitHub/Zenodo URLs below.
 \author{Alex Centeno-Mej\'ia$^{1,*}$\email{alex.centeno@alumnos.ucm.cl}\\
 $^{1}$Doctorado en Modelamiento Matem\'atico Aplicado, Universidad
 Cat\'olica del Maule,\\ Av. San Miguel 3605, Talca, Chile \and
@@ -34,33 +34,32 @@ Cat\'olica del Maule,\\ Av. San Miguel 3605, Talca, Chile}
 \label{firstpage}
 
 \begin{abstract}
-Genome-scale metabolic models are usually validated by comparing computed with
-observed growth. When the question is how observed growth responds to the
-model's signal, the comparison is a causal inference problem with endogenous
-metabolic regimes. The computed rate is the optimum of a linear program whose
-uptake bounds and regime depend on the culture's state. Least squares is then
-biased, as are within-culture regressions when that state
-drifts. The dual of the same program governs identification. A non-limiting
-substrate can switch the regime but cannot change growth within it, so a
-second randomized block must shift growth directly, and the model's shadow
-prices assign substrates to blocks. We propose double/debiased machine learning
-with simulated instrumental variables (DDML-SIV), cross-fitted by culture, in
-which a neural network fitted only to simulated media gives low-dimensional
-instruments. The network averages out simulation error, so one
-simulation per culture suffices; under weak instruments DDML-SIV is nearly
-median-unbiased, with median absolute error 2--23 per cent below that of
-two-stage least squares. When growth has an interior optimum or perturbations
-are many, simulated instruments stay strong while two-stage least squares loses
-relevance or suffers many-instrument bias. Anderson--Rubin sets remain valid
-under weak identification. In a diagnostic study of
-\textit{Salinibacter ruber}, a window-by-window check revealed a violation of
-exclusion, and forty to sixty paired cultures are needed to detect a threefold
-signal.
+Validating genome-scale metabolic models by regressing observed on computed
+growth is a causal inference problem with endogenous metabolic regimes.
+Computed growth is the optimum of a linear program whose uptake bounds and
+active regime depend on the culture's latent state, making it an endogenous
+generated regressor. Least squares is biased, and within-culture regressions
+fail whenever that state drifts. By complementary slackness, a non-limiting
+substrate can switch the regime without altering growth inside it, so
+identification requires a two-block randomization shifting both regime and
+limiting growth, guided by shadow prices. We propose DDML-SIV, a
+culture-cross-fitted partially linear instrumental-variable estimator that
+smooths simulated medium expectations through an adaptive-Ridge ReLU first
+stage (or linear fallback) to average out simulation noise. Whereas Fuller's
+estimator on raw perturbations removes 2SLS bias in linear designs,
+smoothing the simulated instrument matches or outperforms Fuller-raw under weak
+linear identification and preserves strength when growth has an interior
+optimum or perturbations outnumber cultures, even under 30\% model
+misspecification. Anderson--Rubin sets remain valid under weak identification,
+and a sign-restricted estimator within one regime reduces median error by
+16--35\%. In \textit{Salinibacter ruber}, optical drift exceeded predicted
+growth, window checks detected exclusion failure, and forty to sixty paired
+cultures are needed for a threefold signal.
 \end{abstract}
 
 \begin{keywords}
-Anderson--Rubin test; Causal inference; Flux balance analysis; Fuller
-estimator; Generated regressors; Weak instruments.
+Anderson--Rubin test; Causal inference; Flux balance analysis; Generated
+regressors; Instrumental variables; Weak instruments.
 \end{keywords}
 \maketitle
 
@@ -70,122 +69,104 @@ estimator; Generated regressors; Weak instruments.
 \label{s:intro}
 % =====================================================================
 
-Genome-scale metabolic models (GSMMs) predict microbial growth by flux balance
-analysis (FBA), which maximizes a biomass objective subject to stoichiometric
-constraints and uptake bounds by linear programming; dynamic FBA (dFBA) couples
-the optimization to the depletion of the medium
-\citep{Mahadevan2002,Orth2010}. A reconstruction is judged by regressing
-observed on predicted growth, and a slope near one is read as evidence that the
-model captures how the organism responds to its medium, a causal reading
-that three statistical problems, usually treated separately, stand in the
-way of. The regressor is generated by an
-optimization whose inputs depend on the unit, the regime in which it operates
-is endogenous, and the structure of the optimization itself limits which
-experimental variation can identify the effect.
+Genome-scale metabolic models (GSMMs) translate an organism's annotated genome
+into quantitative growth predictions via flux balance analysis (FBA),
+maximizing a biomass objective subject to stoichiometric constraints and
+uptake bounds; dynamic FBA (dFBA) couples this optimization to substrate
+depletion over time \citep{Mahadevan2002,Orth2010}. Such reconstructions are
+routinely evaluated by regressing observed growth rates on model predictions,
+reading a slope near one as evidence that the organism responds as encoded.
+Treating that slope as the causal effect of the predicted metabolic signal,
+however, runs into three coupled statistical problems.
 
-The first problem is that the predicted rate is not measured but is the
-value of a linear program whose uptake bounds depend on the state of the
-culture. A generated regressor alone invalidates standard errors, not
-consistency \citep{Pagan1984}, but this one shares unobserved determinants
-with the outcome, so least squares is inconsistent. The shared factors are
-persistent phenotypic variability of isogenic populations
-\citep{Ackermann2015} and, when the model is solved along a measured
-trajectory, slow well-specific artefacts of the optical signal. A within-culture regression removes such deviations only if they are
-constant in time \citep{Wooldridge2010}; if they drift, the confidence
-intervals contract around the wrong value as cultures are added.
+First, predicted growth is not a directly measured covariate: it is a
+generated regressor whose uptake bounds share unobserved biological and
+experimental determinants with observed growth. Even in clonal, isogenic
+populations, stochastic gene expression and uneven transporter abundance
+create persistent cell-to-cell physiological heterogeneity
+\citep{Ackermann2015,Elowitz2002}; moreover, along multi-day microplate
+assays, evaporation and medium browning introduce well-specific optical drift
+that enters both optical density differences and trajectory-driven dFBA
+bounds. Fixed-effects regressions within a culture remove only time-invariant
+offsets \citep{Wooldridge2010}, so under drift their confidence intervals
+shrink around an inconsistent limit as replicate cultures accumulate. Second,
+microbial cultures switch discontinuously across nutrient bottlenecks governed
+by the program's shadow prices, making the active metabolic regime itself
+endogenous. Third, complementary slackness implies that a metabolite with zero
+shadow price---such as an overflow carbon source added while an essential
+amino acid remains scarce---can tip the culture into a new regime without
+changing growth inside the current one, leaving single-block experiments
+weakly or un-identified. General instrumental-variable learners
+\citep{Bennett2019,Hartford2017} and synthetic instruments built from
+exposures \citep{Tang2026} do not exploit this primal--dual geometry.
 
-The second problem is that the regime is endogenous. Which substrates limit
-growth, and hence which regime is in force, is determined by the shadow prices
-of the program and therefore by the same latent state. Instrumental variables
-are the classical remedy \citep{Belloni2012,Stock2019,Wooldridge2010}, and
-randomized medium composition, mapped through the model into expected growth,
-yields a simulated instrument, akin to the expected instrument computed over
-counterfactual assignments by \citet{Borusyak2023}. The third problem is that
-the linear program restricts which perturbations make such an instrument
-relevant. A metabolite that does not limit growth has a zero shadow price, and
-by complementary slackness the property that makes it plausibly excludable from
-the growth equation also makes it irrelevant for growth within a regime.
-Instruments built only from such metabolites move the regime but not growth
-given the regime, and the effect is weakly identified even when the
-instruments are valid. General-purpose instrumental-variable learners \citep{Bennett2019,Hartford2017},
-and synthetic instruments constructed from the exposures themselves under sparse
-causation \citep{Tang2026}, do not exploit this structure.
-
-This paper makes four contributions. First, we write the comparison as a
-structural model with endogenous regime switching and latent heterogeneity in
-the uptake bounds of a dFBA program, and prove two identification results.
-Least squares and within-culture regressions are inconsistent, and under drift
-the coverage of the within-culture interval tends to zero as cultures are added.
-When every perturbation acts on a non-limiting substrate and the regime does not
-depend on the latent state, complementary slackness leaves the Jacobian of the
-moment condition with rank at most one for every instrument built from the
-assigned medium, so identification requires a second block of perturbations
-that shifts growth within the regime, with each substrate assigned to a block
-by the model's shadow prices (Section~\ref{s:model}). Second, we propose
- DDML-SIV, which combines instruments simulated from the mechanistic model,
-smoothed by a neural network trained on the simulations alone, with the
-partially linear score of double/debiased machine learning
-\citep{Chernozhukov2018} and cross-fitting by culture. We establish an oracle
-inequality for the network in which simulation error affects constants but not
-rates, so that one simulation per culture suffices, and asymptotic normality of
-the second stage under sampling clustered by culture \citep{Chiang2022}.
-Third, we add Anderson--Rubin sets \citep{Anderson1949} valid under weak
-identification, a Fuller variant (DDML-F) with finite moments, the
-sign-restricted unbiased estimator of \citet{Andrews2017} within one regime,
-and a window-by-window check that can reveal, though not confirm, a
-violation of exclusion (Section~\ref{s:est}). Fourth, we evaluate them in
-Monte Carlo studies, including a design calibrated to a real microplate
-\citep{Franklin2014} and designs in which the model supplies relevance that
-two-stage least squares misses (Section~\ref{s:sim}).
-
-We illustrate the diagnostics and the design calculations with a new
-reconstruction of the halophile \textit{Salinibacter ruber}
-(\textit{S.~ruber}) \citep{Anton2002,Elevi2008} and two microplate
-experiments (Section~\ref{s:app}) that, not designed for two blocks, serve to
-diagnose failures within one regime. On one plate the instrument violates
-exclusion, which the check detects; on the other it is too weak relative to
-the drift of the measurement. We also size a valid future test.
+We address these barriers with four contributions. First, we cast GSMM
+validation as an endogenous regime-switching structural model, distinguish
+the full structural vector $\boldsymbol{\beta}^{\mathrm{full}}$ from the
+causal regime parameter $\boldsymbol{\beta}=(\beta_0,\beta_1)^{\top}$, and
+prove that least squares and drifting within-culture regressions are
+inconsistent, whereas joint identification requires a two-block randomized
+design guided by shadow prices (Section~\ref{s:model}). Second, we propose
+DDML-SIV, combining mechanistic instruments simulated from the model---in
+the spirit of the expected counterfactual instruments of
+\citet{Borusyak2023}, paired with an adaptive-Ridge ReLU surrogate when dFBA
+is costly---with the partially linear score of \citet{Chernozhukov2018}
+cross-fitted by culture \citep{Chiang2022}. We derive
+an $L^2$ oracle inequality showing that simulation noise enters constants
+rather than rates, and prove clustered asymptotic normality
+(Section~\ref{s:est}). Third, we pair DDML-SIV with weak-identification-robust
+Anderson--Rubin sets \citep{Anderson1949}, a known-sign unbiased estimator
+\citep{Andrews2017} within one regime, and a window-by-window exclusion
+check. Fourth, we benchmark against raw-instrument Fuller \citep{Fuller1977}
+and misspecified simulators across factorial, 50-well plasmode
+\citep{Franklin2014}, interior-optimum, and many-perturbation designs
+(Section~\ref{s:sim}), and diagnose two microplates using a curated aerobic
+reconstruction, \gsmm{}, of the extreme halophile
+\textit{Salinibacter ruber} \citep{Anton2002,Elevi2008} (Section~\ref{s:app}).
 
 % =====================================================================
 \section{Model and Identification}
 \label{s:model}
 % =====================================================================
 
+Before developing an estimator, we formalize how metabolic predictions are
+generated from a dynamic flux balance model and why standard validation
+regressions break down under physiological heterogeneity and assay drift. We
+first write down the coupled biological and optical data-generating mechanism,
+then define the constructed instruments and identifying assumptions, and
+finally establish both the failure of naive regressions and the two-block
+design dictated by linear programming duality.
+
 \subsection{Growth predicted by a linear program}
 \label{ss:lp}
 
-We observe $N$ isogenic cultures, indexed by $i$, at times
-$t=1,\ldots,T$. Culture $i$ carries a latent vector
-$\boldsymbol{\eta}_{it}$, with one component for each metabolite $m$, that
-scales its uptake capacity, and we decompose it into a persistent and a
-drifting part,
+We observe $N$ isogenic cultures $i=1,\ldots,N$ across discrete intervals
+$t=1,\ldots,T$. Even under identical inoculation, each culture carries a
+latent physiological state $\boldsymbol{\eta}_{it}$ that scales its effective
+uptake capacity across metabolites $m$---reflecting variation in transporter
+abundance, metabolic reserve, or assay drift:
 \begin{equation}
-    \label{eq:eta}
-    \eta_{im,t}=\eta_{im}+a_{im,t}, \quad a_{im,t}=\phi\,a_{im,t-1}+e_{im,t},
+\label{eq:eta}
+\eta_{im,t}=\eta_{im}+a_{im,t}, \qquad a_{im,t}=\phi\,a_{im,t-1}+e_{im,t},
 \end{equation}
-with $|\phi|<1$, $e_{im,t}$ independent with mean zero, $a_{im,0}$ initialized
-from its stationary distribution so that the marginal law of
-$\boldsymbol{\eta}_{it}$ is time-invariant, and $\eta_{im}$ skew-normal with
-location $\ell_m$, scale $\omega_m>0$ and shape $\varkappa_m$, where
-$\varkappa_m=0$ gives the normal law \citep{Azzalini1996}; its mean and
-variance are given in Web Appendix~A. Given the concentration $M_{m,it}$ of
-metabolite $m$ and the ionic composition $E_{it}$ of the medium, the uptake
-bound is $u_{m,it}=\eta_{im,t}\,w_m(M_{m,it},E_{it})$, with the generalized
-Michaelis--Menten kinetic
+with $|\phi|<1$, independent zero-mean innovations $e_{im,t}$, and skew-normal
+persistent term $\eta_{im}$ with location $\ell_m$, scale $\omega_m>0$, and
+shape $\varkappa_m$ \citep[where $\varkappa_m=0$ is normal;][]{Azzalini1996}
+(Web Appendix~A). Given extracellular substrate concentration $M_{m,it}$ and
+ionic composition $E_{it}$, the uptake bound is
+$u_{m,it}=\eta_{im,t}\,w_m(M_{m,it},E_{it})$, following generalized
+Michaelis--Menten cotransport kinetics
+\citep{Paz2024,Sanders1983,Gunde2018,Oren2002}
 \begin{equation}\label{eq:MM}
-  w_m(M_{m,it},E_{it})
-  = u_{\max,m}\,
-    \frac{M_{m,it}}{K_{M,m}+M_{m,it}}
-    \prod_{k\in\mathcal{E}}
-    \frac{E_{k,it}}{K_{k,m}+E_{k,it}},
+w_m(M_{m,it},E_{it})
+= u_{\max,m}\,\frac{M_{m,it}}{K_{M,m}+M_{m,it}}
+  \prod_{k\in\mathcal{E}}\frac{E_{k,it}}{K_{k,m}+E_{k,it}},
 \end{equation}
-where $u_{\max,m}>0$ is the maximum uptake rate, $K_{M,m}>0$ the
-half-saturation constant, and the product over the ions $k\in\mathcal{E}$
-that act as transport cofactors (e.g.\ Na$^+$, K$^+$), with concentration
-$E_{k,it}$ and affinity $K_{k,m}>0$, describes ion-coupled cotransport
-\citep{Sanders1983,Gunde2018,Oren2002}. With stoichiometric matrix $\mathbf{S}$
-and flux vector $\mathbf{v}$, the predicted specific growth rate is the value
-of the linear program
+where $u_{\max,m}>0$, $K_{M,m}>0$, and $k\in\mathcal{E}$ indexes obligatory
+ionic cofactors (Na$^+$, K$^+$, Mg$^{2+}$) with affinities $K_{k,m}>0$, an
+essential feature of halophilic solute import. With stoichiometric matrix
+$\mathbf{S}$ and flux vector $\mathbf{v}$, predicted specific growth (h$^{-1}$)
+is
 \begin{equation}
 X_{it}=J(\mathbf{u}_{it})
 :=\max_{\mathbf{v}}\bigl\{v_{\mathrm{bio}}:\
@@ -193,275 +174,211 @@ X_{it}=J(\mathbf{u}_{it})
 \mathbf{v}^{\min}(\mathbf{u}_{it})\le\mathbf{v}\le\mathbf{v}^{\max}\bigr\},
 \label{eq:lp}
 \end{equation}
-in which the lower bound of the exchange reaction of $m$ is $-u_{m,it}$.
-In forward dFBA the optimal exchange fluxes deplete the medium and biomass
-grows as $B_{i,t+1}=B_{it}\exp(X_{it}\Delta t)$ (Web Appendix~A); an analyst
-may instead solve~\eqref{eq:lp} along a measured trajectory
-$B_{it}=c\,O_{it}$, so that optical deviations also enter $X_{it}$.
+with exchange lower bounds $-u_{m,it}$, depleting substrates alongside
+$B_{i,t+1}=B_{it}\exp(X_{it}\Delta t)$ (dFBA; Web Appendix~A).
 
-The value function $J$ is concave and piecewise linear in $\mathbf{u}$. By
-strong duality, its derivative with respect to $u_m$, where it exists, is
-the shadow price $\nu_{m,it}\ge0$ of the uptake constraint, positive if $m$
-limits growth and zero otherwise. For a set $\mathcal{L}$ of substrates fixed by
-the design we define the limiting regime indicator
-$I^{+}_{it}=\mathbf{1}\{\max_{m\in\mathcal{L}}\nu_{m,it}>0\}$ and its
-complement $I^{0}_{it}=1-I^{+}_{it}$. Because the bounds depend on
-$\boldsymbol{\eta}_{it}$, the regime is itself a function of the latent state.
-
-Let $O_{it}$ denote the optical density at 600~nm (OD$_{600}$) of culture $i$ at
-time $t$. The observed specific growth rate is
-$Y_{it}=(\log O_{i,t+1}-\log O_{it})/\Delta t$, the counterpart of
-$X_{it}=(\log B_{i,t+1}-\log B_{it})/\Delta t$, and both are in h$^{-1}$. We
-relate them through
+By strong duality, $\partial J/\partial u_m=\nu_{m,it}\ge0$ wherever $J$ is
+differentiable. For a design-fixed substrate set $\mathcal{L}$, define the
+limiting-regime indicator $\mathbf{I}^{+}_{it}=\mathbf{1}\{\max_{m\in\mathcal{L}}
+\nu_{m,it}>0\}$ and $\mathbf{I}^{0}_{it}=1-\mathbf{I}^{+}_{it}$; both depend
+on $\boldsymbol{\eta}_{it}$. Letting $O_{it}$ denote OD$_{600}$ and
+$Y_{it}=(\log O_{i,t+1}-\log O_{it})/\Delta t$ (h$^{-1}$), we specify
 \begin{equation}
-Y_{it}=\beta_0 I^{0}_{it}+\beta_1 X_{it} I^{+}_{it}
+Y_{it}=\beta_0\mathbf{I}^{0}_{it}+\beta_1X_{it}\mathbf{I}^{+}_{it}
 +\mathbf{W}_{it}^{\top}\boldsymbol{\beta}_2+\varepsilon_{it},
 \qquad
 \varepsilon_{it}=g(\boldsymbol{\eta}_{it})+\upsilon_{it},
 \label{eq:structural}
 \end{equation}
-where $\mathbf{W}_{it}$ collects exogenous controls, $\beta_0$ is the baseline
-rate in the non-limiting regime and $\beta_1$ the transmission of the
-predicted rate to observed growth in the limiting regime, so that $\beta_1=1$
-means that observed growth follows the prediction one for one. With one regime
-and one instrument, $\beta_1$ is the Wald ratio of the effects of the
-randomized medium on observed and on predicted growth. We take it common to all
-cultures; otherwise the estimand is a weighted average of culture-level
-transmissions. The function $g$, with $\E[g(\boldsymbol{\eta}_{it})]=0$,
-carries the part of the latent state that affects observed growth directly, and
-$\upsilon_{it}$ is an innovation independent of the latent state.
+where $\mathbf{W}_{it}$ collects exogenous experimental controls with
+coefficients $\boldsymbol{\beta}_2$, $\beta_0$ is baseline growth in the
+non-limiting regime, $\beta_1$ is transmission of predicted growth in the
+limiting regime ($\beta_1=1$ denotes one-for-one agreement),
+$\E[g(\boldsymbol{\eta}_{it})]=0$, and $\upsilon_{it}$ is independent of the
+latent path. Throughout, we distinguish the full structural vector
+$\boldsymbol{\beta}^{\mathrm{full}}=(\beta_0,\beta_1,\boldsymbol{\beta}_2^{\top})^{\top}$
+paired with $\mathbf{R}_{it}=(\mathbf{D}_{it}^{\top},\mathbf{W}_{it}^{\top})^{\top}$
+from the two-dimensional causal parameter of interest
+$\boldsymbol{\beta}=(\beta_0,\beta_1)^{\top}$ obtained once $\mathbf{W}_{it}$
+is partialled out.
 
 \subsection{Notation and assumptions}
 \label{ss:assump}
 
-Let $\mathbf{H}^*_i$ be the medium perturbations assigned to culture $i$ at
-inoculation and $\mathbf{J}_{it}=(\mathbf{H}^*_i,t)$ the inputs of the first
-stage. The two endogenous regressors of Equation~\eqref{eq:structural} are
-$\mathbf{D}_{it}=(I^{0}_{it},X_{it}I^{+}_{it})^{\top}$. Their instruments are
-built from two functions of $\mathbf{J}_{it}$ alone, the probability of the
-limiting regime $p(\mathbf{J}_{it})=\Pr(I^{+}_{it}=1\mid\mathbf{J}_{it})$ and
-the projection of the predicted rate
-$f_0(\mathbf{J}_{it})=\E[X_{it}\mid\mathbf{J}_{it}]$, which give the
-constructed instrument
+To disentangle genuine metabolic response from shared latent physiology and
+optical artefacts, we require experimental variation that moves nutrient
+availability independently of a culture's internal state. This subsection pairs
+such medium perturbations with the conditional expectations predicted by the
+model to form our instrumental variables.
+
+Let $\mathbf{H}^*_i$ be the randomized medium perturbations assigned at
+inoculation and $\mathbf{J}_{it}=(\mathbf{H}^*_i,t)$. The endogenous regressors
+are $\mathbf{D}_{it}=(\mathbf{I}^{0}_{it},X_{it}\mathbf{I}^{+}_{it})^{\top}$.
+From $p(\mathbf{J}_{it})=\Pr(\mathbf{I}^{+}_{it}=1\mid\mathbf{J}_{it})$,
+$f_0(\mathbf{J}_{it})=\E[X_{it}\mid\mathbf{J}_{it}]$, and
+$m^{+}(\mathbf{J}_{it})=\E[X_{it}\mathbf{I}^{+}_{it}\mid\mathbf{J}_{it}]
+=\mu^{+}(\mathbf{J}_{it})\,p(\mathbf{J}_{it})$ with
+$\mu^{+}(\mathbf{J}_{it})=\E[X_{it}\mid\mathbf{J}_{it},\mathbf{I}^{+}_{it}=1]$,
+define the constructed instrument
 \begin{equation}
-\mathbf{Z}_{it}=\bigl\{1-p(\mathbf{J}_{it}),\ f_0(\mathbf{J}_{it})\,
-p(\mathbf{J}_{it})\bigr\}^{\top}.
+\mathbf{Z}_{it}=\bigl\{1-p(\mathbf{J}_{it}),\ m^{+}(\mathbf{J}_{it})\bigr\}^{\top}.
 \label{eq:instrument}
 \end{equation}
-Simulating $m^+(\mathbf{J}_{it})=\E[X_{it}I^+_{it}\mid\mathbf{J}_{it}]$ in
-the second component gives $\E[\mathbf{D}_{it}\mid\mathbf{J}_{it}]$ exactly.
-The regime indicator is instrumented, not conditioned on.
-The controls are removed by the nuisance functions
-$r_Z(\mathbf{W})=\E[\mathbf{Z}_{it}\mid\mathbf{W}_{it}=\mathbf{W}]$,
-$r_D(\mathbf{W})=\E[\mathbf{D}_{it}\mid\mathbf{W}_{it}=\mathbf{W}]$ and
-$r_Y(\mathbf{W})=\E[Y_{it}\mid\mathbf{W}_{it}=\mathbf{W}]$, and a tilde
-denotes the corresponding residual,
-$\tilde{\mathbf{Z}}_{it}=\mathbf{Z}_{it}-r_Z(\mathbf{W}_{it})$,
-$\tilde{\mathbf{D}}_{it}=\mathbf{D}_{it}-r_D(\mathbf{W}_{it})$ and
-$\tilde Y_{it}=Y_{it}-r_Y(\mathbf{W}_{it})$; Section~\ref{s:est} replaces them
-by simulated and cross-fitted estimates.
+When the regime is independent of the latent state, $\mu^{+}(\mathbf{J}_{it})
+=f_0(\mathbf{J}_{it})$ and $m^{+}(\mathbf{J}_{it})=f_0(\mathbf{J}_{it})\,
+p(\mathbf{J}_{it})$. Let $r_Z(\mathbf{W})=\E[\mathbf{Z}\mid\mathbf{W}]$, $r_D(\mathbf{W})=
+\E[\mathbf{D}\mid\mathbf{W}]$, $r_Y(\mathbf{W})=\E[Y\mid\mathbf{W}]$, and
+$\tilde V_{it}=V_{it}-r_V(\mathbf{W}_{it})$ for $V\in\{\mathbf{Z},\mathbf{D},Y\}$.
 
 \begin{assumption}[Sampling]
 \label{a:sampling}
-The culture-level blocks
-$\mathbf{O}_i=\{(Y_{it},\mathbf{D}_{it},\mathbf{J}_{it},\mathbf{W}_{it}):
+Culture blocks $\mathbf{O}_i=\{(Y_{it},\mathbf{D}_{it},\mathbf{J}_{it},\mathbf{W}_{it}):
 t=1,\ldots,T\}$ are independent and identically distributed across $i$, with
-unrestricted dependence within a culture, and $T$ is fixed or grows with $N$.
+unrestricted within-culture dependence; $T$ is fixed or grows with $N$.
 \end{assumption}
 
 \begin{assumption}[Latent structure]
 \label{a:latent}
-The latent state follows Equation~\eqref{eq:eta} with stationary initialization
-and an absolutely continuous law,
-$\varepsilon_{it}=g(\boldsymbol{\eta}_{it})+\upsilon_{it}$ with $g$ twice
-continuously differentiable and $\E[g(\boldsymbol{\eta}_{it})]=0$, and
-$\upsilon_{it}$ has conditional mean zero, finite $4+\delta$ moments and is
-independent of the latent path. The predicted rate is
-$X_{it}=\Psi_t(\boldsymbol{\eta}_{it},\mathbf{h}_{it})$, where $\mathbf{h}_{it}$
-is the history of the medium and $\Psi_t$ is Lipschitz in $\boldsymbol{\eta}$
-uniformly in $(i,t,\mathbf{h})$. Each kinetic factor $w_m(M_m,E)$ is twice
-continuously differentiable in $(M_m,E)$ with bounded derivatives on the
-support of the medium (and the bound $\eta_m w_m$ is linear in $\eta_m$), and
-$\mathbf{R}_{it}=(\mathbf{D}_{it}^{\top},\mathbf{W}_{it}^{\top})^{\top}$ has
-finite $2+\delta$ moments.
+Equation~\eqref{eq:eta} has an absolutely continuous law, $g$ is $C^2$ with
+$\E[g(\boldsymbol{\eta}_{it})]=0$, $\upsilon_{it}$ has conditional mean zero,
+finite $4+\delta$ moments, and is independent of $\boldsymbol{\eta}$. Moreover
+$X_{it}=\Psi_t(\boldsymbol{\eta}_{it},\mathbf{h}_{it})$ is uniformly Lipschitz
+in $\boldsymbol{\eta}$ (verified for LP~\eqref{eq:lp} in Web Appendix~A),
+each bound $\eta_m w_m(M_m)$ is $C^2$ in $\eta_m$ with bounded second
+derivative, and $\mathbf{R}_{it}=(\mathbf{D}_{it}^{\top},\mathbf{W}_{it}^{\top})^{\top}$
+has finite $2+\delta$ moments.
 \end{assumption}
 
 \begin{assumption}[Random assignment and exclusion]
 \label{a:exclusion}
-$\mathbf{H}^*_i$ is independent of the latent path, of $\upsilon_{it}$ and of
-$\mathbf{W}_{it}$, and affects $Y_{it}$ only through growth, so that
-$\E[\varepsilon_{it}\mid\mathbf{J}_{it},\mathbf{W}_{it}]=0$.
+$\mathbf{H}^*_i$ is independent of the latent path, $\upsilon_{it}$, and
+$\mathbf{W}_{it}$, and satisfies $\E[\varepsilon_{it}\mid\mathbf{J}_{it},\mathbf{W}_{it}]=0$.
 \end{assumption}
 
 \begin{assumption}[Relevance]
 \label{a:relevance}
 The time-averaged Jacobian
 $\boldsymbol{\Lambda}=T^{-1}\sum_{t=1}^{T}\E[\tilde{\mathbf{Z}}_{it}\tilde{\mathbf{D}}_{it}^{\top}]$
-(or its limit as $T\to\infty$ when $T$ grows) satisfies
-$\sigma_{\min}(\boldsymbol{\Lambda})\ge c>0$.
+satisfies $\sigma_{\min}(\boldsymbol{\Lambda})\ge c>0$.
 \end{assumption}
-
-Assumption~\ref{a:sampling} makes the culture, not the reading, the unit of
-inference. Assumption~\ref{a:latent} holds for the value function of a linear
-program, which is Lipschitz with constant bounded by the largest shadow price
-and whose kinks have probability zero (Web Appendix~A). Independence in
-Assumption~\ref{a:exclusion} holds by design, also when $X_{it}$ is solved
-along $O_{it}$, provided the instrument uses $\mathbf{H}^*_i$ alone, but
-exclusion fails if a perturbation changes the optical measurement itself
-(Section~\ref{ss:excl}).
-Section~\ref{ss:twoblock} shows what Assumption~\ref{a:relevance} requires of
-the design.
 
 \subsection{Why least squares and within-culture regressions fail}
 \label{ss:fail}
 
-Both regressors of Equation~\eqref{eq:structural} depend on
-$\boldsymbol{\eta}_{it}$, through the uptake bounds and the shadow prices, and
-so does $\varepsilon_{it}$, through $g$; along a measured trajectory an
-optical deviation enters both $X_{it}$ and $Y_{it}$. Let
-$\boldsymbol{\beta}^{\mathrm{full}}=(\beta_0,\beta_1,\boldsymbol{\beta}_2^{\top})^{\top}$,
-$\mathbf{Q}=T^{-1}\sum_{t=1}^{T}\E[\mathbf{R}_{it}\mathbf{R}_{it}^{\top}]$, and
-let a double dot denote the deviation from the culture mean,
-$\ddot V_{it}=V_{it}-T^{-1}\sum_s V_{is}$.
+In routine GSMM validation, investigators either pool readings across cultures
+using ordinary least squares (OLS) or remove culture-level intercepts through
+within-culture fixed-effects (FE) regression. Before turning to instrumental
+variables, it is worth seeing precisely why both practices fail here. Both
+$\mathbf{D}_{it}$ and $\varepsilon_{it}$ depend on $\boldsymbol{\eta}_{it}$
+(or, along a measured trajectory $B_{it}\propto O_{it}$, on shared well-specific
+optical artefacts). Write $\mathbf{Q}=\E[\mathbf{R}_{it}\mathbf{R}_{it}^{\top}]$,
+$\ddot V_{it}=V_{it}-T^{-1}\sum_s V_{is}$, and $\ddot{\mathbf{Q}}=\E[\sum_t
+\ddot{\mathbf{R}}_{it}\ddot{\mathbf{R}}_{it}^{\top}]$.
 
 \begin{proposition}
 \label{prop:bias}
-Under Assumptions~\ref{a:sampling} and~\ref{a:latent}, with $\mathbf{Q}$ and
-$\ddot{\mathbf{Q}}=\E[\sum_t\ddot{\mathbf{R}}_{it}\ddot{\mathbf{R}}_{it}^{\top}]$
-positive definite and $T$ fixed, as $N\to\infty$,
-\begin{align*}
-\hat{\boldsymbol{\beta}}^{\mathrm{OLS}}&\rightarrow_p
-\boldsymbol{\beta}^{\mathrm{full}}
-+\mathbf{Q}^{-1}\Bigl\{T^{-1}\textstyle\sum_{t=1}^{T}
-\E[\mathbf{R}_{it}\,g(\boldsymbol{\eta}_{it})]\Bigr\},\\
-\hat{\boldsymbol{\beta}}^{\mathrm{FE}}&\rightarrow_p
-\boldsymbol{\beta}^{\mathrm{full}}
-+\ddot{\mathbf{Q}}^{-1}\E\Bigl[\textstyle\sum_{t=1}^{T}\ddot{\mathbf{R}}_{it}\,
+Under Assumptions~\ref{a:sampling} and~\ref{a:latent}, with $\mathbf{Q},\ddot{\mathbf{Q}}$
+positive definite and $T$ fixed, as $N\to\infty$, the full-regression
+estimators for $\boldsymbol{\beta}^{\mathrm{full}}=(\beta_0,\beta_1,\boldsymbol{\beta}_2^{\top})^{\top}$
+satisfy
+\[
+\hat{\boldsymbol{\beta}}^{\mathrm{OLS}}\rightarrow_p\boldsymbol{\beta}^{\mathrm{full}}
++\mathbf{Q}^{-1}\E[\mathbf{R}_{it}g(\boldsymbol{\eta}_{it})],\qquad
+\hat{\boldsymbol{\beta}}^{\mathrm{FE}}\rightarrow_p\boldsymbol{\beta}^{\mathrm{full}}
++\ddot{\mathbf{Q}}^{-1}\E\Bigl[\textstyle\sum_t\ddot{\mathbf{R}}_{it}
 \ddot g(\boldsymbol{\eta}_{it})\Bigr].
-\end{align*}
-The within-culture limit equals $\boldsymbol{\beta}^{\mathrm{full}}$ if the
-latent state is constant within cultures, $\mathbf{a}_{it}\equiv\mathbf{0}$.
-If it drifts and the bias is non-zero, the bias does not depend on $N$ while
-the cluster-robust standard error is of order $N^{-1/2}$, so the coverage of
-the within-culture Wald interval tends to zero.
+\]
+Thus $\hat{\boldsymbol{\beta}}^{\mathrm{FE}}$ is consistent for
+$\boldsymbol{\beta}^{\mathrm{full}}$ if $\mathbf{a}_{it}\equiv\mathbf{0}$;
+under drift with non-zero bias, its cluster-robust Wald coverage tends to zero
+as $N\to\infty$.
 \end{proposition}
 
-The proof and a first-order expression of the bias are in Web Appendix~B;
-more cultures make the wrong answer more confident. Two-stage least squares
-(2SLS) repairs the bias under Assumptions~\ref{a:exclusion}
-and~\ref{a:relevance}, but it is non-Gaussian when the instruments are weak
-\citep{Staiger1997} and inconsistent when their number grows with $N$
-\citep{Bekker1994}.
+Practically, adding replicate cultures under drift shrinks standard errors at
+rate $N^{-1/2}$ without moving the asymptotic bias, yielding progressively
+tighter intervals around the wrong slope. While 2SLS removes this asymptotic
+bias under Assumptions~\ref{a:exclusion} and~\ref{a:relevance}, it suffers
+heavy bias and size distortion under weak or many instruments
+\citep{Staiger1997,Bekker1994}.
 
 \subsection{Complementary slackness and the two-block design}
 \label{ss:twoblock}
 
-Random assignment delivers exclusion but not relevance: the two regressors
-must move in two independent directions, and the linear program restricts which
-perturbations can do so.
+Randomizing the growth medium removes confounding by ensuring exclusion, yet
+experimental randomization alone does not guarantee that both parameters of
+$(\beta_0,\beta_1)$ are identified. The linear program itself restricts which
+nutrient perturbations shift growth within a regime versus which ones merely
+trigger a switch between regimes, as the next proposition formalizes.
 
 \begin{proposition}
 \label{prop:twoblock}
-Let a perturbation $H_m$ change only the supply of a metabolite $m$ with
-$\nu_{m,it}=0$, at a point where $J$ is differentiable. Then, for a fixed
-latent state, $X_{it}$ does not change locally with $H_m$ within the regime
-($\partial X_{it}/\partial H_m=0$). Suppose, in addition, that every component
-of $\mathbf{H}^*$ is of this kind, that the regime depends on the assigned
-medium and on time but not on the latent state, so that
-$\Pr(I^{+}_{it}=1\mid\mathbf{J}_{it},\mathbf{W}_{it})=p(\mathbf{J}_{it})$, and
-that the mean predicted rate in the limiting regime,
-$\mu^{+}=\E[X_{it}\mid\mathbf{J}_{it},\mathbf{W}_{it},I^{+}_{it}=1]$, is a
-constant, depending neither on the assigned medium nor on time or the controls.
-Then
-$\E[\mathbf{D}_{it}\mid\mathbf{J}_{it},\mathbf{W}_{it}]
-=\{1-p(\mathbf{J}_{it}),\,\mu^{+}p(\mathbf{J}_{it})\}^{\top}$, and for every
-instrument that is a function of $\mathbf{J}_{it}$, not only that of
-Equation~\eqref{eq:instrument}, the Jacobian $\boldsymbol{\Lambda}$ of
-Assumption~\ref{a:relevance} has rank at most one.
+At any differentiable point of $J$, perturbing a metabolite $m$ with
+$\nu_{m,it}=0$ leaves $X_{it}$ unchanged within a regime for fixed
+$\boldsymbol{\eta}_{it}$. If every component of $\mathbf{H}^*$ acts only on
+such substrates, $\Pr(\mathbf{I}^{+}_{it}=1\mid\mathbf{J}_{it},\mathbf{W}_{it})
+=p(\mathbf{J}_{it})$, and $\mu^{+}=\E[X_{it}\mid\mathbf{J}_{it},\mathbf{W}_{it},
+\mathbf{I}^{+}_{it}=1]$ is constant, then
+$\E[\mathbf{D}_{it}\mid\mathbf{J}_{it},\mathbf{W}_{it}]=\{1-p(\mathbf{J}_{it}),\,
+\mu^{+}p(\mathbf{J}_{it})\}^{\top}$ and $\boldsymbol{\Lambda}$ has rank at
+most one for every instrument depending on $\mathbf{J}_{it}$.
 \end{proposition}
 
-The first statement is complementary slackness, since
-$\partial J/\partial u_m=\nu_m$. For the second, both regressors then move with
-the assigned medium only through the regime probability, so
-$\boldsymbol{\Lambda}=T^{-1}\sum_t\E[\tilde{\mathbf{Z}}_{it}\,p(\mathbf{J}_{it})]
-\,(-1,\ \mu^{+})$, an outer product (Web Appendix~B). When the regime depends
-on the latent state, or growth has a time profile, $\mu^{+}$ varies with
-$\mathbf{J}_{it}$ and $\boldsymbol{\Lambda}$ is not exactly singular, but its
-smallest singular value then rests on selection and timing rather than on
-designed variation.
-
-The remedy is a \emph{two-block design}. Let the model, solved along the
-planned medium and reading window, split the substrates into those with a
-positive shadow price and those with a zero one. A growth-shifting block
-$\mathbf{H}^{(X)}$ perturbs substrates of the first kind, which move $X_{it}$
-within the regime since $\partial J/\partial u_m=\nu_m>0$, and a
-regime-shifting block $\mathbf{H}^{(R)}$ perturbs substrates of the second kind;
-both are assigned at random, once per culture, with values that differ across
-cultures. Let $\mu^+(\mathbf{J}_{it})=\E[X_{it}\mid\mathbf{J}_{it},I^+_{it}=1]$.
-Under the premises of Proposition~\ref{prop:twoblock} on the regime,
-$\E[\mathbf{D}_{it}\mid\mathbf{J}_{it},\mathbf{W}_{it}]
-=\{1-p(\mathbf{J}_{it}),\,\mu^{+}(\mathbf{J}_{it})\,p(\mathbf{J}_{it})\}^{\top}$.
-Suppose $p$ depends on the medium only through $\mathbf{H}^{(R)}$ and both
-$f_0$ and $\mu^+$ depend on the medium only through $\mathbf{H}^{(X)}$ (in the
-special case where $X_{it}$ is mean-independent of $I^+_{it}$ given
-$\mathbf{J}_{it}$, $f_0=\mu^+$ and
-$\mathbf{Z}_{it}=\E[\mathbf{D}_{it}\mid\mathbf{J}_{it},\mathbf{W}_{it}]$).
-Then $\boldsymbol{\Lambda}
-=T^{-1}\sum_{t=1}^{T}\E[\mathrm{Cov}\{(1-p,\ f_0p)^{\top},\,
-(1-p,\ \mu^+p)^{\top}\mid\mathbf{W}_{it}\}]$, which has rank two whenever $p$
-and $\mu^+$ vary non-degenerately given $\mathbf{W}_{it}$ across the
-independent blocks $\mathbf{H}^{(R)}$ and $\mathbf{H}^{(X)}$. With the growth-shifting block alone, $p$ is constant and only
-$\beta_1$ is identified; with the regime-shifting block alone, neither is
-(Section~\ref{ss:factorial}).
+Even when latent regime selection or time trends keep $\boldsymbol{\Lambda}$
+formally rank two, identification rests on selection rather than experimental
+variation (Web Appendix~B). Biologically, the linear program's dual tells the
+experimentalist how to partition medium manipulations: a \emph{two-block
+design} uses shadow prices to assign limiting bottleneck substrates
+($\nu_m>0$) to a growth-shifting block $\mathbf{H}^{(X)}$ and non-limiting
+substrates ($\nu_m=0$) to a regime-shifting block $\mathbf{H}^{(R)}$. Under
+the premises of Proposition~\ref{prop:twoblock} on the regime, with independent
+blocks where $p$ depends only on $\mathbf{H}^{(R)}$ and $\mu^{+}$ depends only
+on $\mathbf{H}^{(X)}$, $\mathbf{Z}=\E[\mathbf{D}\mid\mathbf{J},\mathbf{W}]$
+and $\boldsymbol{\Lambda}=\mathrm{Cov}(1-p,\,\mu^{+}p)$ attains rank two unless
+$\mu^{+}$ is constant; with $\mathbf{H}^{(X)}$ alone, $p$ is constant, so
+$\beta_1$ is identified only within the single-regime model; with
+$\mathbf{H}^{(R)}$ alone, neither is.
 
 % =====================================================================
 \section{Estimation and Inference}
 \label{s:est}
 % =====================================================================
 
-\subsection{Simulated instruments}
+Having established when the metabolic response $(\beta_0,\beta_1)$ is
+identifiable in principle, we now turn the mechanistic model into an
+operational estimation and inference procedure. The strategy proceeds in three
+steps: we first approximate the infeasible population instruments via dFBA
+simulations (and smooth them when needed), then plug them into a
+culture-cross-fitted orthogonal score, and finally construct intervals that
+remain trustworthy even when instruments are weak or restricted to one regime.
+
+\subsection{Simulated instruments and first-stage surrogate}
 \label{ss:siv}
 
-For each culture, $S$ trajectories are propagated through the dFBA model from
-the assigned medium alone, with the latent state drawn from its calibrated
-distribution and without using any outcome $O_{it}$ of the culture. The
-averaged simulated instrument is
-$\widehat X^{\mathrm{cond}}_{it}=S^{-1}\sum_{s=1}^{S}X^{(s)}_{it}$, and it
-converges almost surely to $f_0(\mathbf{J}_{it})=\E[X_{it}\mid\mathbf{J}_{it}]$
-as $S\to\infty$. The same draws give simulated versions of $p$ and of
-$m^{+}$, which avoid fitting $p$ when perturbations are many relative to $N$.
-Controls constant within a culture,
-such as well position, never enter the instrument, since with few cultures they
-would correlate by chance with the persistent latent state.
+For each culture, $S$ dFBA trajectories are simulated from the assigned medium
+alone using fresh draws of $\boldsymbol{\eta}_{it}$, never using culture
+outcomes or culture-constant controls. Averaging gives
+$\widehat X^{\mathrm{cond}}_{it}=S^{-1}\sum_{s=1}^{S}X^{(s)}_{it}$ and,
+analogously, $\hat p^{\mathrm{cond}}_{it}$ and $\hat m^{\mathrm{cond}}_{it}
+=S^{-1}\sum_s X^{(s)}_{it}\mathbf{I}^{+(s)}_{it}$ (or a logistic fit for
+$p$).
 
 \begin{assumption}[Simulation error]
 \label{a:sim}
-$\widehat X^{\mathrm{cond}}_{it}=f_0(\mathbf{J}_{it})+\xi_{it}$, where
-$\E[\xi_{it}\mid\mathbf{J}_{it}]=0$, each draw $X^{(s)}_{it}$ has conditional
+$\widehat X^{\mathrm{cond}}_{it}=f_0(\mathbf{J}_{it})+\xi_{it}$ with
+$\E[\xi_{it}\mid\mathbf{J}_{it},\mathbf{W}_{it}]=0$, each draw has conditional
 variance at most $\sigma^2_{\max}$, $\xi_{it}$ is sub-Gaussian with parameter
-$\sigma_S^2=C_0\sigma^2_{\max}/S$, the vectors $(\xi_{i1},\ldots,\xi_{iT})$
-are independent across cultures, and $\xi_{it}$ is independent of
-$(X_{it},\varepsilon_{it},\mathbf{W}_{it})$ given $\mathbf{J}_{it}$.
+$\sigma_S^2=C_0\sigma^2_{\max}/S$, $(\xi_{i1},\ldots,\xi_{iT})$ are
+independent across $i$, and
+$\xi_{it}\perp(X_{it},\varepsilon_{it})\mid(\mathbf{J}_{it},\mathbf{W}_{it})$.
 \end{assumption}
 
-This independence holds because the simulations use fresh latent draws, never
-the culture's measurements or controls.
-
-\subsection{The learned first stage}
-\label{ss:first}
-
-The simulated instrument is smoothed across conditions by a feedforward ReLU
-network $\mathcal{F}_{\boldsymbol{\theta}}$, fitted to
-$\widehat X^{\mathrm{cond}}_{it}$ and never to $X_{it}$ or $Y_{it}$. It
-interpolates when the simulator can only be run on a design set (Web
-Appendix~D), and, since it sees only $\mathbf{J}_{it}$, it averages out the
-simulation error that a culture's readings share, so that a few simulations
-per culture suffice (Theorem~\ref{thm:first}; Section~\ref{ss:factorial}).
-The network belongs to the class $\mathcal{G}_\sigma(L,M,B)$
-of networks of depth $L$, width $M$ and parameters bounded by $B$
-\citep{Yarotsky2017}. Let $n$ be the number of training cultures and
-$\mathbb{E}_n$ the empirical mean over their readings. It is fitted
-by penalized empirical risk minimization (ERM),
+When the mechanistic model is fast to evaluate on assigned media,
+$\widehat X^{\mathrm{cond}}_{it}$ enters $\mathbf{Z}_{it}$ directly. When
+dFBA is costly over high-dimensional continuous designs, we train a feedforward
+ReLU surrogate $\mathcal{F}_{\boldsymbol{\theta}}\in\mathcal{G}_\sigma(L,M,B)$
+\citep{Yarotsky2017} on $n$ simulated design media
+$(\mathbf{J}_{it},\widehat X^{\mathrm{cond}}_{it})$ via penalized empirical risk
+minimization (ERM):
 \begin{equation}
 \widehat{\boldsymbol{\theta}}
 =\arg\min_{\|\boldsymbol{\theta}\|_\infty\le B}
@@ -470,101 +387,80 @@ by penalized empirical risk minimization (ERM),
 +\frac{\lambda_n}{n}\,\|\boldsymbol{\Upsilon}^{\top}\boldsymbol{\theta}\|_2^2\Bigr\},
 \label{eq:erm}
 \end{equation}
-with an adaptive ridge scaling
-$\boldsymbol{\Upsilon}=\mathrm{diag}\{(\tilde\gamma_j/\Gamma_j)^{1/2}\}$, where
-$\Gamma_j=\mathbb{E}_n[\{\partial_{\theta_j}\mathcal{F}_{\boldsymbol{\theta}}(\mathbf{J}_{it})\}^2
-\{\widehat X^{\mathrm{cond}}_{it}-\mathcal{F}_{\boldsymbol{\theta}}(\mathbf{J}_{it})\}^2]$
-is recomputed at every step and $\tilde\gamma_j$ is the same quantity at a
-pilot fit on $\tilde n$ held-out cultures of the fold (derivatives by
-automatic differentiation; Web Appendix~A). The level
-$\lambda_n\asymp c\{2n\log(2q/(\alpha\sqrt{2\pi}))\}^{1/2}$ with $c>1$, where
-$q$ is the number of network parameters, is calibrated by a self-normalized
-moderate-deviation argument \citep{Jing2003} so that the penalty exceeds the
-normalized noise gradient with probability at least $1-\alpha-o(1)$ (Web
-Appendix~A). The width grows as $M\asymp n^{\varsigma}$, training stops
-early, and a linear projection on $\mathbf{J}_{it}$ replaces the network when
-it validates better; both are functions of $\mathbf{J}_{it}$ only, so the
-choice does not affect the second stage. The regime probability is estimated
-by logistic regression or simulated.
+where $\boldsymbol{\Upsilon}=\mathrm{diag}\{(\tilde\gamma_j/\Gamma_j)^{1/2}\}$
+balances a held-out pilot gradient variance $\tilde\gamma_j$ against the
+current step's $\Gamma_j$, $\lambda_n\asymp c\{2n\log(2q/\alpha\sqrt{2\pi})\}^{1/2}$
+($c>1$, $q$ parameters) via self-normalized moderate deviations \citep{Jing2003},
+and a linear ridge fallback is selected if validation MSE is lower (Web
+Appendix~A). Emulating $f_0$ over synthetic design media avoids
+overfitting when culture counts $N$ are small.
 
-\begin{assumption}[Target and network class]
+\begin{assumption}[Network class]
 \label{a:network}
-(i) $|f_0|\le C_f$, and the networks are truncated at a level $C_F\ge C_f$, so
-that $\|\mathcal{F}_{\boldsymbol{\theta}}\|_\infty\le C_F$ for every
-$\boldsymbol{\theta}$ with $\|\boldsymbol{\theta}\|_\infty\le B$.
-(ii) The depth $L$ is fixed and the width satisfies $M\asymp n^{\varsigma}$
-with $0<\varsigma<1/2$, so that the pseudo-dimension of
-$\mathcal{G}_\sigma(L,M,B)$ is $d\asymp LM^2\log M$ up to constants that
-depend on $L$.
-(iii) Let $f^*=\mathcal{F}_{\boldsymbol{\theta}^*}$ be a best
-$L^2(\mathbb{P})$ approximation to $f_0$ in $\mathcal{G}_\sigma(L,M,B)$, with
-approximation error $a_n=\|f^*-f_0\|_{L^2(\mathbb{P})}$, and let
-$R_n=(\lambda_n/n)\|\boldsymbol{\Upsilon}(\boldsymbol{\theta}^*)^{\top}\boldsymbol{\theta}^*\|_2^2$.
-With probability tending to one, $R_n\le C_3^2\log M/n$.
+(i) $|f_0|\le C_f\le C_F$ and $\|\mathcal{F}_{\boldsymbol{\theta}}\|_\infty\le C_F$;
+(ii) depth $L$ is fixed, width $M\asymp n^\varsigma$ ($0<\varsigma<1/2$),
+and pseudo-dimension $d\asymp LM^2\log M$; (iii) at a best $L^2(\mathbb{P})$
+approximation $f^*=\mathcal{F}_{\boldsymbol{\theta}^*}$ with error
+$a_n=\|f^*-f_0\|_{L^2(\mathbb{P})}$,
+$(\lambda_n/n)\|\boldsymbol{\Upsilon}^{\top}\boldsymbol{\theta}^*\|_2^2\le C_3^2\log M/n$
+with probability tending to one.
 \end{assumption}
 
 \begin{theorem}
 \label{thm:first}
-Under Assumptions~\ref{a:sampling}, \ref{a:sim} and~\ref{a:network}(i)--(ii),
-with $n$ the number of training cultures, there are constants $C,C_1$ that do
-not depend on $n$ or $S$ such that, for $n$ large enough, the penalized ERM
-solution $\hat f=\mathcal{F}_{\widehat{\boldsymbol{\theta}}}$ of
-Equation~\eqref{eq:erm} satisfies, with probability at least
-$1-\vartheta-\alpha-o(1)$,
+Under Assumptions~\ref{a:sampling}, \ref{a:sim}, and~\ref{a:network}, for $n$
+large enough, $\hat f=\mathcal{F}_{\widehat{\boldsymbol{\theta}}}$ from~\eqref{eq:erm}
+satisfies, with probability at least $1-\vartheta-\alpha-o(1)$,
 \[
 \|\hat f-f_0\|_{L^2(\mathbb{P})}\le C\Bigl[a_n
 +C_1\,(C_F+\sigma_S)\Bigl\{\frac{d\log(n/\vartheta)}{n}\Bigr\}^{1/2}
-+R_n^{1/2}\Bigr],
++C_3\Bigl(\frac{\log M}{n}\Bigr)^{1/2}\Bigr],
 \]
-with $\sigma_S^2=C_0\sigma^2_{\max}/S$. Under Assumption~\ref{a:network}(iii),
-$R_n^{1/2}\le C_3(\log M/n)^{1/2}$; if in addition $\varsigma<1/4$ and
-$a_n=o(n^{-1/4})$, then $\|\hat f-f_0\|_{L^2(\mathbb{P})}=o_p(n^{-1/4})$ for
-any fixed $S\ge1$.
+with $C,C_1$ independent of $(n,S)$ and $\sigma_S^2=C_0\sigma^2_{\max}/S$.
+If $\varsigma<1/4$ and $a_n=o(n^{-1/4})$, then
+$\|\hat f-f_0\|_{L^2(\mathbb{P})}=o_p(n^{-1/4})$ for any fixed $S\ge1$.
 \end{theorem}
 
-The three terms are the approximation error
-\citep{Farrell2021,Schmidt2020,Yarotsky2017}, the estimation error and the
-regularization error. Assumption~\ref{a:network}(iii) is a strong norm
-condition on $\boldsymbol{\theta}^*$ (Web Appendix~A, Lemma~A.3); when it
-fails, as at fixed nonzero $\|\boldsymbol{\theta}^*\|_2$, the bound with
-$R_n^{1/2}=O\{(\log q/n)^{1/4}\}$ still holds. Simulation error acts as noise
-in the response, so $S$ affects constants, not rates (Web Appendix~B). The
-rate $o_p(n^{-1/4})$ suffices for Assumption~\ref{a:rates} but is not
-necessary, since the instrument's error multiplies a residual of conditional
-mean zero.
+Because simulation error enters linearly as target noise, $S$ affects constants
+rather than rates \citep[Web Appendix~B;][]{Farrell2021,Schmidt2020}. Smoothing
+$\widehat X^{\mathrm{cond}}_{it}$ across $\mathbf{J}_{it}$ through~\eqref{eq:erm}
+averages out finite-$S$ simulation error $\xi_{it}$ while preserving nonlinear
+experimental signal. Condition~(iii) of Assumption~\ref{a:network} is substantive
+rather than automatic from calibrating $\lambda_n$, requiring
+$(\lambda_n/n)\|\boldsymbol{\Upsilon}^{\top}\boldsymbol{\theta}^*\|_2^2\le C_3^2\log M/n$.
+When it fails, $C_3(\log M/n)^{1/2}$ in Theorem~\ref{thm:first} is replaced by
+$\sqrt{2}R_n^{1/2}$ with $R_n=(\lambda_n/n)\|\boldsymbol{\Upsilon}(\boldsymbol{\theta}^*)^{\top}\boldsymbol{\theta}^*\|_2^2$,
+which is $o(n^{-1/4})$ if and only if
+$(\log M)^{1/4}\|\boldsymbol{\Upsilon}(\boldsymbol{\theta}^*)^{\top}\boldsymbol{\theta}^*\|_2\to 0$
+(Web Appendix~A).
 
-
-\subsection{The DDML-SIV and Fuller estimators}
+\subsection{The DDML-SIV estimator}
 \label{ss:ddml}
 
-With observed data $\mathbf{O}$, the instrument of Equation~\eqref{eq:instrument}
-and the nuisance functions $\boldsymbol{\chi}=(f_0,p,r_Z,r_D,r_Y)$ of
-Section~\ref{ss:assump}, we use the partially linear instrumental-variable score
-\citep[Section 4.2]{Chernozhukov2018}
+With simulated or smoothed instruments in hand from the first stage, we now
+estimate the causal regime parameters while flexibly removing exogenous plate
+and time controls $\mathbf{W}_{it}$. Partialling out $\mathbf{W}_{it}$ removes
+$\boldsymbol{\beta}_2$ from $\boldsymbol{\beta}^{\mathrm{full}}$, targeting the
+two-dimensional causal parameter $\boldsymbol{\beta}=(\beta_0,\beta_1)^{\top}$
+directly via the Neyman-orthogonal partially linear score
+\citep{Chernozhukov2018}
 \begin{equation}
 \varphi(\mathbf{O};\boldsymbol{\beta},\boldsymbol{\chi})
 =\{\mathbf{Z}-r_Z(\mathbf{W})\}
-\{Y-r_Y(\mathbf{W})-(\mathbf{D}-r_D(\mathbf{W}))^{\top}\boldsymbol{\beta}\},
+\{Y-r_Y(\mathbf{W})-(\mathbf{D}-r_D(\mathbf{W}))^{\top}\boldsymbol{\beta}\}.
 \label{eq:score}
 \end{equation}
-with $\boldsymbol{\beta}=(\beta_0,\beta_1)^{\top}$, which is Neyman orthogonal,
-so first-order nuisance errors do not bias the estimate. Cross-fitting
-partitions \emph{cultures}, not readings, into $K$ folds $\mathcal{I}_k$,
-since the latent state persists within a culture. For $i\in\mathcal{I}_k$
-the residuals are replaced by counterparts trained outside $\mathcal{I}_k$,
-$\check{\mathbf{Z}}_{it}=\hat{\mathbf{Z}}^{-k}_{it}
--\hat r_Z^{-k}(\mathbf{W}_{it})$,
-$\check{\mathbf{D}}_{it}=\mathbf{D}_{it}-\hat r_D^{-k}(\mathbf{W}_{it})$ and
-$\check Y_{it}=Y_{it}-\hat r_Y^{-k}(\mathbf{W}_{it})$, where
-$\hat{\mathbf{Z}}^{-k}_{it}$ uses the learned first stage and fitted regime
-probability, and the $\hat r^{-k}$ are ridge regressions on $\mathbf{W}_{it}$
-and a quadratic time trend (Web Appendix~F).
+Because a culture's persistent physiological state ties together all of its
+time points, observation-level cross-validation would leak $\boldsymbol{\eta}_i$
+into the nuisance fits; we therefore partition \emph{cultures} into $K$ folds
+$\mathcal{I}_k$. For $i\in\mathcal{I}_k$, set
+$\check{\mathbf{Z}}_{it}=\hat{\mathbf{Z}}^{-k}_{it}-\hat r_Z^{-k}(\mathbf{W}_{it})$,
+$\check{\mathbf{D}}_{it}=\mathbf{D}_{it}-\hat r_D^{-k}(\mathbf{W}_{it})$, and
+$\check Y_{it}=Y_{it}-\hat r_Y^{-k}(\mathbf{W}_{it})$.
 
 \begin{definition}[DDML-SIV]
 \label{d:ddml}
-The DDML-SIV estimator solves the cross-fitted moment equation
-$\sum_{i,t}\check{\mathbf{Z}}_{it}(\check Y_{it}-\check{\mathbf{D}}_{it}^{\top}
-\boldsymbol{\beta})=\mathbf{0}$, that is,
+The DDML-SIV estimator is
 \begin{equation}
 \hat{\boldsymbol{\beta}}
 =\Bigl(\sum_{i=1}^{N}\sum_{t=1}^{T}\check{\mathbf{Z}}_{it}\check{\mathbf{D}}_{it}^{\top}\Bigr)^{-1}
@@ -573,48 +469,26 @@ $\sum_{i,t}\check{\mathbf{Z}}_{it}(\check Y_{it}-\check{\mathbf{D}}_{it}^{\top}
 \end{equation}
 \end{definition}
 
-Let $\bar{\mathbf{Z}}_{it}$ denote the instrument evaluated at the probability
-limits of the first-stage estimators,
-$\bar r_Z(\mathbf{W})=\E[\bar{\mathbf{Z}}_{it}\mid\mathbf{W}_{it}=\mathbf{W}]$,
-$\tilde{\mathbf{Z}}^{\circ}_{it}=\bar{\mathbf{Z}}_{it}-\bar r_Z(\mathbf{W}_{it})$,
-$\bar{\boldsymbol{\Lambda}}=T^{-1}\sum_{t=1}^{T}
-\E[\tilde{\mathbf{Z}}^{\circ}_{it}\tilde{\mathbf{D}}_{it}^{\top}]$ (or its
-limit if $T\to\infty$) and
-$\bar{\boldsymbol{\psi}}_i=T^{-1}\sum_{t=1}^{T}\tilde{\mathbf{Z}}^{\circ}_{it}\varepsilon_{it}$.
-When the first stage is consistent, as under Theorem~\ref{thm:first} (or direct
-simulation) with correctly specified $p$, $\bar{\mathbf{Z}}=\mathbf{Z}$,
-$\bar r_Z=r_Z$ and $\bar{\boldsymbol{\Lambda}}=\boldsymbol{\Lambda}$;
-otherwise Assumption~\ref{a:relevance} is required of $\bar{\boldsymbol{\Lambda}}$.
-For a sequence of functions $h_t$, write
-$\|h\|_{L^2,T}=\bigl(T^{-1}\sum_{t=1}^{T}\E\|h_t\|_2^2\bigr)^{1/2}$.
+Let $\bar{\mathbf{Z}}_{it}$ be the instrument at first-stage limits,
+$\tilde{\mathbf{Z}}^{\circ}_{it}=\bar{\mathbf{Z}}_{it}-\E[\bar{\mathbf{Z}}_{it}\mid\mathbf{W}_{it}]$,
+$\bar{\boldsymbol{\Lambda}}=T^{-1}\sum_{t=1}^{T}\E[\tilde{\mathbf{Z}}^{\circ}_{it}\tilde{\mathbf{D}}_{it}^{\top}]$,
+and $\bar{\boldsymbol{\psi}}_i=T^{-1}\sum_t\tilde{\mathbf{Z}}^{\circ}_{it}\varepsilon_{it}$.
 
 \begin{assumption}[Moments and nuisance rates]
 \label{a:rates}
-(i) For some $\delta>0$,
-$\sup_t\E\|\bar{\mathbf{Z}}_{it}\|_2^{4+\delta}$,
-$\sup_t\E\|\mathbf{D}_{it}\|_2^{4+\delta}$ and
-$\sup_t\E|Y_{it}|^{4+\delta}$ are finite, and
-$\boldsymbol{\Sigma}=\E[\bar{\boldsymbol{\psi}}_i\bar{\boldsymbol{\psi}}_i^{\top}]$
-(or its limit if $T\to\infty$) satisfies $\lambda_{\min}(\boldsymbol{\Sigma})\ge c>0$.
-(ii) For each fold $k$, the time-averaged $L^2$ errors
-$\|\hat{\mathbf{Z}}^{-k}-\bar{\mathbf{Z}}\|_{L^2,T}$,
-$\|\hat r_Z^{-k}-\bar r_Z\|_{L^2,T}$,
-$\|\hat r_D^{-k}-r_D\|_{L^2,T}$ and
-$\|\hat r_Y^{-k}-r_Y\|_{L^2,T}$ are $o_p(1)$, and
-\[
-\bigl(\|\hat{\mathbf{Z}}^{-k}-\bar{\mathbf{Z}}\|_{L^2,T}
-+\|\hat r_Z^{-k}-\bar r_Z\|_{L^2,T}\bigr)
-\bigl(\|\hat r_Y^{-k}-r_Y\|_{L^2,T}
-+\|\hat r_D^{-k}-r_D\|_{L^2,T}\bigr)=o_p(N^{-1/2}).
-\]
-(iii) $K$ is fixed, the folds partition cultures, and each fold contains a
-number of cultures of order $N/K$.
+(i) $\bar{\mathbf{Z}}_{it},\mathbf{D}_{it},Y_{it}$ have finite $4+\delta$
+moments and $\boldsymbol{\Sigma}=\E[\bar{\boldsymbol{\psi}}_i\bar{\boldsymbol{\psi}}_i^{\top}]$
+satisfies $\lambda_{\min}(\boldsymbol{\Sigma})\ge c>0$; (ii) per-fold $L^2$
+errors of $(\hat{\mathbf{Z}}^{-k},\hat r_Z^{-k},\hat r_D^{-k},\hat r_Y^{-k})$
+are $o_p(1)$ with
+$\bigl(\|\hat{\mathbf{Z}}^{-k}-\bar{\mathbf{Z}}\|_{L^2}+\|\hat r_Z^{-k}-r_Z\|_{L^2}\bigr)
+\bigl(\|\hat r_Y^{-k}-r_Y\|_{L^2}+\|\hat r_D^{-k}-r_D\|_{L^2}\bigr)=o_p(N^{-1/2})$;
+(iii) $K$ is fixed and culture folds have size $O(N/K)$.
 \end{assumption}
 
 \begin{theorem}
 \label{thm:ddml}
-Under Assumptions~\ref{a:sampling}--\ref{a:rates}, as $N\to\infty$ with $T$
-fixed or growing and $S$ fixed or growing,
+Under Assumptions~\ref{a:sampling}--\ref{a:rates}, as $N\to\infty$,
 \[
 \sqrt{N}(\hat{\boldsymbol{\beta}}-\boldsymbol{\beta})
 =\bar{\boldsymbol{\Lambda}}^{-1}N^{-1/2}\sum_{i=1}^{N}\bar{\boldsymbol{\psi}}_i+o_p(1)
@@ -622,810 +496,461 @@ fixed or growing and $S$ fixed or growing,
 \mathcal{N}\bigl(\mathbf{0},\,
 \bar{\boldsymbol{\Lambda}}^{-1}\boldsymbol{\Sigma}\bar{\boldsymbol{\Lambda}}^{-\top}\bigr),
 \]
-and $\bar{\boldsymbol{\Lambda}}$ and $\boldsymbol{\Sigma}$ are consistently
-estimated by their sample analogues in the cross-fitted residuals
-$\check{\mathbf{Z}}_{it}$, $\check{\mathbf{D}}_{it}$ and $\check Y_{it}$, the
-latter clustered by culture.
+with $\bar{\boldsymbol{\Lambda}}$ and $\boldsymbol{\Sigma}$ consistently
+estimated using cross-fitted residuals clustered by culture.
 \end{theorem}
 
-The proof is in Web Appendix~B. The relevant sample size is the number of
-cultures, and since $X_{it}$ enters as data the kinks of $J$ at regime switches
-do not affect the result. A misspecified first stage changes the strength of
-the instrument, not the validity of the moment condition. Compressing $K$
-raw perturbations into two simulated instruments uses no degrees of freedom
-of the culture sample, so DDML-SIV avoids the $O(K/N)$ many-instrument bias of
-2SLS \citep{Bekker1994}. Orthogonality buys no efficiency or protection
-against non-identification, and an exactly identified estimator has no finite
-moments \citep{Kinal1980}, so we summarize it by medians. The over-identified
-variant DDML-F is the Fuller(1) estimator on the cross-fitted functions
-$\{1-\hat p,\hat p,\hat f,\hat f\hat p,\hat f(1-\hat p)\}$, which span three
-directions (Web Appendix~A); its instrument dimension stays fixed and its
-moments are finite \citep{Fuller1977}.
+Here $N$ (not $NT$) governs the rate, and LP basis switches do not enter the
+score derivatives. Because $\E[\varepsilon_{it}\mid\mathbf{J}_{it},\mathbf{W}_{it}]=0$
+and $\bar{\mathbf{Z}}_{it}$ depends only on $\mathbf{J}_{it}$, even a
+misspecified first-stage limit preserves the validity of the moment condition
+$\E[\tilde{\mathbf{Z}}^{\circ}_{it}\varepsilon_{it}]=\mathbf{0}$, altering
+only the identification Jacobian $\bar{\boldsymbol{\Lambda}}$. Orthogonality
+buys robustness to nuisance estimation error rather than \citet{Chamberlain1992}
+efficiency, and exact identification leaves $\hat{\boldsymbol{\beta}}$ without
+finite moments \citep{Kinal1980}.
 
-\subsection{Anderson--Rubin sets}
+\subsection{Weak-identification and single-regime inference}
 \label{ss:ar}
+
+Asymptotic normality in Theorem~\ref{thm:ddml} relies on strong identification
+(Assumption~\ref{a:relevance}). In real microplate experiments, however, slow
+growth or modest nutrient contrasts frequently produce weak first stages where
+Wald intervals under-cover and two-stage point estimators drift. We therefore
+complement point estimation with Anderson--Rubin confidence sets that remain
+valid regardless of instrument strength, together with a sharper
+sign-restricted estimator and exclusion check tailored to single-regime plates.
 
 \begin{proposition}
 \label{prop:ar}
-For $\mathbf{b}\in\mathbb{R}^2$ let
-$\mathbf{s}_i(\mathbf{b})=\sum_{t=1}^{T}\check{\mathbf{Z}}_{it}(\check Y_{it}
--\check{\mathbf{D}}_{it}^{\top}\mathbf{b})$, with sample mean
-$\bar{\mathbf{s}}(\mathbf{b})$ and sample covariance
-$\boldsymbol{\Omega}(\mathbf{b})$ (divisor $N-1$) across cultures, and
+Let $\mathbf{s}_i(\mathbf{b})=\sum_t\check{\mathbf{Z}}_{it}(\check Y_{it}
+-\check{\mathbf{D}}_{it}^{\top}\mathbf{b})$ have sample mean
+$\bar{\mathbf{s}}(\mathbf{b})$ and culture-level covariance
+$\boldsymbol{\Omega}(\mathbf{b})$, and set
 $\mathrm{AR}(\mathbf{b})=N\bar{\mathbf{s}}(\mathbf{b})^{\top}
-\boldsymbol{\Omega}(\mathbf{b})^{-1}\bar{\mathbf{s}}(\mathbf{b})$. Under the
-conditions of Theorem~\ref{thm:ddml} without Assumption~\ref{a:relevance},
-$\mathrm{AR}(\boldsymbol{\beta})\rightarrow\chi^2_2$ whether
-$\boldsymbol{\Lambda}$ is fixed or local to zero (provided
-$\boldsymbol{\Sigma}$ remains positive definite, or up to self-normalization by
-$\boldsymbol{\Omega}(\boldsymbol{\beta})^{-1}$ under cross-fitting). Hence
-\[
-\mathcal{C}_{1-\alpha}(\beta_1)=\Bigl\{b_1:\ \min_{b_0}
-\tfrac{N-2}{2(N-1)}\mathrm{AR}(b_0,b_1)\le F_{2,N-2;1-\alpha}\Bigr\}
-\]
-covers $\beta_1$ with asymptotic probability at least $1-\alpha$, uniformly in
-instrument strength.
+\boldsymbol{\Omega}(\mathbf{b})^{-1}\bar{\mathbf{s}}(\mathbf{b})$. Under
+Theorem~\ref{thm:ddml} without Assumption~\ref{a:relevance}, conditional on
+the cross-fitted nuisance remainders of Assumption~\ref{a:rates}(i)--(ii)
+being $o_p(N^{-1/2})$ along local-to-zero sequences,
+$\mathrm{AR}(\boldsymbol{\beta})\rightarrow\chi^2_2$ uniformly in instrument
+strength, so $\mathcal{C}_{1-\alpha}(\beta_1)=\{b_1:\min_{b_0}\tfrac{N-2}{2(N-1)}
+\mathrm{AR}(b_0,b_1)\le F_{2,N-2;1-\alpha}\}$ covers $\beta_1$ with asymptotic
+probability at least $1-\alpha$.
 \end{proposition}
 
-The $F$ reference is a small-sample Hotelling $T^2$ correction, and projecting
-out $b_0$ makes the set conservative \citep{Anderson1949,Stock2019}. A less
-conservative subvector set compares $\min_{b_0}\mathrm{AR}(b_0,b_1)$ with the
-$1-\alpha$ quantile of $F_{1,N-1}$ \citep{Guggenberger2012}, conservative
-when $\beta_0$ is itself weakly identified; its validity under clustering is
-checked in Section~\ref{s:sim}. Both sets are computed at the culture level,
-with unboundedness decided exactly from the limit $|b_1|\to\infty$ (Web
-Appendix~J). An unbounded set is the correct statement that the data do not
-determine $\beta_1$; with one regime and one moment the set solves a
-quadratic inequality in $b$.
-
-\subsection{A known first-stage sign}
-\label{ss:sign}
-
-When the model predicts a single regime for all cultures, as in the
-application, Equation~\eqref{eq:structural} reduces to
-$Y_{it}=\beta_1 X_{it}+\mathbf{W}_{it}^{\top}\boldsymbol{\beta}_2+\varepsilon_{it}$
-with one instrument, $\widehat X^{\mathrm{cond}}_{it}$.
+A sharper subvector set compares $\min_{b_0}\mathrm{AR}(b_0,b_1)$ against
+$F_{1,N-1;1-\alpha}$ \citep{Guggenberger2012}; unboundedness is decided
+exactly as $|b_1|\to\infty$ (Web Appendix~J). Intuitively, an unbounded set is
+not a numerical artefact but an honest statement that the design lacks signal
+to pin down $\beta_1$. When a single metabolic regime holds across the assay
+($Y_{it}=\beta_1X_{it}+\mathbf{W}_{it}^{\top}\boldsymbol{\beta}_2+\varepsilon_{it}$),
+the quadratic inequality $\{b:\mathrm{AR}(b)\le F_{1,N-1;1-\alpha}\}$ solves
+analytically, and the first-stage sign is positive by construction:
 
 \begin{lemma}
 \label{l:sign}
-Under Assumptions~\ref{a:exclusion} and~\ref{a:sim}, if
-$\E[X_{it}\mid\mathbf{J}_{it},\mathbf{W}_{it}]=f_0(\mathbf{J}_{it})$
-(for example, when $\mathbf{W}_{it}$ does not shift $X_{it}$ conditionally on
-$\mathbf{J}_{it}$), then
-\[
-\mathrm{Cov}\bigl\{X_{it}-\E[X_{it}\mid\mathbf{W}_{it}],\,
-f_0(\mathbf{J}_{it})-\E[f_0(\mathbf{J}_{it})\mid\mathbf{W}_{it}]\bigr\}
-=\E\bigl[\mathrm{Var}\{f_0(\mathbf{J}_{it})\mid\mathbf{W}_{it}\}\bigr]\ge 0,
-\]
-and the same holds with $\widehat X^{\mathrm{cond}}_{it}$ in place of
-$f_0(\mathbf{J}_{it})$.
+Under Assumptions~\ref{a:exclusion} and~\ref{a:sim}, when
+$\E[X_{it}\mid\mathbf{J}_{it},\mathbf{W}_{it}]=f_0(\mathbf{J}_{it})$,
+$\mathrm{Cov}\{X_{it}-\E[X_{it}\mid\mathbf{W}_{it}],\,
+\widehat X^{\mathrm{cond}}_{it}-\E[\widehat X^{\mathrm{cond}}_{it}\mid\mathbf{W}_{it}]\}
+=\E[\mathrm{Var}\{f_0(\mathbf{J}_{it})\mid\mathbf{W}_{it}\}]\ge0$.
 \end{lemma}
 
-The sign of the residualized first stage is therefore known by construction
-when the simulation reproduces $\E[X_{it}\mid\mathbf{J}_{it},\mathbf{W}_{it}]$;
-under a misspecified latent law or when $X_{it}$ depends on measured
-trajectories or controls, it becomes an assumption that the estimated first
-stage can check. The argument rests on the conditional projection, not on
-monotonicity of $J$ in the supply, which can fail in dFBA because a richer
-medium is also depleted faster. A known sign admits the unbiased estimator
-of \citet{Andrews2017}, which approaches 2SLS when the first stage is strong
-and has infinite variance, so inference still rests on the Anderson--Rubin
-set; within one regime it matches 2SLS with strong instruments and cuts its
-median absolute error by $16$--$35\%$ with weak ones (Web Appendix~H). The proof of Lemma~\ref{l:sign} is in Web Appendix~B.
-
-\subsection{A falsification check of exclusion}
-\label{ss:excl}
-
-If a perturbation changes the measured signal by a route other than growth,
-such as the turbidity of the medium it adds, the moment condition fails and
-the Anderson--Rubin set can be narrow and wrong. Over successive windows we
-compare the reduced-form
-difference in $Y_{it}$ between conditions with the difference the model
-predicts for $\widehat X^{\mathrm{cond}}_{it}$. A reduced form of the opposite
-sign, or far larger than the prediction allows, indicates that the perturbation
-acts on the measurement. Windows in which the model predicts no growth, such
-as the lag phase, serve as placebos, and blanks matched to each condition
-remove the optical effect of the perturbation from $O_{it}$ before $Y_{it}$ is
-formed.
+From the reduced-form and first-stage estimates $(\hat\pi_1,\hat\pi_2)$ and
+their cluster covariance $(\sigma_1^2,\sigma_2^2,\sigma_{12})$, the unique
+sign-restricted unbiased estimator of \citet{Andrews2017} is
+\begin{equation}
+\hat\beta_U=\frac{\sigma_{12}}{\sigma_2^2}
++\hat\tau\Bigl(\hat\pi_1-\frac{\sigma_{12}}{\sigma_2^2}\hat\pi_2\Bigr),
+\qquad
+\hat\tau=\frac{1}{\sigma_2}\,
+\frac{1-\Phi(\hat\pi_2/\sigma_2)}{\phi(\hat\pi_2/\sigma_2)}.
+\label{eq:unbiased}
+\end{equation}
+To guard against measurement-channel exclusion failures (e.g.\ medium
+turbidity), we compare window-by-window reduced-form differences in $Y_{it}$
+against $\widehat X^{\mathrm{cond}}_{it}$ across time, treating predicted
+no-growth lag windows as placebos and subtracting medium-matched blanks
+before computing $Y_{it}$.
 
 % =====================================================================
 \section{Simulation Studies}
 \label{s:sim}
 % =====================================================================
 
-\subsection{Factorial design}
+We evaluate the finite-sample behaviour of DDML-SIV across three complementary
+Monte Carlo exercises. First, a stylized factorial design isolates the effect
+of instrument strength, block omission, and first-stage smoothing against
+classical and finite-moment benchmarks (Section~\ref{ss:factorial}). Second, a
+plasmode experiment embeds real optical drift recorded on a 50-well
+\textit{S.~ruber} plate (Section~\ref{ss:plasmode}). Third, two mechanistic
+stress tests examine non-monotone interior optima and high-dimensional
+perturbations where standard linear first stages break down (Section~\ref{ss:payoff}).
+
+\subsection{Factorial design and raw-instrument comparator}
 \label{ss:factorial}
 
-The first study draws twelve standardized concentration perturbations, six in
-each block of the two-block design. To favour identification, they are drawn
-independently for every culture and reading, so that here
-$\mathbf{J}_{it}=(\mathbf{H}^*_{it},t)$; the calibrated design of
-Section~\ref{ss:plasmode} and the payoff designs of Section~\ref{ss:payoff}
-restore assignment by culture. The predicted rate is a logistic proxy of the
-dFBA trajectory of three pilot cultures, within $8\%$ of dFBA
-(Figure~\ref{f:regime}B),
-$X_{it}=\mu_{\max}\eta_{it}\exp(s_N
-\mathbf{H}^{(X)\top}_{it}\boldsymbol{\pi}+\mathbf{W}_{it}^{\top}
-\boldsymbol{\gamma})$ with $\mu_{\max}=0.0398$~h$^{-1}$ and scalar
-$\eta_{it}$, or a nonlinear variant; the regime is a
-logistic index of the regime block and of $\eta_{it}$, and the drift is AR(1)
-with coefficient $0.7$ and standard deviation $0.1$ (Web Appendices~D and~F).
-The outcome follows Equation~\eqref{eq:structural} with $\beta_1=1$,
-$g(\eta)=\rho\{\eta-\E(\eta)\}$ and $\rho\in\{0,0.9\}$, with $N\in\{20,40,80\}$,
-$T=50$ and 500 replications. Instruments are strong ($s_N=1$) or weak,
-$s_N=C/N^{1/2}$ \citep{Staiger1997}, with $C$ set so that the median partial
-first-stage statistic $F_X$ of the growth-shifting block is about $10$ or $4$ at
-$N=40$, or so small that $\beta_1$ is nearly unidentified ($F_X<1$). In each training fold DDML-SIV fits the network of
-Section~\ref{ss:first} to the simulated instrument ($S=200$, inputs
-$(\mathbf{H}^*_{it},t)$), never seeing $X_{it}$ or $Y_{it}$. To separate
-the instrument, the network and the estimator, we also report DDML-SIV
-with $S=1$, 2SLS with the simulated instrument but neither network nor
-cross-fitting, and Fuller(1) with the twelve perturbations, next to least
-squares (OLS), the within-culture estimator (FE-OLS) and 2SLS; $K=5$ and
-intervals are clustered by culture.
+We draw twelve standardized perturbations (six per block) independently by
+$(i,t)$ using a calibrated logistic dFBA proxy ($\mu_{\max}=0.0398$~h$^{-1}$),
+logistic endogenous regime, AR(1) drift ($\phi=0.7$, SD $0.1$),
+$g(\eta)=\rho\{\eta-\E(\eta)\}$ ($\rho=0.9$), $\beta_1=1$, $T=50$,
+$N\in\{20,40,80\}$, and 500 replications (Web Appendix~F). Instruments are
+strong ($s_N=1$) or weak ($s_N=C/N^{1/2}$ giving $F_X\approx10$, $4$, or
+$<1$). Alongside OLS, FE-OLS, and 2SLS, we add Fuller's $k$-class estimator
+($k=\hat k_{\mathrm{LIML}}-1/(n-L-1)$; \citealt{Fuller1977}) on the twelve
+raw perturbations (Fuller-raw) as a fair finite-moment comparator, and test
+simulated moments ($S=200$) both unsmoothed (DDML-SIV raw-sim), smoothed via
+Equation~\eqref{eq:erm} (DDML-SIV smoothed), and smoothed under 30\% random
+coefficient errors and a symmetric normal latent law (DDML-SIV mis.).
 
-Table~\ref{t:mc} reports growth linear in the perturbations with
-$\rho=0.9$ (nonlinear growth: Web Table~14). With strong instruments least
-squares has median bias near $0.5$, and the coverage of the within-culture
-estimator falls from $0.68$ to $0.26$ as cultures are added. The
-instrumental-variable estimators cover in $93$--$96\%$ of replications. The
-simulated instrument lowers the root mean squared error of 2SLS by
-$11$--$17\%$, a gain of the instrument itself, since 2SLS with it does as
-well. With one draw per culture the error of DDML-SIV rises by at most $2\%$,
-against $35$--$40\%$ for the unsmoothed instrument: as Theorem~\ref{thm:first}
-states, the $L^2$ error of the network falls with $N$ and barely depends on
-$S$, while that of the unsmoothed instrument is fixed by $S$ (Web Table~17).
-The subvector Anderson--Rubin set covers in $96\%$ of replications and is
-$23$--$30\%$ shorter than the projection set.
+Table~\ref{t:mc} reports the linear first stage (nonlinear first stage and
+projection AR comparisons: Web Tables~14--15). In Panel~A, OLS ($\mathrm{bias}\approx0.5$)
+and FE-OLS (coverage falling from $0.68$ to $0.26$) fail under drift. All
+three simulated DDML-SIV variants cut RMSE below 2SLS ($0.24,0.17,0.12$) and
+Fuller-raw ($0.24,0.17,0.12$) at every sample size: \emph{raw-sim} achieves
+$0.20,0.15,0.09$; Equation~\eqref{eq:erm} smoothing (\emph{smoothed}, which selects the
+ReLU network in $99.8$--$100\%$ of folds) achieves $0.21,0.15,0.10$; and
+even 30\% misspecification (\emph{mis.}) achieves $0.23,0.16,0.10$.
 
-With $F_X$ near $10$ or $4$ (Panels B and C), the bias of least squares
-rises to $9.9$--$13.2$, as exogenous variation in $X_{it}$ shrinks, and 2SLS
-is biased toward it by $0.73$--$0.94$ and $1.23$--$1.53$, with coverage
-$0.89$--$0.92$; Fuller removes most of this bias. DDML-SIV is
-nearly median-unbiased ($-0.21$ to $0.07$) and has the smallest median
-absolute error, $2$--$19\%$ below that of 2SLS with $F_X\approx10$ and
-$13$--$23\%$ below with $F_X\approx4$ ($2$--$14\%$ below Fuller), at the
-price of conservative Wald intervals. Here the network is what pays:
-simulation error, common to a culture's readings, multiplies the
-persistent part of the structural error and rivals the designed variation,
-and the network averages it out across cultures; 2SLS with the unsmoothed
-instrument has a median absolute error $12$--$46\%$ larger. The subvector
-Anderson--Rubin set covers in at least $99\%$ of replications, is bounded in
-at least $99.8\%$, and has median length $11.6$--$26.2$. When $F_X<1$
-(Panel D) no estimator recovers $\beta_1$: 2SLS covers in $64$--$65\%$ of
-replications, DDML-SIV has a median absolute error of $4.1$--$5.9$ against
-$8.1$--$9.0$ for 2SLS and Fuller, DDML-F covers in $94$--$96\%$, and the
-Anderson--Rubin set is unbounded in at least $99\%$ of replications, the
-correct answer when the data carry no identifying variation
-\citep{Dufour1997}.
+In Panels~B and~C ($F_X\approx10$ and $4$), 2SLS exhibits severe
+many-weak-instrument bias ($0.73$--$1.53$). Fuller-raw removes most of this
+bias ($-0.02$ to $0.29$) with no larger MAD ($1.35$--$2.04$) than unsmoothed
+\emph{raw-sim} ($1.35$--$2.69$), whose finite-$S$ simulation noise adds variance
+when perturbations are weak. Smoothing $\widehat X^{\mathrm{cond}}$
+through Equation~\eqref{eq:erm}---which automatically selects the linear ridge
+fallback in $93$--$98\%$ of weak locally-linear folds---averages out that
+simulation noise: DDML-SIV~(smoothed) remains nearly median-unbiased ($-0.15$ to
+$0.05$) and achieves a MAD $2$--$14\%$ lower than Fuller-raw ($1.27$--$1.82$
+vs.\ $1.35$--$2.04$) and $5$--$23\%$ lower than 2SLS ($1.34$--$2.18$), with
+essentially identical gains under 30\% misspecification ($1.28$--$1.74$).
+Subvector AR sets cover in $99$--$100\%$ of replications (bounded in
+$\ge99.8\%$) while being $25$--$30\%$ shorter than projection sets. When
+$F_X<1$ (Panel~D), smoothing still lowers MAD by $30$--$55\%$ ($4.06$--$5.92$
+vs.\ $8.13$--$9.09$ for Fuller-raw), yet no point estimator recovers $\beta_1$,
+and subvector AR is unbounded in $99$--$100\%$ of replications, accurately
+reporting non-identification \citep{Dufour1997}. Panel~E verifies
+Proposition~\ref{prop:twoblock}: the regime-only design fails completely
+($F_X=0.1$, 100\% unbounded AR), and the growth-only design leaves $\beta_0$
+unidentified ($F_R\le1$, $79$--$82\%$ unbounded subvector AR).
 
-Table~\ref{t:blocks}, Panel A, removes one block. With the regime-shifting block alone, the case
-of Proposition~\ref{prop:twoblock}, $F_X$ is below $0.1$, 2SLS is as biased
-as least squares and the Anderson--Rubin set is always unbounded. With the
-growth-shifting block alone $\beta_0$ is unidentified (median $F_R\le1$),
-and the Anderson--Rubin set, which profiles it out, is unbounded in about
-$80\%$ of replications. Only the two-block design identifies both
-parameters (Web Table~16).
-
-\begin{table}
-\caption{Factorial Monte Carlo study with growth linear in the
-perturbations and severe endogeneity ($\rho=0.9$, $T=50$, 500 replications
-per cell), two-block design with strong ($s_N=1$) or weak
-($s_N=C/N^{1/2}$) instruments. Bias,
-median bias; RMSE, root mean squared error; MAD, median absolute error,
-reported under weak instruments because the exactly identified estimators
-have no finite moments; Cov., coverage of nominal 95\% Wald intervals
-clustered by culture; Length, median interval length. DDML-SIV uses the
-network of Section~\ref{ss:first} fitted to the instrument simulated from
-the model with $S=200$ draws ($S=1$ in the next row); 2SLS, simulated, uses
-that instrument ($S=200$) without the network or cross-fitting; Fuller,
-Fuller(1) estimator with the twelve perturbations; DDML-F, Fuller(1)
-estimator on the learned first-stage output. AR, subvector
-Anderson--Rubin set for $\beta_1$ built on the DDML-SIV score; AR
-unbounded, share of replications in which it is unbounded, decided
-exactly; $F_X$ and $F_R$, median partial first-stage statistics of the
-growth- and regime-shifting instruments. The Monte Carlo standard error of
-a coverage near $0.95$ is about $0.01$. Nonlinear growth, projection sets,
-and the unsmoothed instrument: Web Tables 14, 15 and 17.}
-\label{t:mc}
-\begin{center}
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lrrrr@{\hspace{12pt}}rrrr@{\hspace{12pt}}rrrr}
-\Hline
- & \multicolumn{4}{c}{$N=20$} & \multicolumn{4}{c}{$N=40$} & \multicolumn{4}{c}{$N=80$} \\
-\hline
-Estimator & Bias & RMSE & Cov. & Length & Bias & RMSE & Cov. & Length & Bias & RMSE & Cov. & Length \\
-\hline
-\multicolumn{13}{l}{\textbf{Panel A. Strong instruments}} \\
-OLS & 0.49 & 0.55 & 0.16 & 0.67 & 0.51 & 0.54 & 0.02 & 0.50 & 0.51 & 0.53 & 0.01 & 0.37 \\
-FE-OLS & 0.12 & 0.16 & 0.68 & 0.34 & 0.12 & 0.14 & 0.51 & 0.25 & 0.12 & 0.13 & 0.26 & 0.18 \\
-2SLS & 0.00 & 0.24 & 0.94 & 0.87 & 0.01 & 0.17 & 0.95 & 0.65 & 0.00 & 0.12 & 0.95 & 0.46 \\
-Fuller & $-$0.02 & 0.24 & 0.93 & 0.91 & 0.00 & 0.17 & 0.95 & 0.66 & 0.00 & 0.12 & 0.95 & 0.46 \\
-2SLS, simulated & $-$0.01 & 0.20 & 0.93 & 0.72 & $-$0.01 & 0.15 & 0.94 & 0.53 & 0.00 & 0.09 & 0.95 & 0.37 \\
-DDML-SIV & $-$0.02 & 0.21 & 0.94 & 0.77 & $-$0.01 & 0.15 & 0.94 & 0.55 & 0.00 & 0.10 & 0.96 & 0.39 \\
-DDML-SIV, $S=1$ & $-$0.01 & 0.21 & 0.95 & 0.78 & $-$0.01 & 0.15 & 0.96 & 0.56 & 0.00 & 0.10 & 0.96 & 0.39 \\
-DDML-F & $-$0.01 & 0.21 & 0.94 & 0.77 & 0.00 & 0.15 & 0.95 & 0.55 & 0.00 & 0.10 & 0.95 & 0.39 \\
-\quad AR &  &  & 0.96 & 0.91 &  &  & 0.96 & 0.60 &  &  & 0.96 & 0.40 \\
-\hline
-Estimator & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length \\
-\hline
-\multicolumn{13}{l}{\textbf{Panel B. Weak instruments, $F_X\approx10$}} \\
-OLS & 9.87 & 9.87 & 0.00 & 5.42 & 11.8 & 11.8 & 0.00 & 4.24 & 12.7 & 12.7 & 0.00 & 3.13 \\
-2SLS & 0.73 & 1.34 & 0.91 & 7.38 & 0.88 & 1.53 & 0.92 & 7.76 & 0.94 & 1.60 & 0.90 & 7.75 \\
-Fuller & $-$0.02 & 1.37 & 0.94 & 8.20 & 0.12 & 1.46 & 0.95 & 8.38 & 0.17 & 1.46 & 0.96 & 8.42 \\
-2SLS, simulated & $-$0.01 & 1.49 & 0.97 & 9.89 & 0.06 & 1.73 & 0.99 & 12.3 & 0.17 & 1.68 & 0.99 & 15.0 \\
-DDML-SIV & $-$0.14 & 1.32 & 0.98 & 10.0 & 0.03 & 1.43 & 0.99 & 11.6 & $-$0.06 & 1.29 & 1.00 & 13.7 \\
-DDML-SIV, $S=1$ & $-$0.14 & 1.39 & 0.99 & 10.2 & 0.00 & 1.41 & 0.99 & 11.8 & $-$0.11 & 1.34 & 1.00 & 13.9 \\
-DDML-F & 0.01 & 1.29 & 0.99 & 9.78 & 0.14 & 1.42 & 0.99 & 11.4 & 0.03 & 1.54 & 1.00 & 12.9 \\
-\quad AR &  &  & 0.99 & 11.6 &  &  & 1.00 & 12.7 &  &  & 1.00 & 15.1 \\
-\quad AR unbounded & \multicolumn{4}{c}{0.00} & \multicolumn{4}{c}{0.00} & \multicolumn{4}{c}{0.00} \\
-\quad $F_X$ & \multicolumn{4}{c}{11.9} & \multicolumn{4}{c}{10.9} & \multicolumn{4}{c}{8.1} \\
-\hline
-Estimator & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length \\
-\hline
-\multicolumn{13}{l}{\textbf{Panel C. Weak instruments, $F_X\approx4$}} \\
-OLS & 11.1 & 11.1 & 0.00 & 5.68 & 12.5 & 12.5 & 0.00 & 4.32 & 13.2 & 13.2 & 0.00 & 3.16 \\
-2SLS & 1.23 & 1.90 & 0.89 & 9.60 & 1.48 & 2.16 & 0.90 & 9.99 & 1.53 & 2.18 & 0.89 & 10.0 \\
-Fuller & 0.05 & 1.80 & 0.94 & 11.0 & 0.22 & 2.04 & 0.95 & 11.4 & 0.29 & 1.97 & 0.96 & 11.4 \\
-2SLS, simulated & 0.00 & 2.07 & 0.99 & 15.1 & 0.11 & 2.49 & 0.99 & 19.3 & 0.27 & 2.46 & 0.99 & 23.4 \\
-DDML-SIV & $-$0.21 & 1.65 & 1.00 & 15.2 & 0.07 & 1.86 & 1.00 & 17.8 & $-$0.05 & 1.69 & 1.00 & 21.5 \\
-DDML-SIV, $S=1$ & $-$0.19 & 1.92 & 1.00 & 15.4 & $-$0.03 & 1.92 & 0.99 & 18.3 & $-$0.11 & 1.75 & 1.00 & 21.7 \\
-DDML-F & 0.11 & 1.74 & 1.00 & 14.7 & 0.25 & 1.86 & 0.99 & 16.7 & 0.16 & 2.24 & 0.99 & 18.1 \\
-\quad AR &  &  & 1.00 & 18.8 &  &  & 1.00 & 21.3 &  &  & 1.00 & 26.2 \\
-\quad AR unbounded & \multicolumn{4}{c}{0.00} & \multicolumn{4}{c}{0.00} & \multicolumn{4}{c}{0.00} \\
-\quad $F_X$ & \multicolumn{4}{c}{5.8} & \multicolumn{4}{c}{4.8} & \multicolumn{4}{c}{3.5} \\
-\hline
-Estimator & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length \\
-\hline
-\multicolumn{13}{l}{\textbf{Panel D. Nearly unidentified, $F_X<1$}} \\
-OLS & 13.1 & 13.1 & 0.00 & 5.92 & 13.6 & 13.6 & 0.00 & 4.37 & 13.8 & 13.8 & 0.00 & 3.19 \\
-2SLS & 8.46 & 8.53 & 0.64 & 22.2 & 8.53 & 8.71 & 0.65 & 22.9 & 8.66 & 8.78 & 0.64 & 23.3 \\
-Fuller & 3.99 & 8.47 & 0.91 & 46.9 & 3.42 & 8.11 & 0.92 & 49.1 & 2.98 & 9.04 & 0.91 & 49.9 \\
-2SLS, simulated & 1.64 & 10.9 & 0.99 & 121 & 1.81 & 11.3 & 1.00 & 117 & 2.04 & 10.8 & 1.00 & 109 \\
-DDML-SIV & $-$0.57 & 5.87 & 1.00 & 123 & $-$0.70 & 5.30 & 1.00 & 115 & $-$0.32 & 4.10 & 1.00 & 107 \\
-DDML-SIV, $S=1$ & $-$0.66 & 8.06 & 1.00 & 132 & 0.27 & 6.06 & 1.00 & 116 & $-$0.55 & 4.66 & 1.00 & 109 \\
-DDML-F & 5.23 & 7.32 & 0.96 & 41.5 & 2.15 & 5.62 & 0.94 & 34.7 & 0.68 & 4.77 & 0.95 & 27.8 \\
-\quad AR &  &  & 1.00 & $\infty$ &  &  & 1.00 & $\infty$ &  &  & 1.00 & $\infty$ \\
-\quad AR unbounded & \multicolumn{4}{c}{0.99} & \multicolumn{4}{c}{1.00} & \multicolumn{4}{c}{1.00} \\
-\quad $F_X$ & \multicolumn{4}{c}{0.1} & \multicolumn{4}{c}{0.1} & \multicolumn{4}{c}{0.2} \\
-\hline
-\end{tabular}
-\end{center}
-\end{table}
-
-\begin{table}
-\caption{Designs with only one block of perturbations (Panel A) and designs
-with assignment by culture in which the simulated instrument outperforms 2SLS
-(Panels B and C); $\rho=0.9$, $T=50$, 500 replications per cell. Panel A,
-strong perturbations and growth linear in them; columns and rows as in
-Table~\ref{t:mc}; DDML-SIV uses the learned first stage with $S=200$; AR,
-subvector Anderson--Rubin set; $F_X$ and $F_R$, median partial first-stage
-statistics of the growth- and regime-shifting instruments (nonlinear growth,
-Web Table~16). Panel B, interior optimum $X_{it}\propto\eta_{it}\exp(-z_i^2)$
-with $K=12$ perturbations; Panel C, many perturbations
-$X_{it}\propto\eta_{it}\exp(z_i)$ at $N=40$. In Panels B and C `simulated'
-uses the simulated instrument ($S=200$) without the network, `misspecified'
-perturbs the model coefficients by 30\%, and `network on $X_{it}$' fits the
-ReLU network to the observed $X_{it}$; $F$, median first-stage statistic (for
-2SLS, joint $F$ divided by $K$).}
-\label{t:blocks}
-\begin{center}
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lrrrr@{\hspace{12pt}}rrrr@{\hspace{12pt}}rrrr}
-\Hline
- & \multicolumn{4}{c}{$N=20$} & \multicolumn{4}{c}{$N=40$} & \multicolumn{4}{c}{$N=80$} \\
-\hline
-Estimator & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length \\
-\hline
-\multicolumn{13}{l}{\textbf{Panel A. One block only (strong perturbations)}} \\
-\multicolumn{13}{l}{\textit{Regime-shifting block only}} \\
-2SLS & 13.3 & 13.4 & 0.51 & 28.0 & 13.6 & 13.6 & 0.52 & 29.3 & 13.3 & 13.3 & 0.54 & 28.9 \\
-DDML-SIV & 1.21 & 11.3 & 1.00 & 381 & $-$0.87 & 8.08 & 1.00 & 230 & $-$0.50 & 5.62 & 1.00 & 150 \\
-\quad AR &  &  & 1.00 & $\infty$ &  &  & 1.00 & $\infty$ &  &  & 1.00 & $\infty$ \\
-\quad AR unbounded & \multicolumn{4}{c}{1.00} & \multicolumn{4}{c}{1.00} & \multicolumn{4}{c}{1.00} \\
-\quad $F_X$ & \multicolumn{4}{c}{0.0} & \multicolumn{4}{c}{0.1} & \multicolumn{4}{c}{0.1} \\
-\multicolumn{13}{l}{\textit{Growth-shifting block only}} \\
-2SLS & 0.02 & 0.16 & 0.95 & 0.92 & 0.01 & 0.12 & 0.95 & 0.70 & 0.00 & 0.08 & 0.95 & 0.49 \\
-DDML-SIV & 0.00 & 0.20 & 0.99 & 1.33 & 0.01 & 0.14 & 0.98 & 0.93 & $-$0.01 & 0.10 & 0.98 & 0.67 \\
-\quad AR &  &  & 0.99 & $\infty$ &  &  & 0.99 & $\infty$ &  &  & 0.99 & $\infty$ \\
-\quad AR unbounded & \multicolumn{4}{c}{0.78} & \multicolumn{4}{c}{0.82} & \multicolumn{4}{c}{0.81} \\
-\quad $F_R$ & \multicolumn{4}{c}{1.0} & \multicolumn{4}{c}{1.0} & \multicolumn{4}{c}{0.8} \\
-\hline
-\end{tabular}
-
-\vspace{10pt}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrrrr@{\hspace{14pt}}rrrr}
-\Hline
-\multicolumn{9}{l}{\textbf{Panel B. Interior optimum ($K=12$)}} \\
- & \multicolumn{4}{c}{$N=40$} & \multicolumn{4}{c}{$N=80$} \\
-\hline
-Estimator & Bias & MAD & Cov. & $F$ & Bias & MAD & Cov. & $F$ \\
-\hline
-OLS & 4.58 & 4.58 & 0.24 & -- & 4.55 & 4.55 & 0.05 & -- \\
-FE-OLS & 2.13 & 2.13 & 0.00 & -- & 2.12 & 2.12 & 0.00 & -- \\
-2SLS & 6.52 & 6.76 & 0.76 & 4.1 & 6.21 & 6.62 & 0.79 & 2.9 \\
-DDML-SIV, network on $X_{it}$ & 3.45 & 12.86 & 0.98 & 0.8 & $-$0.37 & 4.42 & 0.96 & 9.9 \\
-DDML-SIV, simulated & $-$0.23 & 2.81 & 0.94 & 62.0 & 0.18 & 1.69 & 0.95 & 162.8 \\
-DDML-SIV, misspecified & $-$0.01 & 2.99 & 0.93 & 45.5 & 0.06 & 2.00 & 0.94 & 117.1 \\
-\hline
-\multicolumn{9}{l}{\textbf{Panel C. Many perturbations ($N=40$)}} \\
- & \multicolumn{4}{c}{$K=24$} & \multicolumn{4}{c}{$K=48$} \\
-\hline
-Estimator & Bias & MAD & Cov. & $F$ & Bias & MAD & Cov. & $F$ \\
-\hline
-OLS & 0.58 & 0.58 & 0.63 & -- & 0.63 & 0.63 & 0.59 & -- \\
-FE-OLS & 0.35 & 0.35 & 0.30 & -- & 0.36 & 0.36 & 0.30 & -- \\
-2SLS & 0.52 & 0.74 & 0.84 & 22.5 & 0.80 & 0.82 & 0.70 & $>$1000 \\
-DDML-SIV, network on $X_{it}$ & $-$0.10 & 1.25 & 0.98 & 9.1 & 0.04 & 1.74 & 0.98 & 5.7 \\
-DDML-SIV, simulated & $-$0.01 & 0.69 & 0.93 & 43.6 & $-$0.01 & 0.64 & 0.93 & 40.8 \\
-DDML-SIV, misspecified & 0.00 & 0.72 & 0.92 & 33.0 & 0.02 & 0.72 & 0.94 & 31.4 \\
-\hline
-\end{tabular}
-\end{center}
-\end{table}
-
-\subsection{Design calibrated to a microplate}
+\subsection{Plasmode design calibrated to the 50-well plate}
 \label{ss:plasmode}
 
-The factorial design favours identification, because perturbations vary by
-reading, and it assumes a short-memory drift. The second study keeps the
-structural model but takes the drift from data and assigns perturbations as an
-experiment would, in the spirit of plasmode simulation \citep{Franklin2014}.
-Each culture receives one of the twelve media of a two-block
-$3\times2\times2$ factorial, yeast extract at three levels as the
-growth-shifting block and the presence or absence of two non-limiting
-supplements as the regime-shifting block, kept for the whole culture. The drift
-of each culture is the smoothed deviation trajectory of a well drawn at random
-from a 50-well calibration plate of \textit{S.~ruber} (Section~\ref{ss:plates}),
-whose deviations had standard deviation $0.049$ on the log scale and
-autocorrelation $0.45$ at 15~h, against $0.17$ for the AR(1) drift. Readings
-are taken every 3~h for 147~h (Web Appendix~H).
+While independent $(i,t)$ perturbations clarify how smoothing behaves across
+strength regimes, real microplate assays assign one medium composition to each
+well at inoculation and exhibit smooth, non-Markovian drift across multi-day
+incubations. To test whether our procedures survive those conditions, we embed
+observed drift from the laboratory into a realistic factorial plate. Restoring
+experimental realism, each culture receives one of twelve
+$3\times2\times2$ media at inoculation (three yeast-extract levels in
+$\mathbf{H}^{(X)}$, two binary non-limiting supplements in $\mathbf{H}^{(R)}$)
+with $T=50$ 3-hourly readings. Drift trajectories are resampled from the 50
+culture wells of the \textit{S.~ruber} calibration plate (smoothed SD $0.049$,
+unsmoothed $0.0508$, lag-15~h autocorrelation $0.45$; Section~\ref{ss:plates}).
+Table~\ref{t:plasmode} ($R=500$) shows that culture-level assignment limits
+precision at $N=15$: across both drift designs, Wald coverage is $0.85$--$0.89$
+and subvector AR sets are unbounded in $17$--$19\%$ of replications with median
+length $11.9$--$12.0$. Because culture means absorb slow empirical drift,
+FE-OLS bias is smaller here ($0.15$--$0.20$) than under AR(1) drift
+($0.68$--$0.71$), yet its coverage still falls to $0.54$ at $N=60$ ($0.00$
+under AR(1) drift). With only three discrete monotone levels, 2SLS, Fuller-raw,
+DDML-SIV, and misspecified DDML-SIV perform similarly at $N=30$--$60$: at
+$N=60$, MAD is $0.48$--$0.49$ under empirical drift ($0.46$--$0.48$ under
+AR(1) drift), Wald coverage reaches $0.93$--$0.94$, and subvector AR sets are
+bounded in $100\%$ of replications with median length $2.78$ ($2.86$
+under AR(1) drift). Within a single regime on the same 50-well calibration
+plate (Web Table~11, $2{,}000$ replications with oracle $\E[X\mid H_i]$), the
+sign-restricted unbiased estimator~\eqref{eq:unbiased} matches 2SLS under
+strong instruments (MAD ratio $0.98$--$1.01$) and lowers MAD by $16$--$35\%$
+under weak instruments.
 
-DDML-SIV uses the network as in Section~\ref{ss:factorial}. Assignment by
-culture, not the drift, sets the
-difficulty of the problem (Table~\ref{t:plasmode}). With fifteen cultures
-no estimator recovers $\beta_1$. The Wald intervals cover in $83$--$90\%$
-of replications and the subvector Anderson--Rubin set is unbounded in
-$25$--$30\%$ (the projection set in $87$--$91\%$), although the median
-cluster-robust first-stage statistic exceeds $40$. At $N=60$ the Wald
-intervals cover in $91$--$95\%$ of replications and the Anderson--Rubin set
-has median length $2.8$--$2.9$. The within-culture estimator is less biased
-under the empirical drift, whose slow component the culture means absorb,
-but its coverage still falls to $0.52$ at $N=60$. With three discrete,
-monotone perturbations neither the simulated instrument nor the network
-improves on 2SLS.
-
-\begin{table}
-\caption{Design calibrated to the drift of a microplate, with
-perturbations assigned by culture ($\rho=0.9$, strong instruments, $T=50$
-readings every 3~h; 200 replications for $N=15$ and 100 otherwise). Bias,
-median bias; MAD, median absolute error; Cov., coverage of nominal 95\%
-Wald intervals clustered by culture; AR, coverage of the subvector
-Anderson--Rubin set with the share of unbounded sets, decided exactly, in
-parentheses; $F_X$, median partial first-stage statistic. DDML-SIV uses the
-network fitted to the simulated instrument ($S=200$).}
-\label{t:plasmode}
-\begin{center}
-\begin{tabular}{rrrrrrrrr}
-\Hline
- & & \multicolumn{2}{c}{FE-OLS} & \multicolumn{2}{c}{2SLS} &
- \multicolumn{3}{c}{DDML-SIV} \\
-$N$ & $F_X$ & Bias & Cov. & MAD & Cov. & MAD & Cov. & AR \\
-\hline
-\multicolumn{9}{l}{\textit{Empirical drift}} \\
-15 & 43.9 & 0.15 & 0.81 & 1.06 & 0.83 & 1.17 & 0.85 & 0.96 (0.29) \\
-30 & 86.7 & 0.17 & 0.81 & 0.96 & 0.87 & 0.95 & 0.90 & 0.91 (0.00) \\
-60 & 204.7 & 0.20 & 0.52 & 0.51 & 0.91 & 0.51 & 0.93 & 0.94 (0.00) \\
-\multicolumn{9}{l}{\textit{AR(1) drift}} \\
-15 & 42.1 & 0.70 & 0.29 & 1.01 & 0.86 & 1.12 & 0.90 & 0.99 (0.25) \\
-30 & 91.6 & 0.69 & 0.08 & 0.81 & 0.94 & 0.83 & 0.91 & 0.95 (0.00) \\
-60 & 207.7 & 0.72 & 0.00 & 0.38 & 0.95 & 0.46 & 0.95 & 0.97 (0.00) \\
-\hline
-\end{tabular}
-\end{center}
-\end{table}
-
-\subsection{Where the simulated instrument pays off}
+\subsection{Where mechanistic and surrogate instruments dominate}
 \label{ss:payoff}
 
-Two further designs with assignment by culture and $\rho=0.9$ isolate what
-the mechanism adds (Table~\ref{t:blocks}, Panels B and C; Web Appendix~I).
-When growth has an interior optimum in the perturbation index, as under
-substrate inhibition, the linear first stage of 2SLS is nearly orthogonal to
-the index (median $F$ of $2.9$--$4.1$), and 2SLS is more biased than least
-squares ($6.2$--$6.5$ against $4.6$). The simulated instrument has median
-$F$ of $62$--$163$ and coverage $0.94$--$0.95$, also with model coefficients
-$30\%$ off, whereas a network fitted to $X_{it}$ fails at $N=40$, because
-the latent state obscures the response across few cultures. With $12$ to
-$48$ perturbations for $40$ cultures, the median bias of 2SLS grows from
-$0.26$ to $0.80$ \citep{Bekker1994}, while the simulated instrument stays
-within $0.01$ of the truth.
-
-
+In the monotone discrete design of Table~\ref{t:plasmode}, all four
+instrumental-variable estimators perform similarly once culture counts reach
+$N=30$--$60$. This raises a natural question: when does the mechanistic
+instrument decisively outperform both 2SLS and Fuller-raw? Table~\ref{t:payoff}
+($R=500$, culture-level assignment, $\rho=0.9$) examines two biologically
+realistic regimes (Web Appendix~I). First, under an
+\emph{interior optimum} ($X_{it}\propto\eta_{it}\exp(-z_i^2)$, reflecting
+substrate inhibition or suboptimal salinity on either side of a halophilic
+growth peak, $K=12$), linear first stages are orthogonal to the peak: 2SLS has
+$F_X=2.9$--$4.1$ and bias $6.2$--$6.5$, while Fuller-raw breaks down (bias
+$8.65$--$9.61$, MAD $15.4$--$19.8$). By contrast, simulated DDML-SIV achieves
+$F_X=102.5$--$213.2$, near-zero bias ($-0.11$ to $-0.03$), MAD $1.78$--$2.68$,
+and $95\%$ subvector AR coverage---and retains this under 30\% parameter plus
+normal-law misspecification (MAD $1.95$--$2.84$, $F_X=67$--$137$). Evaluating
+Theorem~\ref{thm:first} directly, training the penalized ReLU
+surrogate~\eqref{eq:erm} on $N_{\mathrm{emu}}=1{,}000$ synthetic media ($S=20$
+draws per point, no outcome data) is selected over the linear fallback in
+$100\%$ of replications and matches the exact simulator (bias $-0.09$ and
+$-0.01$, MAD $2.69$ and $1.86$, $F_X=72.7$ and $138.4$). Second, with
+\emph{many perturbations} ($K=12,24,48$ at $N=40$), 2SLS bias rises from
+$0.26$ to $0.80$ with inflated cluster-$F$ ($147.4$) and Wald coverage falling
+to $0.70$, while Fuller-raw suffers inflated dispersion (MAD $1.30$--$1.91$).
+DDML-SIV---exact, misspecified, and ReLU surrogate (selected in
+$99.6$--$100\%$ of replications)---keeps bias within $0.06$ and MAD near
+$0.60$--$0.64$ throughout. Because $X_{it}\propto\exp(z_i)$ with
+culture-constant $z_i\sim\mathcal{N}(0,1.5)$ makes the Jacobian cluster sums
+$\mathbf{c}_{1i}\propto\exp(2z_i)$ heavily right-skewed across $N=40$
+cultures, a few high-leverage cultures inflate cluster-level variance, leaving
+DDML-SIV Wald coverage slightly below nominal ($0.87$--$0.90$) and subvector
+AR sets unbounded in $28$--$37\%$ of replications despite $F_X=55$--$103$
+(in contrast to the bounded response $\exp(-z_i^2)\le1$ in Panel~A, where
+every AR set is bounded); an additional $K=48, N=20$
+stress test is reported in Web Table~13.
 
 % =====================================================================
 \section{Application to \textit{Salinibacter ruber}}
 \label{s:app}
 % =====================================================================
 
-\subsection{Reconstruction and metabolic regimes}
+We now apply the framework to a real halophilic system where metabolic regimes,
+slow cellular growth, and physical assay artefacts interact strongly. First, we
+curate a genome-scale model of \textit{Salinibacter ruber} and map its shadow
+prices across substrates; we then diagnose two microplate experiments that fail
+for distinct reasons and finally use the plate noise itself to size a decisive
+follow-up experiment.
+
+\subsection{Reconstruction \gsmm{} and regimes}
 \label{ss:regime}
 
-The only published GSMM for \textit{S.~ruber}, \textsc{iMB631}
-\citep{Bagheri2019}, grows \textit{in silico} only anaerobically, whereas
-the species is an obligate aerobe \citep{Oren2002}. We built \gsmm{} from
-the genome of strain M31 (GCF\_000013045.1) with CarveMe~1.6.2
-\citep{Machado2018}, using the Gram-negative template. Curating its exchange
-boundary (Web Appendix~C) gave a stoichiometrically consistent, mass-balanced
-network of 2461 reactions, 1622 metabolites and 780 genes without
-energy-generating cycles \citep{Lieven2020}. It grows only aerobically and
-requires arginine, asparagine and lysine, an untested prediction consistent
-with the species description \citep{Anton2002} (Web Appendix~C). Cultures were
-grown in 25\% seawater with yeast extract at $37^{\circ}$C, and optical density
-was read hourly in microplates.
-
-Figure~\ref{f:regime} shows the regime map that Section~\ref{ss:twoblock}
-requires. In a pilot medium of yeast extract supplemented with glycerol and
-pyruvate, both supplements have a positive shadow price while the amino acids
-last, so they shift growth within the regime; once the amino acids fall below
-about $7\%$ of their initial level, at 106~h, lysine alone limits growth and
-the two supplements become non-limiting. Which block a supplement belongs to is
-therefore a property of the medium and of the phase of the culture, not of the
-metabolite. In the yeast-extract media of the two plates analysed below,
-glycerol and pyruvate keep a positive shadow price throughout, so the model
-predicts a single limiting regime for every culture, and
-Equation~(\ref{eq:structural}) reduces to the one-regressor model of
-Section~\ref{ss:sign}.
+Our empirical testbed is \textit{Salinibacter ruber} M31, an extremely
+halophilic member of the \textit{Rhodothermota} inhabiting hypersaline solar
+saltern crystallizers \citep{Anton2002}. Unlike fast-growing model bacteria,
+\textit{S.~ruber} doubles slowly in $25\%$ seawater base ($\mu_{\max}\approx
+0.04$~h$^{-1}$ at $37^\circ$C), relies on Na$^+$-, K$^+$-, and
+Mg$^{2+}$-coupled solute symport \citep{Oren2002}, and exhibits complex
+amino-acid and overflow-carbon metabolism. Because the prior reconstruction
+\textsc{iMB631} \citep{Bagheri2019} predicts only anaerobic growth whereas
+\textit{S.~ruber} is an obligate aerobe, we curated a new model, \gsmm{} (2461
+reactions, 1622 metabolites, 780 genes), from genome GCF\_000013045.1 using
+CarveMe~1.6.2 \citep{Machado2018}, restoring glycerol transport, L-lactate
+export, and dihydroxyacetone overflow exchange \citep{Elevi2008} (Web
+Appendix~C). Evaluated by MEMOTE \citep{Lieven2020}, \gsmm{} is
+stoichiometrically consistent with no energy-generating cycles, grows strictly
+aerobically, and carries single-step auxotrophic gaps requiring L-arginine,
+L-asparagine, and L-lysine---explaining why neither glycerol nor pyruvate alone
+sustained growth in a carbon-source pilot (Web Appendix~E). In yeast extract
+supplemented with glycerol and pyruvate (Figure~\ref{f:regime}), both
+supplements carry positive shadow prices until amino-acid exhaustion at 106~h,
+when lysine alone limits growth and both carbon supplements cross to zero shadow
+price. In yeast-extract-only media, a single limiting regime holds throughout.
 
 \begin{figure}
-\centerline{\includegraphics[width=6in]{fig_theta_heatmap.pdf}}
-\caption{Metabolic regime map of \gsmm{}. (A) Shadow price of twelve
-substrates along a dFBA simulation of a pilot medium (20~g~L$^{-1}$ yeast
-extract with 10~mM glycerol and 10~mM pyruvate), on a log scale; white marks a
-zero shadow price, the non-limiting regime. The dashed line marks the regime
-switch at 106~h, after which only lysine limits growth and glycerol and pyruvate
-become non-limiting. (B) dFBA biomass for three pilot replicates (solid) and
-the logistic proxy used in the simulations (dashed). (C) Concentration of each
-yeast-extract amino acid and of the two supplements relative to its initial
-value in the simulation of panel~A.}
+\centerline{\includegraphics[width=5.4in]{fig_theta_heatmap.pdf}}
+\caption{Metabolic regime map of \gsmm{}. (A) Log shadow prices of twelve
+substrates in yeast extract (20~g~L$^{-1}$) with 10~mM glycerol and pyruvate;
+white marks zero shadow price, and the dashed line marks the 106~h regime
+switch. (B) dFBA trajectories across three pilot replicates (solid) and
+calibrated logistic proxy (dashed). (C) Relative substrate depletion.}
 \label{f:regime}
 \end{figure}
 
 \subsection{Two microplates}
 \label{ss:plates}
 
-Both plates varied yeast extract only and neither randomized its layout, so
-they bear only on $\beta_1$ within the limiting regime. The
-\emph{calibration plate} held 50 cultures at 2 or 7~g~L$^{-1}$ in a
-checkerboard, with six blanks of a single medium, read for 168~h, and lost
-about a third of its liquid to evaporation.
-The \emph{paired-blank plate} held fifteen cultures at five concentrations
-between 5 and 15~g~L$^{-1}$, each next to an uninoculated well of the same
-medium, read for 164~h (Web Appendix~E). On the first plate $Y_{it}$ is the
-log-difference of raw optical density and the controls are time fixed effects,
-row, column and an outer-well indicator, while $X_{it}$ is solved along the
-blank-corrected trajectory $B_{it}=c_B(O_{it}-\bar O^{\mathrm{blank}}_t)$ with
-$c_B=0.4$~gDW per OD$_{600}$ unit; on the second, the net density
-$O^{\mathrm{net}}_{it}=O^{\mathrm{inoc}}_{it}-O^{\mathrm{ctrl}}_{it}$ of a pair
-crosses zero, so $Y_{it}$ is the absolute net rate
-$\Delta O^{\mathrm{net}}_{it}/\Delta t$ (OD$_{600}$\,h$^{-1}$), the generated
-regressor is the absolute predicted rate
-$X_{it}=\mu_{it}\max(O^{\mathrm{net}}_{it},0)$ where $\mu_{it}$ is the specific
-rate from \gsmm{} along the net trajectory, and the controls are time fixed
-effects. In both, the instrument is simulated from the assigned medium alone
-with $S=200$ draws, in the units of $X_{it}$, and the predicted rate increases
-with concentration at $99\%$ or more of the readings, so the sign restriction
-holds. With one perturbation the
-first-stage projection takes one value per concentration and time, and DDML-SIV
-reduces to 2SLS up to cross-fitting.
+Having mapped the metabolic regimes of \textit{S.~ruber} in \gsmm{}, we now
+confront the model with two empirical microplate assays on yeast-extract
+media. Because neither plate randomized its layout or perturbed both blocks,
+both probe only $\beta_1$ within one regime (Web Appendix~E). The \emph{calibration plate}
+held 50 checkerboard wells (2 vs.\ 7~g~L$^{-1}$ yeast extract) with six shared
+blanks over 168~h ($Y_{it}$ log-difference OD$_{600}$; controls: time, row,
+column, outer well). The \emph{paired-blank plate} held 15 cultures at
+5--15~g~L$^{-1}$, each beside an uninoculated blank of the same medium over
+164~h ($Y_{it}$ absolute net rate $\Delta(O^{\mathrm{inoc}}_{it}-
+O^{\mathrm{ctrl}}_{it})/\Delta t$; time fixed effects). In both, $X_{it}$ is
+solved along the observed trajectory and the instrument is simulated from the
+assigned medium ($S=200$, verified positive first stage on $\ge99\%$ of
+readings).
 
-Table~\ref{t:emp} reports both plates. On the calibration plate the first stage
-is strong ($F=57.2$), yet the reduced form has the opposite sign to the
-prediction ($t=-6.2$) and the Anderson--Rubin set, $[-0.58,-0.23]$, excludes
-both $0$ and $1$. The window check of Section~\ref{ss:excl} locates the cause.
-Between 21 and 60~h the difference in rate between concentrations was
-$-0.008$~h$^{-1}$ ($t=-16$) against a predicted $+0.011$~h$^{-1}$, and took
-the predicted sign only after 60~h. Yeast extract changed the optical signal
-through the medium itself, which violates exclusion, and the lag-phase placebo
-gave no warning ($t=-1.8$). Dropping the readings before 60~h moves the
-Anderson--Rubin set to $[0.99,2.47]$, a fragility that confirms the diagnosis
-rather than an estimate to report. On the paired-blank plate the matched
-controls remove that effect and the placebo is passed ($t=1.2$), but the
-instrument is moderate ($F=8.2$), the reduced form is small ($t=-1.2$), and
-the Anderson--Rubin set, $[-63.4,5.4]$, contains both $0$ and $1$; in eight
-of the fifteen pairs the control rose more than the culture. On both plates least squares returned narrow
-negative intervals that the design cannot support. Both plates varied only the
-growth-shifting block within one regime, the growth-only case of
-Table~\ref{t:blocks}, so they evaluate the diagnostic and inferential
-layers rather than the two-block design.
+Table~\ref{t:emp} illustrates two physical and statistical failure modes in
+week-long brine microplates. On the calibration plate, the sealed plate lost
+$6.27$~g of liquid (about a third of its volume) over 168~h, concentrating yeast
+extract and salts; although the instrument is strong ($F=57.2$), the reduced
+form is negative ($t=-6.2$) and the Anderson--Rubin set $[-0.58,-0.23]$
+excludes both $0$ and $1$. Our window check (Section~\ref{ss:ar}) diagnoses
+exclusion failure: over 21--60~h, 7~g~L$^{-1}$ wells lost optical density
+relative to 2~g~L$^{-1}$ ($\Delta Y=-0.008$~h$^{-1}$, $t=-16$, vs predicted
+$+0.011$~h$^{-1}$), before turning positive after 60~h---an optical medium
+artefact missed by the lag-phase placebo ($t=-1.8$). On the paired-blank
+plate, matched blanks remove this artefact (placebo $t=1.2$), yet slow
+\textit{S.~ruber} growth leaves optical drift comparable to biology (blank
+drift exceeded culture gain in 8 of 15 pairs), yielding $F=8.2$, reduced form
+$t=-1.2$, and an uninformative Anderson--Rubin set $[-63.4,5.4]$ containing
+both $0$ and $1$.
 
-\begin{table}
-\caption{Estimates of $\beta_1$ on the two plates within the limiting regime
-(readings every 3~h from the end of the lag phase, 21~h, to 156~h). $N$, wells
-or pairs; $F$, cluster-robust first-stage statistic; RF and placebo,
-$t$-statistics of the reduced form and of the difference between concentrations
-in the lag phase. 95\% Wald intervals: OLS $[-0.19,0.00]$ and $[-4.36,-1.84]$;
-2SLS $[-0.53,-0.21]$ and $[-17.5,6.8]$.}
-\label{t:emp}
-\begin{center}
-\begin{tabular}{lrrrrrrrr}
-\Hline
-Plate & $N$ & $F$ & RF & Placebo & OLS & 2SLS & Unbiased &
-Anderson--Rubin \\
-\hline
-Calibration & 50 & 57.2 & $-$6.2 & $-$1.8 & $-$0.09 & $-$0.37 & $-$0.36 &
-$[-0.58,\,-0.23]$ \\
-Paired-blank & 15 & 8.2 & $-$1.2 & 1.2 & $-$3.10 & $-$5.36 & $-$4.16 &
-$[-63.4,\,5.4]$ \\
-\hline
-\end{tabular}
-\end{center}
-\end{table}
-
-\subsection{What a valid test would require}
+\subsection{Detectability requirements}
 \label{ss:detect}
 
-The paired-blank plate also measures the noise against which a valid experiment
-must detect the predicted signal. We resampled its residual trajectories,
-assigned the five concentrations in balance to $N$ paired cultures, added $m$
-times the predicted absolute growth rate, and recorded how often the
-Anderson--Rubin set excluded $\beta_1=0$ when $\beta_1=1$ (Table~\ref{t:detect},
-2000 replications per cell). The size is $5.1$--$5.2\%$. At the growth that
-\gsmm{} predicts for these media the probability of detecting any transmission
-is $0.11$ with fifteen pairs and $0.74$ with 240; a tripled signal is detected
-with probability $0.73$ by thirty pairs and $0.97$ by sixty.
-
-\begin{table}
-\caption{Probability that the Anderson--Rubin set excludes $\beta_1=0$ when
-$\beta_1=1$, by number of paired cultures $N$ and multiplier $m$ of the growth
-predicted by \gsmm{}, with noise resampled from the paired-blank plate (2000
-replications per cell).}
-\label{t:detect}
-\begin{center}
-\begin{tabular}{lrrrrr}
-\Hline
-Signal & $N=15$ & 30 & 60 & 120 & 240 \\
-\hline
-Predicted ($m=1$) & 0.11 & 0.15 & 0.28 & 0.45 & 0.74 \\
-$m=2$ & 0.25 & 0.42 & 0.75 & 0.96 & 1.00 \\
-$m=3$ & 0.42 & 0.73 & 0.97 & 1.00 & 1.00 \\
-$m=5$ & 0.82 & 0.99 & 1.00 & 1.00 & 1.00 \\
-\hline
-\end{tabular}
-\end{center}
-\end{table}
+If 15 paired cultures cannot overcome background drift in a week-long halophile
+plate, how many cultures and how large a nutrient contrast are needed to test
+\gsmm{} reliably? Resampling residual net trajectories from the paired-blank
+plate in balanced randomized allocations and injecting $m$ times the predicted
+growth rate quantifies experimental power (Table~\ref{t:detect}, 2000 replications).
+Test size is $5.1$--$5.2\%$. At the baseline predicted yeast-extract signal
+($m=1$), power reaches only $0.11$ at $N=15$ and $0.28$ at $N=60$; a
+perturbation tripling the predicted signal ($m=3$) achieves power $0.73$ with
+$N=30$ pairs and $0.97$ with $N=60$.
 
 % =====================================================================
 \section{Discussion}
 \label{s:discuss}
 % =====================================================================
 
-The slope of observed on predicted growth mixes the transmission of the
-model's signal with the covariance between the prediction and the latent
-state, and the within-culture regression fails whenever that state drifts,
-which on the plates was not biological. By complementary slackness, an
-experiment that perturbs only non-limiting supplements cannot identify how
-strongly growth responds to the limiting one, and because glycerol and
-pyruvate change block when the amino acids run out, the model is the natural
-tool to assign perturbations to blocks. A test of both coefficients needs the
-two-block factorial of
-Section~\ref{ss:plasmode}, with readings beyond the regime switch at about
-106~h, and some sixty cultures (Table~\ref{t:plasmode}).
-
-Five practical rules follow: (i) replicate cultures rather than readings,
-sizing the sample against paired-blank noise (forty to sixty paired cultures
-for a threefold signal in \textit{S.~ruber}); (ii) design a two-block
-factorial from the model's shadow prices, with the growth-shifting
-perturbation as large as the biology allows; (iii) match blanks to each
-medium in a randomized layout; (iv) estimate with the learned simulated
-instrument, with DDML-F when finite moments matter, and report subvector
-Anderson--Rubin sets first, since a large cluster-robust $F$-statistic can
-coexist with weak identification; and (v) check exclusion window by window,
-as the calibration plate shows.
-
-The gain of DDML-SIV over 2SLS has two sources. With strong instruments it
-comes from simulating the instrument, and 2SLS with the same instrument does
-as well; the gain is large when growth responds non-monotonically or
-perturbations are many (Table~\ref{t:blocks}). Under weak instruments it
-comes from the network, which removes the simulation error a culture's
-readings share. With a few discrete, monotone levels, as on a plate, neither
-operates. In Tables~\ref{t:mc} and~\ref{t:plasmode} the simulator is the
-data-generating model, and misspecification is tested only in
-Table~\ref{t:blocks}, so these studies can favour the estimator whose
-assumptions they encode \citep{Advani2019}. Exclusion can still fail by routes the model omits, such as osmotic effects
-of added solutes, which sensitivity analysis \citep{Cinelli2020} and the
-window check probe only partially. The same logic applies to multi-species
-models, whose predicted exchange fluxes are generated regressors too.
+Regressing observed on GSMM-predicted growth confounds biological transmission
+with persistent and drifting latent state, including non-biological optical
+drift. The same linear program resolves identification: complementary
+slackness forces a two-block randomization guided by shadow prices, because
+switching the regime alone cannot identify within-regime transmission. When
+both blocks are present, five practical rules govern design and analysis:
+(i) replicate cultures rather than readings; (ii) maximize limiting-substrate
+contrast (tripling baseline \textit{S.~ruber} signal requires 40--60 paired
+cultures); (iii) measure background drift using randomized, medium-matched
+blanks; (iv) report culture-clustered Anderson--Rubin sets alongside estimators,
+noting that smoothing the simulated instrument through Equation~\eqref{eq:erm}
+averages out finite-$S$ simulation noise so DDML-SIV matches or outperforms
+raw-perturbation Fuller even under weak linear instruments, and dominates
+under non-monotone optima or many perturbations while remaining robust to
+30\% misspecification; and (v) verify
+exclusion window-by-window, since direct medium optical effects produce narrow
+yet biased Anderson--Rubin intervals. Extending sign-restricted unbiased
+estimation~\eqref{eq:unbiased} to two endogenous regressors and community
+dFBA models remains open, and simulation calibration can favour encoded
+assumptions \citep{Advani2019}, though sensitivity to misspecification is small.
 
 \backmatter
 
-% BLINDING NOTE: Remove/anonymize Acknowledgements and Data Availability URLs
-% for the double-blind review copy.
 \section*{Acknowledgements}
 
 AC-M was supported by ANID BECAS/DOCTORADO NACIONAL (No.~21240906, 2024),
 Chile, and AA-V by a doctoral scholarship from Universidad Cat\'olica del
-Maule. SC-O acknowledges support from ANID grant EQM210185.\vspace*{-8pt}
+Maule. SC-O acknowledges ANID grant EQM210185.\vspace*{-8pt}
 
 \section*{Data Availability Statement}
 
 The model \gsmm{} (SBML) is available in Zenodo at
-\url{https://doi.org/10.5281/zenodo.24095846}. The growth data of the pilot
-cultures and of both plates, and the code that reproduces every table and
-figure, are openly available at
+\url{https://doi.org/10.5281/zenodo.24095846}. Growth data and code reproducing
+all tables and figures are at
 \url{https://github.com/AlCenme1/DDML-with-Simulated-Instrumental-Variables}.\vspace*{-8pt}
 
-% Bibliography embedded (BibTeX with biom.bst), as the journal prefers
+% Bibliography
 \begin{thebibliography}{}
 
 \bibitem[\protect\citeauthoryear{Ackermann}{Ackermann}{2015}]{Ackermann2015}
 Ackermann, M. (2015).
-\newblock A functional perspective on phenotypic heterogeneity in
-  microorganisms.
+\newblock A functional perspective on phenotypic heterogeneity in microorganisms.
 \newblock {\em Nature Reviews Microbiology} {\bf 13,} 497--508.
 
-\bibitem[\protect\citeauthoryear{Advani, Kitagawa, and
-  S{\l}oczy{\'n}ski}{Advani et~al.}{2019}]{Advani2019}
+\bibitem[\protect\citeauthoryear{Advani, Kitagawa, and S{\l}oczy{\'n}ski}{Advani et~al.}{2019}]{Advani2019}
 Advani, A., Kitagawa, T., and S{\l}oczy{\'n}ski, T. (2019).
-\newblock Mostly harmless simulations? {Using} {Monte Carlo} studies for
-  estimator selection.
+\newblock Mostly harmless simulations? {Using} {Monte Carlo} studies for estimator selection.
 \newblock {\em Journal of Applied Econometrics} {\bf 34,} 893--910.
 
-\bibitem[\protect\citeauthoryear{Anderson and Rubin}{Anderson and
-  Rubin}{1949}]{Anderson1949}
+\bibitem[\protect\citeauthoryear{Anderson and Rubin}{Anderson and Rubin}{1949}]{Anderson1949}
 Anderson, T.~W. and Rubin, H. (1949).
-\newblock Estimation of the parameters of a single equation in a complete
-  system of stochastic equations.
+\newblock Estimation of the parameters of a single equation in a complete system of stochastic equations.
 \newblock {\em The Annals of Mathematical Statistics} {\bf 20,} 46--63.
 
-\bibitem[\protect\citeauthoryear{Andrews and Armstrong}{Andrews and
-  Armstrong}{2017}]{Andrews2017}
+\bibitem[\protect\citeauthoryear{Andrews and Armstrong}{Andrews and Armstrong}{2017}]{Andrews2017}
 Andrews, I. and Armstrong, T.~B. (2017).
-\newblock Unbiased instrumental variables estimation under known first-stage
-  sign.
+\newblock Unbiased instrumental variables estimation under known first-stage sign.
 \newblock {\em Quantitative Economics} {\bf 8,} 479--503.
 
-\bibitem[\protect\citeauthoryear{Andrews, Stock, and Sun}{Andrews
-  et~al.}{2019}]{Stock2019}
-Andrews, I., Stock, J.~H., and Sun, L. (2019).
-\newblock Weak instruments in instrumental variables regression: theory and
-  practice.
-\newblock {\em Annual Review of Economics} {\bf 11,} 727--753.
+\bibitem[\protect\citeauthoryear{Ant{\'o}n, Oren, Benlloch, Rodr{\'\i}guez-Valera, Amann, and Rossell{\'o}-Mora}{Ant{\'o}n et~al.}{2002}]{Anton2002}
+Ant{\'o}n, J., Oren, A., Benlloch, S., Rodr{\'\i}guez-Valera, F., Amann, R., and Rossell{\'o}-Mora, R. (2002).
+\newblock {Salinibacter ruber} gen. nov., sp. nov., a novel, extremely halophilic member of the {Bacteria} from saltern crystallizer ponds.
+\newblock {\em International Journal of Systematic and Evolutionary Microbiology} {\bf 52,} 485--491.
 
-\bibitem[\protect\citeauthoryear{Ant{\'o}n, Oren, Benlloch,
-  Rodr{\'\i}guez-Valera, Amann, and Rossell{\'o}-Mora}{Ant{\'o}n
-  et~al.}{2002}]{Anton2002}
-Ant{\'o}n, J., Oren, A., Benlloch, S., Rodr{\'\i}guez-Valera, F., Amann, R.,
-  and Rossell{\'o}-Mora, R. (2002).
-\newblock {Salinibacter ruber} gen. nov., sp. nov., a novel, extremely
-  halophilic member of the {Bacteria} from saltern crystallizer ponds.
-\newblock {\em International Journal of Systematic and Evolutionary
-  Microbiology} {\bf 52,} 485--491.
-
-\bibitem[\protect\citeauthoryear{Azzalini and Dalla~Valle}{Azzalini and
-  Dalla~Valle}{1996}]{Azzalini1996}
+\bibitem[\protect\citeauthoryear{Azzalini and Dalla~Valle}{Azzalini and Dalla~Valle}{1996}]{Azzalini1996}
 Azzalini, A. and Dalla~Valle, A. (1996).
 \newblock The multivariate skew-normal distribution.
 \newblock {\em Biometrika} {\bf 83,} 715--726.
 
-\bibitem[\protect\citeauthoryear{Bagheri, Marashi, and Amoozegar}{Bagheri
-  et~al.}{2019}]{Bagheri2019}
+\bibitem[\protect\citeauthoryear{Bagheri, Marashi, and Amoozegar}{Bagheri et~al.}{2019}]{Bagheri2019}
 Bagheri, M., Marashi, S.-A., and Amoozegar, M.~A. (2019).
-\newblock A genome-scale metabolic network reconstruction of extremely
-  halophilic bacterium {Salinibacter ruber}.
+\newblock A genome-scale metabolic network reconstruction of extremely halophilic bacterium {Salinibacter ruber}.
 \newblock {\em PLoS ONE} {\bf 14,} e0216336.
 
 \bibitem[\protect\citeauthoryear{Bekker}{Bekker}{1994}]{Bekker1994}
 Bekker, P.~A. (1994).
-\newblock Alternative approximations to the distributions of instrumental
-  variable estimators.
+\newblock Alternative approximations to the distributions of instrumental variable estimators.
 \newblock {\em Econometrica} {\bf 62,} 657--681.
 
-\bibitem[\protect\citeauthoryear{Belloni, Chen, Chernozhukov, and
-  Hansen}{Belloni et~al.}{2012}]{Belloni2012}
-Belloni, A., Chen, D., Chernozhukov, V., and Hansen, C. (2012).
-\newblock Sparse models and methods for optimal instruments with an application
-  to eminent domain.
-\newblock {\em Econometrica} {\bf 80,} 2369--2429.
-
-\bibitem[\protect\citeauthoryear{Bennett, Kallus, and Schnabel}{Bennett
-  et~al.}{2019}]{Bennett2019}
+\bibitem[\protect\citeauthoryear{Bennett, Kallus, and Schnabel}{Bennett et~al.}{2019}]{Bennett2019}
 Bennett, A., Kallus, N., and Schnabel, T. (2019).
-\newblock Deep generalized method of moments for instrumental variable
-  analysis.
-\newblock In {\em Advances in Neural Information Processing Systems},
-  volume~32.
+\newblock Deep generalized method of moments for instrumental variable analysis.
+\newblock In {\em Advances in Neural Information Processing Systems}, volume~32.
 
-\bibitem[\protect\citeauthoryear{Borusyak and Hull}{Borusyak and
-  Hull}{2023}]{Borusyak2023}
+\bibitem[\protect\citeauthoryear{Borusyak and Hull}{Borusyak and Hull}{2023}]{Borusyak2023}
 Borusyak, K. and Hull, P. (2023).
 \newblock Nonrandom exposure to exogenous shocks.
 \newblock {\em Econometrica} {\bf 91,} 2155--2185.
 
-\bibitem[\protect\citeauthoryear{Chernozhukov, Chetverikov, Demirer, Duflo,
-  Hansen, Newey, and Robins}{Chernozhukov et~al.}{2018}]{Chernozhukov2018}
-Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey,
-  W., and Robins, J. (2018).
-\newblock Double/debiased machine learning for treatment and structural
-  parameters.
+\bibitem[\protect\citeauthoryear{Chamberlain}{Chamberlain}{1992}]{Chamberlain1992}
+Chamberlain, G. (1992).
+\newblock Efficiency bounds for semiparametric regression.
+\newblock {\em Econometrica} {\bf 60,} 567--596.
+
+\bibitem[\protect\citeauthoryear{Chernozhukov, Chetverikov, Demirer, Duflo, Hansen, Newey, and Robins}{Chernozhukov et~al.}{2018}]{Chernozhukov2018}
+Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W., and Robins, J. (2018).
+\newblock Double/debiased machine learning for treatment and structural parameters.
 \newblock {\em The Econometrics Journal} {\bf 21,} C1--C68.
 
-\bibitem[\protect\citeauthoryear{Chiang, Kato, Ma, and Sasaki}{Chiang
-  et~al.}{2022}]{Chiang2022}
+\bibitem[\protect\citeauthoryear{Chiang, Kato, Ma, and Sasaki}{Chiang et~al.}{2022}]{Chiang2022}
 Chiang, H.~D., Kato, K., Ma, Y., and Sasaki, Y. (2022).
 \newblock Multiway cluster robust double/debiased machine learning.
-\newblock {\em Journal of Business \& Economic Statistics} {\bf 40,}
-  1046--1056.
-
-\bibitem[\protect\citeauthoryear{Cinelli and Hazlett}{Cinelli and
-  Hazlett}{2020}]{Cinelli2020}
-Cinelli, C. and Hazlett, C. (2020).
-\newblock Making sense of sensitivity: extending omitted variable bias.
-\newblock {\em Journal of the Royal Statistical Society Series B: Statistical
-  Methodology} {\bf 82,} 39--67.
+\newblock {\em Journal of Business \& Economic Statistics} {\bf 40,} 1046--1056.
 
 \bibitem[\protect\citeauthoryear{Dufour}{Dufour}{1997}]{Dufour1997}
 Dufour, J.-M. (1997).
-\newblock Some impossibility theorems in econometrics with applications to
-  structural and dynamic models.
+\newblock Some impossibility theorems in econometrics with applications to structural and dynamic models.
 \newblock {\em Econometrica} {\bf 65,} 1365--1387.
 
-\bibitem[\protect\citeauthoryear{Elevi~Bardavid and Oren}{Elevi~Bardavid and
-  Oren}{2008}]{Elevi2008}
+\bibitem[\protect\citeauthoryear{Elevi~Bardavid and Oren}{Elevi~Bardavid and Oren}{2008}]{Elevi2008}
 Elevi~Bardavid, R. and Oren, A. (2008).
-\newblock Dihydroxyacetone metabolism in {Salinibacter ruber} and in
-  {Haloquadratum walsbyi}.
+\newblock Dihydroxyacetone metabolism in {Salinibacter ruber} and in {Haloquadratum walsbyi}.
 \newblock {\em Extremophiles} {\bf 12,} 125--131.
 
-\bibitem[\protect\citeauthoryear{Farrell, Liang, and Misra}{Farrell
-  et~al.}{2021}]{Farrell2021}
+\bibitem[\protect\citeauthoryear{Elowitz, Levine, Siggia, and Swain}{Elowitz et~al.}{2002}]{Elowitz2002}
+Elowitz, M.~B., Levine, A.~J., Siggia, E.~D., and Swain, P.~S. (2002).
+\newblock Stochastic gene expression in a single cell.
+\newblock {\em Science} {\bf 297,} 1183--1186.
+
+\bibitem[\protect\citeauthoryear{Farrell, Liang, and Misra}{Farrell et~al.}{2021}]{Farrell2021}
 Farrell, M.~H., Liang, T., and Misra, S. (2021).
 \newblock Deep neural networks for estimation and inference.
 \newblock {\em Econometrica} {\bf 89,} 181--213.
 
-\bibitem[\protect\citeauthoryear{Franklin, Schneeweiss, Polinski, and
-  Rassen}{Franklin et~al.}{2014}]{Franklin2014}
+\bibitem[\protect\citeauthoryear{Franklin, Schneeweiss, Polinski, and Rassen}{Franklin et~al.}{2014}]{Franklin2014}
 Franklin, J.~M., Schneeweiss, S., Polinski, J.~M., and Rassen, J.~A. (2014).
-\newblock Plasmode simulation for the evaluation of pharmacoepidemiologic
-  methods in complex healthcare databases.
+\newblock Plasmode simulation for the evaluation of pharmacoepidemiologic methods in complex healthcare databases.
 \newblock {\em Computational Statistics \& Data Analysis} {\bf 72,} 219--226.
 
 \bibitem[\protect\citeauthoryear{Fuller}{Fuller}{1977}]{Fuller1977}
 Fuller, W.~A. (1977).
-\newblock Some properties of a modification of the limited information
-  estimator.
+\newblock Some properties of a modification of the limited information estimator.
 \newblock {\em Econometrica} {\bf 45,} 939--953.
 
-\bibitem[\protect\citeauthoryear{Guggenberger, Kleibergen, Mavroeidis, and
-  Chen}{Guggenberger et~al.}{2012}]{Guggenberger2012}
+\bibitem[\protect\citeauthoryear{Guggenberger, Kleibergen, Mavroeidis, and Chen}{Guggenberger et~al.}{2012}]{Guggenberger2012}
 Guggenberger, P., Kleibergen, F., Mavroeidis, S., and Chen, L. (2012).
-\newblock On the asymptotic sizes of subset {Anderson--Rubin} and {Lagrange}
-  multiplier tests in linear instrumental variables regression.
+\newblock On the asymptotic sizes of subset {Anderson--Rubin} and {Lagrange} multiplier tests in linear instrumental variables regression.
 \newblock {\em Econometrica} {\bf 80,} 2649--2666.
 
-\bibitem[\protect\citeauthoryear{Gunde-Cimerman, Plemenita{\v s}, and
-  Oren}{Gunde-Cimerman et~al.}{2018}]{Gunde2018}
+\bibitem[\protect\citeauthoryear{Gunde-Cimerman, Plemenita{\v s}, and Oren}{Gunde-Cimerman et~al.}{2018}]{Gunde2018}
 Gunde-Cimerman, N., Plemenita{\v s}, A., and Oren, A. (2018).
-\newblock Strategies of adaptation of microorganisms of the three domains of
-  life to high salt concentrations.
+\newblock Strategies of adaptation of microorganisms of the three domains of life to high salt concentrations.
 \newblock {\em FEMS Microbiology Reviews} {\bf 42,} 353--375.
 
-\bibitem[\protect\citeauthoryear{Hartford, Lewis, Leyton-Brown, and
-  Taddy}{Hartford et~al.}{2017}]{Hartford2017}
+\bibitem[\protect\citeauthoryear{Hartford, Lewis, Leyton-Brown, and Taddy}{Hartford et~al.}{2017}]{Hartford2017}
 Hartford, J., Lewis, G., Leyton-Brown, K., and Taddy, M. (2017).
 \newblock Deep {IV}: a flexible approach for counterfactual prediction.
-\newblock In {\em Proceedings of the 34th International Conference on Machine
-  Learning}, volume~70 of {\em Proceedings of Machine Learning Research}, pages
-  1414--1423.
+\newblock In {\em Proceedings of the 34th International Conference on Machine Learning}, volume~70, pages 1414--1423.
 
-\bibitem[\protect\citeauthoryear{Jing, Shao, and Wang}{Jing
-  et~al.}{2003}]{Jing2003}
+\bibitem[\protect\citeauthoryear{Jing, Shao, and Wang}{Jing et~al.}{2003}]{Jing2003}
 Jing, B.-Y., Shao, Q.-M., and Wang, Q. (2003).
-\newblock Self-normalized {Cram{\'e}r}-type large deviations for independent
-  random variables.
+\newblock Self-normalized {Cram{\'e}r}-type large deviations for independent random variables.
 \newblock {\em The Annals of Probability} {\bf 31,} 2167--2215.
 
 \bibitem[\protect\citeauthoryear{Kinal}{Kinal}{1980}]{Kinal1980}
@@ -1433,25 +958,19 @@ Kinal, T.~W. (1980).
 \newblock The existence of moments of $k$-class estimators.
 \newblock {\em Econometrica} {\bf 48,} 241--249.
 
-\bibitem[\protect\citeauthoryear{Lieven, Beber, Olivier, Bergmann, Ataman,
-  Babaei, Bartell, Blank, et~al\mbox{.}}{Lieven et~al.}{2020}]{Lieven2020}
-Lieven, C., Beber, M.~E., Olivier, B.~G., Bergmann, F.~T., Ataman, M., Babaei,
-  P., Bartell, J.~A., Blank, L.~M., et~al. (2020).
+\bibitem[\protect\citeauthoryear{Lieven, Beber, Olivier, Bergmann, Ataman, Babaei, Bartell, Blank, et~al\mbox{.}}{Lieven et~al.}{2020}]{Lieven2020}
+Lieven, C., Beber, M.~E., Olivier, B.~G., Bergmann, F.~T., Ataman, M., Babaei, P., Bartell, J.~A., Blank, L.~M., et~al. (2020).
 \newblock {MEMOTE} for standardized genome-scale metabolic model testing.
 \newblock {\em Nature Biotechnology} {\bf 38,} 272--276.
 
-\bibitem[\protect\citeauthoryear{Machado, Andrejev, Tramontano, and
-  Patil}{Machado et~al.}{2018}]{Machado2018}
+\bibitem[\protect\citeauthoryear{Machado, Andrejev, Tramontano, and Patil}{Machado et~al.}{2018}]{Machado2018}
 Machado, D., Andrejev, S., Tramontano, M., and Patil, K.~R. (2018).
-\newblock Fast automated reconstruction of genome-scale metabolic models for
-  microbial species and communities.
+\newblock Fast automated reconstruction of genome-scale metabolic models for microbial species and communities.
 \newblock {\em Nucleic Acids Research} {\bf 46,} 7542--7553.
 
-\bibitem[\protect\citeauthoryear{Mahadevan, Edwards, and Doyle}{Mahadevan
-  et~al.}{2002}]{Mahadevan2002}
+\bibitem[\protect\citeauthoryear{Mahadevan, Edwards, and Doyle}{Mahadevan et~al.}{2002}]{Mahadevan2002}
 Mahadevan, R., Edwards, J.~S., and Doyle, F.~J. (2002).
-\newblock Dynamic flux balance analysis of diauxic growth in {Escherichia
-  coli}.
+\newblock Dynamic flux balance analysis of diauxic growth in {Escherichia coli}.
 \newblock {\em Biophysical Journal} {\bf 83,} 1331--1340.
 
 \bibitem[\protect\citeauthoryear{Oren}{Oren}{2002}]{Oren2002}
@@ -1459,44 +978,35 @@ Oren, A. (2002).
 \newblock {\em Halophilic Microorganisms and their Environments}.
 \newblock Kluwer Academic Publishers, Dordrecht.
 
-\bibitem[\protect\citeauthoryear{Orth, Thiele, and Palsson}{Orth
-  et~al.}{2010}]{Orth2010}
+\bibitem[\protect\citeauthoryear{Orth, Thiele, and Palsson}{Orth et~al.}{2010}]{Orth2010}
 Orth, J.~D., Thiele, I., and Palsson, B.~{\O}. (2010).
 \newblock What is flux balance analysis?
 \newblock {\em Nature Biotechnology} {\bf 28,} 245--248.
 
-\bibitem[\protect\citeauthoryear{Pagan}{Pagan}{1984}]{Pagan1984}
-Pagan, A. (1984).
-\newblock Econometric issues in the analysis of regressions with generated
-  regressors.
-\newblock {\em International Economic Review} {\bf 25,} 221--247.
+\bibitem[\protect\citeauthoryear{P{\'e}rez~Paz}{P{\'e}rez~Paz}{2024}]{Paz2024}
+P{\'e}rez~Paz, A. (2024).
+\newblock On the {Michaelis--Menten} kinetics and its modified models: solutions and some exact identities.
+\newblock {\em Kinetics and Catalysis} {\bf 65,} 229--241.
 
-\bibitem[\protect\citeauthoryear{Sanders, Hansen, Gradmann, and
-  Slayman}{Sanders et~al.}{1983}]{Sanders1983}
+\bibitem[\protect\citeauthoryear{Sanders, Hansen, Gradmann, and Slayman}{Sanders et~al.}{1983}]{Sanders1983}
 Sanders, D., Hansen, U.-P., Gradmann, D., and Slayman, C.~L. (1983).
-\newblock Generalized kinetic analysis of ion-driven cotransport systems: a
-  unified interpretation of selective ionic effects on {Michaelis} parameters.
+\newblock Generalized kinetic analysis of ion-driven cotransport systems: a unified interpretation of selective ionic effects on {Michaelis} parameters.
 \newblock {\em The Journal of Membrane Biology} {\bf 77,} 123--152.
 
 \bibitem[\protect\citeauthoryear{Schmidt-Hieber}{Schmidt-Hieber}{2020}]{Schmidt2020}
 Schmidt-Hieber, J. (2020).
-\newblock Nonparametric regression using deep neural networks with {ReLU}
-  activation function.
+\newblock Nonparametric regression using deep neural networks with {ReLU} activation function.
 \newblock {\em The Annals of Statistics} {\bf 48,} 1875--1897.
 
-\bibitem[\protect\citeauthoryear{Staiger and Stock}{Staiger and
-  Stock}{1997}]{Staiger1997}
+\bibitem[\protect\citeauthoryear{Staiger and Stock}{Staiger and Stock}{1997}]{Staiger1997}
 Staiger, D. and Stock, J.~H. (1997).
 \newblock Instrumental variables regression with weak instruments.
 \newblock {\em Econometrica} {\bf 65,} 557--586.
 
-\bibitem[\protect\citeauthoryear{Tang, Kong, and Wang}{Tang
-  et~al.}{2026}]{Tang2026}
+\bibitem[\protect\citeauthoryear{Tang, Kong, and Wang}{Tang et~al.}{2026}]{Tang2026}
 Tang, D., Kong, D., and Wang, L. (2026).
-\newblock The synthetic instrument: from sparse association to sparse
-  causation.
-\newblock {\em Journal of the Royal Statistical Society Series B: Statistical
-  Methodology}, in press, doi:10.1093/jrsssb/qkaf083.
+\newblock The synthetic instrument: from sparse association to sparse causation.
+\newblock {\em Journal of the Royal Statistical Society Series B: Statistical Methodology}, in press, doi:10.1093/jrsssb/qkaf083.
 
 \bibitem[\protect\citeauthoryear{Wooldridge}{Wooldridge}{2010}]{Wooldridge2010}
 Wooldridge, J.~M. (2010).
@@ -1512,8 +1022,197 @@ Yarotsky, D. (2017).
 
 \section*{Supporting Information}
 
-Web Appendices A--J and Web Tables 1--17 are available with this paper at the
+Web Appendices A--J and Web Tables 1--16 are available with this paper at the
 Biometrics website on Oxford Academic.\vspace*{-8pt}
+
+% =====================================================================
+% TABLES
+% =====================================================================
+
+\begin{table}[tbp]
+\caption{Factorial Monte Carlo study with linear first stage ($\rho=0.9$, $T=50$,
+500 replications). Bias, median bias; MAD/RMSE, median absolute error (Panels~B--E)
+or RMSE (Panel~A); Cov., 95\% cluster-robust Wald coverage; Length, median length;
+Fuller-raw, Fuller(1) on raw perturbations; DDML-SIV (raw-sim), unsmoothed
+$S=200$ simulated instrument; DDML-SIV (smoothed) and (mis.), Equation~\eqref{eq:erm}
+first-stage smoothing of exact and 30\%-misspecified/normal-law instruments; AR,
+subvector Anderson--Rubin set for DDML-SIV~(smoothed); $F_X,F_R$, median partial
+$F$-statistics. Nonlinear and projection AR: Web Tables~14--15.}
+\label{t:mc}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{lrrrr@{\hspace{8pt}}rrrr@{\hspace{8pt}}rrrr}
+\Hline
+ & \multicolumn{4}{c}{$N=20$} & \multicolumn{4}{c}{$N=40$} & \multicolumn{4}{c}{$N=80$} \\
+\hline
+Estimator & Bias & RMSE & Cov. & Length & Bias & RMSE & Cov. & Length & Bias & RMSE & Cov. & Length \\
+\hline
+\multicolumn{13}{l}{\textbf{Panel A. Strong instruments}} \\
+OLS & 0.49 & 0.55 & 0.16 & 0.67 & 0.51 & 0.54 & 0.02 & 0.50 & 0.51 & 0.53 & 0.01 & 0.37 \\
+FE-OLS & 0.12 & 0.16 & 0.68 & 0.34 & 0.12 & 0.14 & 0.51 & 0.25 & 0.12 & 0.13 & 0.26 & 0.18 \\
+2SLS & 0.00 & 0.24 & 0.94 & 0.87 & 0.01 & 0.17 & 0.95 & 0.65 & 0.00 & 0.12 & 0.95 & 0.46 \\
+Fuller-raw & $-$0.02 & 0.24 & 0.93 & 0.89 & 0.00 & 0.17 & 0.95 & 0.65 & $-$0.00 & 0.12 & 0.95 & 0.46 \\
+DDML-SIV (raw-sim) & $-$0.01 & 0.20 & 0.95 & 0.73 & $-$0.00 & 0.15 & 0.95 & 0.53 & 0.01 & 0.09 & 0.95 & 0.38 \\
+DDML-SIV (smoothed) & $-$0.02 & 0.21 & 0.94 & 0.78 & $-$0.01 & 0.15 & 0.97 & 0.57 & $-$0.00 & 0.10 & 0.95 & 0.40 \\
+DDML-SIV (mis.) & $-$0.02 & 0.23 & 0.95 & 0.82 & $-$0.00 & 0.16 & 0.96 & 0.60 & 0.00 & 0.10 & 0.96 & 0.42 \\
+\quad AR (smoothed) &  &  & 0.95 & 0.92 &  &  & 0.98 & 0.62 &  &  & 0.96 & 0.42 \\
+\hline
+Estimator & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length & Bias & MAD & Cov. & Length \\
+\hline
+\multicolumn{13}{l}{\textbf{Panel B. Weak instruments, $F_X\approx10$}} \\
+OLS / FE-OLS & \multicolumn{4}{c}{9.87 / 3.08 (Cov.\ 0.00)} & \multicolumn{4}{c}{11.77 / 3.63 (Cov.\ 0.00)} & \multicolumn{4}{c}{12.74 / 4.01 (Cov.\ 0.00)} \\
+2SLS & 0.73 & 1.34 & 0.91 & 7.38 & 0.88 & 1.53 & 0.92 & 7.76 & 0.94 & 1.60 & 0.90 & 7.75 \\
+Fuller-raw & $-$0.02 & 1.35 & 0.94 & 8.00 & 0.12 & 1.46 & 0.95 & 8.27 & 0.17 & 1.46 & 0.96 & 8.37 \\
+DDML-SIV (raw-sim) & $-$0.12 & 1.35 & 0.98 & 10.5 & 0.04 & 1.68 & 0.99 & 12.6 & 0.20 & 1.77 & 0.99 & 15.2 \\
+DDML-SIV (smoothed) & $-$0.14 & 1.27 & 0.98 & 10.1 & 0.02 & 1.43 & 1.00 & 11.6 & $-$0.03 & 1.29 & 1.00 & 13.8 \\
+DDML-SIV (mis.) & $-$0.13 & 1.28 & 0.99 & 10.5 & 0.05 & 1.32 & 0.99 & 12.0 & $-$0.04 & 1.35 & 1.00 & 14.2 \\
+\quad AR / $F_X$ (unb.\ 0.00) &  & \multicolumn{3}{r}{0.99 / 11.5 / 12.1} &  & \multicolumn{3}{r}{1.00 / 12.4 / 10.9} &  & \multicolumn{3}{r}{1.00 / 13.8 / 8.0} \\
+\hline
+\multicolumn{13}{l}{\textbf{Panel C. Weak instruments, $F_X\approx4$}} \\
+OLS / FE-OLS & \multicolumn{4}{c}{11.15 / 3.58 (Cov.\ 0.00)} & \multicolumn{4}{c}{12.54 / 3.93 (Cov.\ 0.00)} & \multicolumn{4}{c}{13.18 / 4.20 (Cov.\ 0.00)} \\
+2SLS & 1.23 & 1.90 & 0.89 & 9.60 & 1.48 & 2.16 & 0.90 & 9.99 & 1.53 & 2.18 & 0.89 & 10.0 \\
+Fuller-raw & 0.08 & 1.77 & 0.94 & 10.9 & 0.22 & 2.04 & 0.95 & 11.3 & 0.29 & 1.96 & 0.96 & 11.3 \\
+DDML-SIV (raw-sim) & $-$0.10 & 1.90 & 0.99 & 16.2 & 0.16 & 2.48 & 1.00 & 19.7 & 0.28 & 2.69 & 1.00 & 23.9 \\
+DDML-SIV (smoothed) & $-$0.15 & 1.71 & 1.00 & 15.3 & 0.05 & 1.82 & 1.00 & 17.9 & $-$0.01 & 1.69 & 1.00 & 21.6 \\
+DDML-SIV (mis.) & $-$0.17 & 1.73 & 1.00 & 15.5 & 0.02 & 1.74 & 1.00 & 18.2 & $-$0.12 & 1.69 & 1.00 & 21.9 \\
+\quad AR / $F_X$ (unb.\ 0.00) &  & \multicolumn{3}{r}{1.00 / 18.0 / 5.9} &  & \multicolumn{3}{r}{1.00 / 19.4 / 4.8} &  & \multicolumn{3}{r}{1.00 / 21.2 / 3.5} \\
+\hline
+\multicolumn{13}{l}{\textbf{Panel D. Nearly unidentified, $F_X<1$}} \\
+2SLS & 8.46 & 8.53 & 0.64 & 22.2 & 8.53 & 8.71 & 0.65 & 22.9 & 8.66 & 8.78 & 0.64 & 23.3 \\
+Fuller-raw & 3.93 & 8.47 & 0.91 & 46.6 & 3.42 & 8.13 & 0.92 & 49.0 & 2.98 & 9.09 & 0.91 & 49.2 \\
+DDML-SIV (raw-sim) & 0.93 & 12.00 & 1.00 & 143.3 & 3.60 & 12.06 & 1.00 & 130.8 & 1.42 & 11.63 & 1.00 & 116.4 \\
+DDML-SIV (smoothed) & $-$0.57 & 5.92 & 1.00 & 123.3 & $-$0.59 & 5.26 & 1.00 & 115.2 & $-$0.27 & 4.06 & 1.00 & 107.6 \\
+DDML-SIV (mis.) & $-$0.60 & 5.92 & 1.00 & 126.3 & $-$0.52 & 5.29 & 1.00 & 115.4 & $-$0.34 & 4.17 & 1.00 & 107.9 \\
+\quad AR / $F_X$ (unb.\ 0.99--1.00) &  & \multicolumn{3}{r}{1.00 / $\infty$ / 0.1} &  & \multicolumn{3}{r}{1.00 / $\infty$ / 0.1} &  & \multicolumn{3}{r}{1.00 / $\infty$ / 0.2} \\
+\hline
+\multicolumn{13}{l}{\textbf{Panel E. One block only (strong perturbations)}} \\
+Regime-only: 2SLS & 13.32 & 13.36 & 0.51 & 28.0 & 13.59 & 13.59 & 0.52 & 29.3 & 13.26 & 13.26 & 0.54 & 28.9 \\
+Regime-only: AR ($F_X=0.1$) &  &  & 1.00 & $\infty$ (1.00) &  &  & 1.00 & $\infty$ (1.00) &  &  & 1.00 & $\infty$ (1.00) \\
+Growth-only: 2SLS & 0.02 & 0.16 & 0.95 & 0.92 & 0.01 & 0.12 & 0.95 & 0.70 & 0.00 & 0.08 & 0.95 & 0.49 \\
+Growth-only: AR ($F_R\le1.0$) &  &  & 1.00 & $\infty$ (0.79) &  &  & 1.00 & $\infty$ (0.82) &  &  & 0.99 & $\infty$ (0.80) \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{table}[tbp]
+\caption{Plasmode design calibrated to the 50-well \textit{S.~ruber} calibration
+plate with culture-level assignment ($\rho=0.9$, strong instruments, $T=50$
+readings every 3~h, $R=500$ replications). FE-OLS reports median bias and Wald
+coverage; 2SLS, Fuller-raw, DDML-SIV (simulated, $S=200$), and DDML-SIV~(mis.)
+report MAD and Wald coverage; AR reports subvector Anderson--Rubin coverage
+with unbounded share and median length in parentheses. Additional $\rho=0$ and
+weak cells: Web Table~10.}
+\label{t:plasmode}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{rrcrrrrrrrrr}
+\Hline
+ & & \multicolumn{2}{c}{FE-OLS} & \multicolumn{2}{c}{2SLS} & \multicolumn{2}{c}{Fuller-raw} & \multicolumn{3}{c}{DDML-SIV} & \multicolumn{1}{c}{DDML-SIV (mis.)} \\
+$N$ & $F_X$ & Bias & Cov. & MAD & Cov. & MAD & Cov. & MAD & Cov. & AR (unb., len.) & MAD (Cov., AR) \\
+\hline
+\multicolumn{12}{l}{\textit{Empirical drift (50-well calibration plate, SD $=0.049$ smoothed)}} \\
+15 & 53.5 & 0.15 & 0.79 & 1.04 & 0.86 & 1.14 & 0.88 & 1.07 & 0.86 & 0.96 (0.17, 12.0) & 1.08 (0.87, 0.97) \\
+30 & 94.7 & 0.19 & 0.75 & 0.79 & 0.90 & 0.80 & 0.92 & 0.74 & 0.91 & 0.94 (0.00, 4.66) & 0.76 (0.91, 0.94) \\
+60 & 205.1 & 0.20 & 0.54 & 0.49 & 0.93 & 0.49 & 0.94 & 0.48 & 0.93 & 0.93 (0.00, 2.78) & 0.49 (0.93, 0.94) \\
+\multicolumn{12}{l}{\textit{AR(1) drift ($\phi=0.7$, SD $=0.1$)}} \\
+15 & 55.8 & 0.68 & 0.31 & 1.04 & 0.86 & 1.11 & 0.89 & 1.06 & 0.85 & 0.98 (0.19, 11.9) & 1.06 (0.86, 0.98) \\
+30 & 96.2 & 0.71 & 0.05 & 0.76 & 0.93 & 0.76 & 0.92 & 0.73 & 0.92 & 0.94 (0.00, 4.71) & 0.72 (0.92, 0.95) \\
+60 & 196.3 & 0.71 & 0.00 & 0.47 & 0.93 & 0.48 & 0.94 & 0.46 & 0.94 & 0.96 (0.00, 2.86) & 0.47 (0.94, 0.96) \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{table}[tbp]
+\caption{Designs where mechanistic and surrogate instruments outperform 2SLS
+and Fuller-raw ($\rho=0.9$, $T=50$, culture-level assignment, $R=500$).
+DDML-SIV~(surr.) trains the adaptive-Ridge ReLU network of Equation~\eqref{eq:erm}
+on $N_{\mathrm{emu}}=1{,}000$ synthetic media ($S=20$, selected over the linear
+fallback in 100\% of Panel~A and $99.6$--$100\%$ of Panel~B replications);
+DDML-SIV~(mis.) introduces 30\% parameter and normal-law misspecification. AR
+reports subvector Anderson--Rubin coverage and median length.}
+\label{t:payoff}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{llrrrrrrr}
+\Hline
+Setting & Estimator & Bias & MAD & Cov.\ Wald & $F_X$ & AR Cov. & AR unb. & AR len. \\
+\hline
+\multicolumn{9}{l}{\textbf{Panel A. Interior optimum ($K=12$)}} \\
+$N=40$ & OLS / FE-OLS & 4.58 / 2.13 & 4.58 / 2.13 & 0.24 / 0.00 & -- & -- & -- & -- \\
+       & 2SLS & 6.52 & 6.76 & 0.76 & 4.1 & -- & -- & -- \\
+       & Fuller-raw & 8.65 & 15.40 & 0.97 & -- & -- & -- & -- \\
+       & DDML-SIV (sim.) & $-$0.11 & 2.68 & 0.93 & 102.5 & 0.95 & 0.00 & 16.7 \\
+       & DDML-SIV (mis.) & $-$0.07 & 2.84 & 0.94 & 67.2 & 0.96 & 0.00 & 19.3 \\
+       & DDML-SIV (surr.) & $-$0.09 & 2.69 & 0.93 & 72.7 & 0.95 & 0.00 & 17.6 \\
+$N=80$ & OLS / FE-OLS & 4.55 / 2.12 & 4.55 / 2.12 & 0.05 / 0.00 & -- & -- & -- & -- \\
+       & 2SLS & 6.21 & 6.62 & 0.79 & 2.9 & -- & -- & -- \\
+       & Fuller-raw & 9.61 & 19.79 & 0.94 & -- & -- & -- & -- \\
+       & DDML-SIV (sim.) & $-$0.03 & 1.78 & 0.94 & 213.2 & 0.95 & 0.00 & 10.7 \\
+       & DDML-SIV (mis.) & 0.13 & 1.95 & 0.95 & 136.5 & 0.95 & 0.00 & 12.1 \\
+       & DDML-SIV (surr.) & $-$0.01 & 1.86 & 0.95 & 138.4 & 0.96 & 0.00 & 11.1 \\
+\hline
+\multicolumn{9}{l}{\textbf{Panel B. Many perturbations ($N=40$)}} \\
+$K=12$ & 2SLS / Fuller-raw & 0.26 / 0.17 & 0.67 / 1.30 & 0.90 / 0.99 & 11.0 & -- & -- & -- \\
+       & DDML-SIV (sim.) & 0.02 & 0.60 & 0.87 & 102.5 & 0.96 & 0.35 & 8.70 \\
+       & DDML-SIV (mis.) & 0.02 & 0.63 & 0.87 & 62.0 & 0.96 & 0.37 & 10.7 \\
+       & DDML-SIV (surr.) & 0.02 & 0.64 & 0.89 & 70.3 & 0.94 & 0.30 & 8.64 \\
+$K=24$ & 2SLS / Fuller-raw & 0.52 / 0.57 & 0.74 / 1.91 & 0.84 / 0.99 & 22.5 & -- & -- & -- \\
+       & DDML-SIV (sim.) & $-$0.06 & 0.60 & 0.88 & 98.1 & 0.96 & 0.33 & 9.00 \\
+       & DDML-SIV (mis.) & $-$0.06 & 0.60 & 0.88 & 61.0 & 0.96 & 0.34 & 9.59 \\
+       & DDML-SIV (surr.) & $-$0.06 & 0.62 & 0.89 & 67.3 & 0.96 & 0.28 & 8.48 \\
+$K=48$ & 2SLS / Fuller-raw & 0.80 / 0.49 & 0.82 / 1.84 & 0.70 / 1.00 & 147.4 & -- & -- & -- \\
+       & DDML-SIV (sim.) & 0.03 & 0.60 & 0.87 & 100.4 & 0.95 & 0.32 & 9.09 \\
+       & DDML-SIV (mis.) & 0.02 & 0.60 & 0.88 & 55.3 & 0.95 & 0.36 & 10.8 \\
+       & DDML-SIV (surr.) & 0.01 & 0.63 & 0.90 & 58.9 & 0.96 & 0.28 & 8.52 \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{table}[tbp]
+\caption{Estimates of $\beta_1$ on the two plates within the limiting regime
+(3-h readings, 21--156~h). $N$, wells or pairs; $F$, cluster-robust
+first-stage statistic; RF and placebo, $t$-statistics of reduced form and
+lag-phase difference. 95\% Wald intervals: OLS $[-0.19,0.00]$ and
+$[-4.36,-1.84]$; 2SLS $[-0.53,-0.21]$ and $[-17.5,6.8]$.}
+\label{t:emp}
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrr}
+\Hline
+Plate & $N$ & $F$ & RF & Placebo & OLS & 2SLS & Unbiased & Anderson--Rubin \\
+\hline
+Calibration & 50 & 57.2 & $-$6.2 & $-$1.8 & $-$0.09 & $-$0.37 & $-$0.36 & $[-0.58,\,-0.23]$ \\
+Paired-blank & 15 & 8.2 & $-$1.2 & 1.2 & $-$3.10 & $-$5.36 & $-$4.16 & $[-63.4,\,5.4]$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{table}[tbp]
+\caption{Probability that the Anderson--Rubin set excludes $\beta_1=0$ when
+$\beta_1=1$, by paired cultures $N$ and multiplier $m$ of \gsmm{}-predicted
+growth, resampling paired-blank plate noise (2000 replications).}
+\label{t:detect}
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\Hline
+Signal & $N=15$ & 30 & 60 & 120 & 240 \\
+\hline
+Predicted ($m=1$) & 0.11 & 0.15 & 0.28 & 0.45 & 0.74 \\
+$m=2$ & 0.25 & 0.42 & 0.75 & 0.96 & 1.00 \\
+$m=3$ & 0.42 & 0.73 & 0.97 & 1.00 & 1.00 \\
+$m=5$ & 0.82 & 0.99 & 1.00 & 1.00 & 1.00 \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
 
 \label{lastpage}
 
