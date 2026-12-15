@@ -25,9 +25,10 @@ TITLES = ["Panel A. Strong instruments",
 ROWS = [("OLS", "OLS"), ("FE-OLS", "FE-OLS"), ("2SLS", "2SLS"),
         ("Fuller, raw", "Fuller"), ("2SLS, simulated", "2SLS, simulated"),
         ("DDML-SIV, learned S=200", "DDML-SIV"),
-        ("DDML-SIV, learned S=1", "DDML-SIV, $S=1$")]
-ROWS_SUPP = ROWS + [("DDML-SIV, raw S=200", "DDML-SIV, raw"),
-                    ("DDML-F, learned S=200", "DDML-F")]
+        ("DDML-SIV, learned S=1", "DDML-SIV, $S=1$"),
+        ("DDML-F, learned S=200", "DDML-F")]
+ROWS_SUPP = ROWS[:-1] + [("DDML-SIV, raw S=200", "DDML-SIV, raw"),
+                          ("DDML-F, learned S=200", "DDML-F")]
 
 S = pd.read_csv("results/table1_net/summary.csv")
 
